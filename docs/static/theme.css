@@ -185,3 +185,24 @@ em.ul svg{position:absolute;left:0;right:0;bottom:-.08em;width:100%;height:.22em
 .crestmark svg,.crestseal svg{width:100%;height:100%;display:block}
 .seal.crestseal,.acct-seal.crestseal{padding:7px;color:#4a3105}
 .seal.big.crestseal{padding:10px}
+/* overflow guards (2026-12-10) */
+.chips{flex-wrap:wrap}
+.chips button{max-width:100%;white-space:normal;text-align:left}
+#app,#app .panel,#app section,.main,main{min-width:0}
+#app img,#app video,#app iframe,#app table{max-width:100%}
+#app .row{min-width:0}
+#app .row > *{min-width:0;max-width:100%}
+#app h1,#app h2,#app h3,#app p,#app li,#app td,#app .sub{overflow-wrap:anywhere}
+#app code:not(pre code){overflow-wrap:anywhere;word-break:break-word}
+#app pre{max-width:100%;overflow-x:auto}
+.certblock .row > .muted.small{flex:1 1 220px}
+@media (max-width:640px){
+  .elig{max-width:none}
+  .elig div{grid-template-columns:minmax(0,1fr) auto;row-gap:4px}
+  .elig div > span{grid-column:1 / -1}
+  .elig div .bar{grid-column:1}
+  .elig b{white-space:nowrap}
+  .tabs{overflow-x:auto;scrollbar-width:none;flex-wrap:nowrap}
+  .tabs .tab{flex:0 0 auto}
+  #app .row .btn{white-space:normal}
+}
