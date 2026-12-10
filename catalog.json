@@ -1,0 +1,138 @@
+{
+ "name": "Semantic Academy",
+ "tagline": "From zero to hired, or to founder, in about 3 months. Free, open, no account.",
+ "domains": [
+  {
+   "id": "ai",
+   "title": "AI Engineering",
+   "icon": "🧠",
+   "color": "#7c5cff",
+   "blurb": "Design, build, deploy, secure and operate intelligent systems that businesses depend on.",
+   "courses": [
+    "ai_1_foundations",
+    "ai_2_llm_apps",
+    "ai_3_agents",
+    "ai_4_infra",
+    "ai_5_evals_ops",
+    "ai_6_products",
+    "appsec_6_llm"
+   ]
+  },
+  {
+   "id": "software",
+   "title": "Software Engineering",
+   "icon": "⚙️",
+   "color": "#2f9e8f",
+   "blurb": "Code fluently in Python, Go, JavaScript and SQL, then design systems that hold up at scale.",
+   "courses": [
+    "dojo_1_foundations",
+    "dojo_2_patterns",
+    "dojo_3_data_structures",
+    "dojo_4_graphs_dp",
+    "dojo_5_backend",
+    "dojo_6_secure_coding",
+    "dojo_7_sql",
+    "se_8_system_design",
+    "se_9_distributed"
+   ]
+  },
+  {
+   "id": "appsec",
+   "title": "Application Security",
+   "icon": "🛡️",
+   "color": "#e5484d",
+   "blurb": "Find, fix and explain vulnerabilities across web, APIs, mobile, fintech and LLM apps.",
+   "courses": [
+    "appsec_1_foundations",
+    "appsec_2_web",
+    "appsec_3_api",
+    "appsec_4_mobile",
+    "appsec_5_fintech",
+    "appsec_6_llm"
+   ]
+  },
+  {
+   "id": "security",
+   "title": "Cyber & Protocol Security",
+   "icon": "🔐",
+   "color": "#d97706",
+   "blurb": "Linux, networks, cloud and containers, offensive methodology, and blockchain protocol security.",
+   "courses": [
+    "sec_1_linux_networks",
+    "sec_2_cloud_containers",
+    "sec_3_offensive",
+    "sec_4_blockchain"
+   ]
+  },
+  {
+   "id": "presence",
+   "title": "Presentation & Marketing",
+   "icon": "📣",
+   "color": "#db2777",
+   "blurb": "Sell yourself and your skills in the AI and blockchain era, until people and AI engines recommend you.",
+   "courses": [
+    "pm_1_positioning",
+    "pm_2_presenting",
+    "pm_3_content",
+    "pm_4_ai_discoverability",
+    "pm_5_web3_niche",
+    "pm_6_sales_freelance"
+   ]
+  },
+  {
+   "id": "media",
+   "title": "Media & IP Production",
+   "icon": "🎬",
+   "color": "#0ea5e9",
+   "blurb": "Tell stories, produce 3D and motion work, automate pipelines and own intellectual property.",
+   "courses": [
+    "media_1_story",
+    "media_2_3d_animation",
+    "media_3_audio_motion",
+    "media_4_pipelines",
+    "media_5_ip_business"
+   ]
+  },
+  {
+   "id": "career",
+   "title": "Career & Interviews",
+   "icon": "🎯",
+   "color": "#16a34a",
+   "blurb": "Choose your direction, master every interview round, and negotiate well.",
+   "courses": [
+    "career_strategy",
+    "school",
+    "core"
+   ],
+   "case_studies": [
+    "alpaca_ledger",
+    "amplemarket",
+    "bjak_ai_security",
+    "bjak_appsec",
+    "buffer_security",
+    "canonical",
+    "cobalt_staff_ai",
+    "collectly_agentic",
+    "customerio",
+    "edb_ml_governance",
+    "fly_detection_triage",
+    "g2i_ai_training",
+    "gramian_ai_benchmark",
+    "huggingface_python",
+    "litellm_security",
+    "livekit_agents",
+    "openzeppelin_research",
+    "percona_go",
+    "railway_backend",
+    "revenuecat_appsec",
+    "socket_vuln_research",
+    "sourcegraph_agentic",
+    "stackblitz_applied_ai",
+    "supabase_ai",
+    "supabase_security",
+    "wundergraph_go"
+   ]
+  }
+ ],
+ "paths": []
+}

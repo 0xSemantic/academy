@@ -1,0 +1,81 @@
+{
+ "about": "Go examples that do not match `go run` in the in-browser runner (yaegi). Snippet ids are <lesson id>#<n>: the n-th ```go block containing func main( in that lesson body (1-based); for code in other lesson fields the id is <lesson id>.<field>#<n>, for question text <question id>.<field>#<n>. hash = first 12 hex of SHA-1 of the trimmed code. Question ids are the bank question ids (solution + harness via GoRunner.test).",
+ "runner": "yaegi v0.16.3 + Semantic Academy patches",
+ "totals": {
+  "question": {
+   "pass": 469,
+   "total": 470
+  },
+  "snippet": {
+   "pass": 548,
+   "total": 556
+  }
+ },
+ "snippets": [
+  {
+   "id": "appsec_3_api-L12#1",
+   "kind": "snippet",
+   "bank": "appsec_3_api",
+   "hash": "762521d0e6c0",
+   "reason": "Uses a recursive map type (a map whose values are the same map type), which the interpreter cannot build."
+  },
+  {
+   "id": "appsec_6_llm-L12#1",
+   "kind": "snippet",
+   "bank": "appsec_6_llm",
+   "hash": "db321af51a7c",
+   "reason": "Runs an external command (os/exec), which a browser cannot do."
+  },
+  {
+   "id": "dojo_3_data_structures-L01#2",
+   "kind": "snippet",
+   "bank": "dojo_3_data_structures",
+   "hash": "2a0f5521ddb3",
+   "reason": "Prints slice capacities; the interpreter grows slices differently from the Go compiler."
+  },
+  {
+   "id": "pc-L12#2",
+   "kind": "snippet",
+   "bank": "percona_go",
+   "hash": "6e1b36f8d81a",
+   "reason": "Counts goroutines with runtime.NumGoroutine; the interpreter runs extra goroutines of its own, so the numbers differ."
+  },
+  {
+   "id": "wg-L03#1",
+   "kind": "snippet",
+   "bank": "wundergraph_go",
+   "hash": "8f935d987c37",
+   "reason": "Shows the typed-nil-in-an-interface gotcha, which the interpreter does not reproduce (it reports nil)."
+  },
+  {
+   "id": "wg-L12#1",
+   "kind": "snippet",
+   "bank": "wundergraph_go",
+   "hash": "e117c901a1de",
+   "reason": "Measures allocations with the testing package, which the in-browser interpreter does not provide."
+  },
+  {
+   "id": "wg-L14#1",
+   "kind": "snippet",
+   "bank": "wundergraph_go",
+   "hash": "f0dc0fd166ce",
+   "reason": "Inspects goroutine stacks (runtime.Stack), which the in-browser interpreter does not reproduce."
+  },
+  {
+   "id": "dojo_5_backend-019.prompt#1",
+   "kind": "snippet",
+   "bank": "dojo_5_backend",
+   "hash": "79089b3b90c4",
+   "reason": "Deliberately deadlocks: Go reports 'all goroutines are asleep', the browser runner stops it at the time limit instead."
+  }
+ ],
+ "questions": [
+  {
+   "id": "customerio-089",
+   "kind": "question",
+   "bank": "customerio",
+   "hash": null,
+   "reason": "Includes a performance test that compiled Go passes but the interpreter is too slow for."
+  }
+ ]
+}

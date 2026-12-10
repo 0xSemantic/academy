@@ -1,0 +1,274 @@
+{
+ "sec_1_linux_networks-L01": [
+  {
+   "id": "kPPFNrlN3zo",
+   "kind": "video",
+   "title": "What is the CIA Triad",
+   "channel": "IBM Technology",
+   "minutes": 4.1,
+   "why": "A quick whiteboard recap of confidentiality, integrity and availability with real examples."
+  }
+ ],
+ "sec_1_linux_networks-L02": [
+  {
+   "id": "A3G-3hp88mo",
+   "kind": "video",
+   "title": "the Linux File System explained in 1,233 seconds // Linux for Hackers // EP 2",
+   "channel": "NetworkChuck",
+   "minutes": 20.6,
+   "why": "A hands-on terminal tour of the filesystem tree and paths, typed live."
+  },
+  {
+   "id": "42iQKuQodW4",
+   "kind": "video",
+   "title": "Linux Directories Explained in 100 Seconds",
+   "channel": "Fireship",
+   "minutes": 2.9,
+   "why": "A fast visual map of what each top-level directory is for."
+  }
+ ],
+ "sec_1_linux_networks-L03": [
+  {
+   "id": "4N4Q576i3zA",
+   "kind": "video",
+   "title": "Linux Crash Course - Understanding File Permissions",
+   "channel": "ByteByteGo",
+   "minutes": 4.5,
+   "why": "Animated breakdown of rwx and octal notation."
+  },
+  {
+   "id": "uF1V8dNr06w",
+   "kind": "video",
+   "title": "STOP Guessing Linux Permissions: SUID, SGID & Sticky Bit Explained",
+   "channel": "Deep Developer ",
+   "minutes": 7.3,
+   "why": "Shows the special bits the lesson covers, with live examples."
+  }
+ ],
+ "sec_1_linux_networks-L04": [
+  {
+   "id": "c5sQDB979c0",
+   "kind": "video",
+   "title": "How to Add Sudo Users in Linux Using /etc/sudoers.d",
+   "channel": "Learn Linux TV",
+   "minutes": 19.5,
+   "why": "A careful walkthrough of sudoers and least-privilege sudo rules."
+  }
+ ],
+ "sec_1_linux_networks-L05": [
+  {
+   "id": "5ER65GtElmo",
+   "kind": "video",
+   "title": "How to use the kill command in Linux (Linux Crash Course Series)",
+   "channel": "Learn Linux TV",
+   "minutes": 16.0,
+   "why": "Demonstrates signals, SIGTERM versus SIGKILL and finding PIDs live."
+  }
+ ],
+ "sec_1_linux_networks-L06": [
+  {
+   "id": "3kl62YSU9XA",
+   "kind": "video",
+   "title": "How To Manage Linux Services with systemctl and journalctl | Sysadmin Basics",
+   "channel": "Akamai Developers",
+   "minutes": 14.0,
+   "why": "Live demo of systemctl and journalctl on a real server."
+  }
+ ],
+ "sec_1_linux_networks-L07": [
+  {
+   "id": "0y6FtKsg6J4",
+   "kind": "video",
+   "title": "What is OSI Model | Real World Examples",
+   "channel": "ByteByteGo",
+   "minutes": 4.8,
+   "why": "Animated encapsulation through the layers with a real request."
+  }
+ ],
+ "sec_1_linux_networks-L08": [
+  {
+   "id": "hbdT_Q9DM8w",
+   "kind": "video",
+   "title": "Subnetting Explained: Networking Basics",
+   "channel": "WhiteboardDoodles",
+   "minutes": 11.6,
+   "why": "A visual walk through CIDR masks and subnet maths."
+  }
+ ],
+ "sec_1_linux_networks-L09": [
+  {
+   "id": "F27PLin3TV0",
+   "kind": "video",
+   "title": "TCP connection walkthrough | Networking tutorial (13 of 13)",
+   "channel": "Ben Eater",
+   "minutes": 9.5,
+   "why": "Reads a real TCP handshake packet by packet, sequence numbers included."
+  }
+ ],
+ "sec_1_linux_networks-L10": [
+  {
+   "id": "uOfonONtIuk",
+   "kind": "video",
+   "title": "How DNS Works - Computerphile",
+   "channel": "Computerphile",
+   "minutes": 8.1,
+   "why": "Clear explanation of recursion and resolution from a researcher."
+  },
+  {
+   "id": "27r4Bzuj5NQ",
+   "kind": "video",
+   "title": "Everything You Need to Know About DNS: Crash Course System Design #4",
+   "channel": "ByteByteGo",
+   "minutes": 5.8,
+   "why": "Animated diagram of resolvers, root, TLD and authoritative servers plus caching."
+  }
+ ],
+ "sec_1_linux_networks-L11": [
+  {
+   "id": "a-sBfyiXysI",
+   "kind": "video",
+   "title": "HTTP/1 to HTTP/2 to HTTP/3",
+   "channel": "ByteByteGo",
+   "minutes": 4.1,
+   "why": "Visual comparison of the HTTP versions the lesson ends on."
+  }
+ ],
+ "sec_1_linux_networks-L12": [
+  {
+   "id": "86cQJ0MMses",
+   "kind": "video",
+   "title": "TLS Handshake Explained - Computerphile",
+   "channel": "Computerphile",
+   "minutes": 17.0,
+   "why": "Step-by-step handshake on paper, including key exchange and certificates."
+  },
+  {
+   "id": "hqIRIdz-FpA",
+   "kind": "video",
+   "title": "What is the Certificate Transparency Log?",
+   "channel": "Cryptosense",
+   "minutes": 8.2,
+   "why": "Explains how CT logs catch mis-issued certificates."
+  }
+ ],
+ "sec_1_linux_networks-L13": [
+  {
+   "id": "SFdcbdhOs90",
+   "kind": "video",
+   "title": "Understanding Linux Logging: Var Log, Journal, and Logger",
+   "channel": "Red Hat Enterprise Linux",
+   "minutes": 6.6,
+   "why": "Official tour of /var/log and the journal."
+  }
+ ],
+ "sec_1_linux_networks-L14": [
+  {
+   "id": "01ajHxPLxAw",
+   "kind": "video",
+   "title": "Network Address Translation - Computerphile",
+   "channel": "Computerphile",
+   "minutes": 10.8,
+   "why": "Explains how NAT rewrites addresses and tracks connections."
+  },
+  {
+   "id": "mu-UKKGBcN0",
+   "kind": "video",
+   "title": "IPTables vs Nftables: Which One Should You Use?",
+   "channel": "Red Hat Enterprise Linux",
+   "minutes": 8.6,
+   "why": "Shows how iptables and nftables differ in practice."
+  }
+ ],
+ "sec_1_linux_networks-L15": [
+  {
+   "id": "hWc-ddF5g1I",
+   "kind": "video",
+   "title": "Introduction to TCPDUMP",
+   "channel": "David Mahler",
+   "minutes": 18.8,
+   "why": "A calm live demo of tcpdump and BPF filters."
+  },
+  {
+   "id": "OU-A2EmVrKQ",
+   "kind": "video",
+   "title": "Learn Wireshark! Tutorial for BEGINNERS",
+   "channel": "Chris Greer",
+   "minutes": 16.2,
+   "why": "Shows how to read packet headers in Wireshark, from a packet-analysis specialist."
+  }
+ ],
+ "sec_1_linux_networks-L16": [
+  {
+   "id": "4t4kBkMsDbQ",
+   "kind": "video",
+   "title": "Nmap Tutorial to find Network Vulnerabilities",
+   "channel": "NetworkChuck",
+   "minutes": 17.1,
+   "why": "Live demo of scan types and port states against a lab."
+  }
+ ],
+ "sec_1_linux_networks-L17": [
+  {
+   "id": "sBrAVQumqjs",
+   "kind": "video",
+   "title": "5 Must Have Tweaks to Secure OpenSSH",
+   "channel": "Learn Linux TV",
+   "minutes": 21.8,
+   "why": "Applies the sshd_config hardening steps from the lesson."
+  },
+  {
+   "id": "kgdoVeyoO2E",
+   "kind": "video",
+   "title": "Fail2ban Tutorial | How to Secure Your Server",
+   "channel": "Akamai Developers",
+   "minutes": 11.8,
+   "why": "Shows fail2ban jails banning brute-force attempts."
+  }
+ ],
+ "sec_1_linux_networks-L18": [
+  {
+   "id": "9RfsRn7m7OE",
+   "kind": "video",
+   "title": "What Is SIEM?",
+   "channel": "IBM Technology",
+   "minutes": 4.5,
+   "why": "Short overview of what a SIEM collects and correlates."
+  }
+ ],
+ "sec_1_linux_networks-L19": [
+  {
+   "id": "cVTUeEoJgEg",
+   "kind": "video",
+   "title": "How ARP Poisoning Works // Man-in-the-Middle",
+   "channel": "Chris Greer",
+   "minutes": 13.5,
+   "why": "Shows ARP poisoning in a capture so you can spot it in a lab."
+  },
+  {
+   "id": "7MT1F0O3_Yw",
+   "kind": "video",
+   "title": "DNS Cache Poisoning - Computerphile",
+   "channel": "Computerphile",
+   "minutes": 11.1,
+   "why": "Explains how cache poisoning works and why DNSSEC and randomisation defend against it."
+  }
+ ],
+ "sec_1_linux_networks-L20": [
+  {
+   "id": "X2UiMLxRdhE",
+   "kind": "video",
+   "title": "Incident Response - CompTIA Security+ SY0-701 - 4.8",
+   "channel": "Professor Messer",
+   "minutes": 9.2,
+   "why": "A concise run through the incident response phases."
+  },
+  {
+   "id": "yn6CPQ9RioA",
+   "kind": "video",
+   "title": "Zero Trust Explained in 4 mins",
+   "channel": "IBM Technology",
+   "minutes": 3.7,
+   "why": "Quick visual of the zero trust model."
+  }
+ ]
+}

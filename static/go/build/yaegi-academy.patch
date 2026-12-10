@@ -1,0 +1,3152 @@
+diff -ruN '--exclude=go1_22_*.go' '--exclude=tmp' pristine/yaegi/interp/cfg.go gowasm/yaegi/interp/cfg.go
+--- pristine/yaegi/interp/cfg.go	2026-12-06 12:26:42.253707139 +0100
++++ gowasm/yaegi/interp/cfg.go	2026-12-06 12:19:26.303145613 +0100
+@@ -790,6 +790,10 @@
+ 					dest.gen = nop
+ 				case isFuncField(dest):
+ 					// Setting a struct field of function type requires an extra step. Do not optimize.
++				case n.nleft > 1 && (isCall(src) || src.action == aRecv || src.action == aCompositeLit):
++					// Semantic Academy fix: in a parallel assignment, the shortcuts
++					// below set n.gen = nop for the whole statement, which drops the
++					// other pairs. Keep the regular assign for every pair.
+ 				case isCall(src) && !isInterfaceSrc(dest.typ) && n.kind != defineStmt:
+ 					// Call action may perform the assignment directly.
+ 					if dest.typ.id() != src.typ.id() {
+@@ -919,6 +923,14 @@
+ 			if err != nil {
+ 				break
+ 			}
++			// Semantic Academy fix: a non-constant untyped operand such as `1 << s`
++			// (variable shift count) already owns a frame slot allocated with the
++			// default type int. If the typecheck above resolved its type from the
++			// other operand (e.g. `u64 >= 1<<s`), retype the slot accordingly,
++			// otherwise the shift stores a uint64 into an int slot and panics.
++			for _, c := range []*node{c0, c1} {
++				retypeFrameSlot(c, sc)
++			}
+ 
+ 			switch n.action {
+ 			case aRem:
+@@ -1234,7 +1246,9 @@
+ 					}
+ 				case n.anc.kind == returnStmt:
+ 					// Store result directly to frame output location, to avoid a frame copy.
+-					n.findex = 0
++					// Semantic Academy fix: use the position of the call in the return
++					// list, not always 0 (`return x, len(s)` returned x twice).
++					n.findex = childPos(n)
+ 				case bname == "cap" && isInConstOrTypeDecl(n):
+ 					t := n.child[1].typ.TypeOf()
+ 					for t.Kind() == reflect.Ptr {
+@@ -2299,6 +2313,27 @@
+ }
+ 
+ // fixUntyped propagates implicit type conversions for untyped binary expressions.
++// retypeFrameSlot updates the frame slot type of a non-constant binary or
++// paren expression whose type was changed after its slot was allocated
++// (Semantic Academy fix, see binaryExpr in cfg).
++func retypeFrameSlot(n *node, sc *scope) {
++	if n.rval.IsValid() || (n.kind != binaryExpr && n.kind != parenExpr) || n.typ == nil || n.typ.untyped {
++		return
++	}
++	if n.level != 0 || n.findex < 0 || n.findex >= len(sc.types) || (n.anc != nil && n.anc.kind == returnStmt) {
++		return
++	}
++	ft := n.typ.frameType()
++	if ft == nil || sc.types[n.findex] == ft {
++		return
++	}
++	if old := sc.types[n.findex]; old != nil && old.Kind() == ft.Kind() {
++		return
++	}
++	sc.types[n.findex] = ft
++	fixUntyped(n, sc)
++}
++
+ func fixUntyped(nod *node, sc *scope) {
+ 	nod.Walk(func(n *node) bool {
+ 		if n == nod || (n.kind != binaryExpr && n.kind != parenExpr) || !n.typ.untyped {
+diff -ruN '--exclude=go1_22_*.go' '--exclude=tmp' pristine/yaegi/interp/generic.go gowasm/yaegi/interp/generic.go
+--- pristine/yaegi/interp/generic.go	2026-12-06 12:26:42.253798761 +0100
++++ gowasm/yaegi/interp/generic.go	2026-12-06 12:05:19.449472755 +0100
+@@ -1,6 +1,7 @@
+ package interp
+ 
+ import (
++	"reflect"
+ 	"strings"
+ 	"sync/atomic"
+ )
+@@ -209,9 +210,12 @@
+ }
+ 
+ func inferTypesFromCall(sc *scope, fun *node, args []*node) ([]*itype, error) {
++	// Rewritten for Semantic Academy: bind type parameters by name (not by
++	// order of appearance), support variadic parameters, untyped constant
++	// arguments, and core type inference from constraints such as ~[]E.
+ 	ftn := fun.typ.node
+-	// Fill the map of parameter types, indexed by type param ident.
+ 	paramTypes := map[string]*itype{}
++	order := []string{}
+ 	for _, c := range ftn.child[0].child {
+ 		typ, err := nodeType(fun.interp, sc, c.lastChild())
+ 		if err != nil {
+@@ -219,85 +223,157 @@
+ 		}
+ 		for _, cc := range c.child[:len(c.child)-1] {
+ 			paramTypes[cc.ident] = typ
++			order = append(order, cc.ident)
+ 		}
+ 	}
+-
+-	var inferTypes func(*itype, *itype) ([]*itype, error)
+-	inferTypes = func(param, input *itype) ([]*itype, error) {
++	bound := map[string]*itype{}
++	isParam := func(t *itype) bool {
++		if t == nil {
++			return false
++		}
++		_, ok := paramTypes[t.name]
++		return ok && (t.cat == genericT || t.cat == nilT)
++	}
++	var unify func(param, input *itype, depth int)
++	unify = func(param, input *itype, depth int) {
++		if param == nil || input == nil || depth > 20 {
++			return
++		}
++		if isParam(param) {
++			if bound[param.name] == nil {
++				if input.untyped {
++					input = sc.fixType(input)
++				}
++				bound[param.name] = input
++			}
++			return
++		}
++		in := input
++		if in.cat != param.cat && in.cat != valueT {
++			if u := in.underlying(); u != nil {
++				in = u
++			}
++		}
+ 		switch param.cat {
+-		case chanT, ptrT, sliceT:
+-			return inferTypes(param.val, input.val)
+-
+-		case mapT:
+-			k, err := inferTypes(param.key, input.key)
+-			if err != nil {
+-				return nil, err
++		case variadicT:
++			unify(param.val, input, depth+1)
++		case chanT, chanSendT, chanRecvT, ptrT, sliceT, arrayT:
++			if in.val != nil {
++				unify(param.val, in.val, depth+1)
++			} else if in.cat == valueT && in.rtype != nil {
++				if k := in.rtype.Kind(); k == reflect.Slice || k == reflect.Array || k == reflect.Ptr || k == reflect.Chan {
++					unify(param.val, valueTOf(in.rtype.Elem()), depth+1)
++				}
+ 			}
+-			v, err := inferTypes(param.val, input.val)
+-			if err != nil {
+-				return nil, err
++		case mapT:
++			if in.key != nil {
++				unify(param.key, in.key, depth+1)
++				unify(param.val, in.val, depth+1)
++			} else if in.cat == valueT && in.rtype != nil && in.rtype.Kind() == reflect.Map {
++				unify(param.key, valueTOf(in.rtype.Key()), depth+1)
++				unify(param.val, valueTOf(in.rtype.Elem()), depth+1)
+ 			}
+-			return append(k, v...), nil
+-
+ 		case structT:
+-			lt := []*itype{}
+ 			for i, f := range param.field {
+-				nl, err := inferTypes(f.typ, input.field[i].typ)
+-				if err != nil {
+-					return nil, err
++				if i < len(in.field) {
++					unify(f.typ, in.field[i].typ, depth+1)
+ 				}
+-				lt = append(lt, nl...)
+ 			}
+-			return lt, nil
+-
+ 		case funcT:
+-			lt := []*itype{}
+-			for i, t := range param.arg {
+-				if i >= len(input.arg) {
+-					break
++			if in.cat == funcT {
++				for i, t := range param.arg {
++					if i < len(in.arg) {
++						unify(t, in.arg[i], depth+1)
++					}
+ 				}
+-				nl, err := inferTypes(t, input.arg[i])
+-				if err != nil {
+-					return nil, err
++				for i, t := range param.ret {
++					if i < len(in.ret) {
++						unify(t, in.ret[i], depth+1)
++					}
+ 				}
+-				lt = append(lt, nl...)
+-			}
+-			for i, t := range param.ret {
+-				if i >= len(input.ret) {
+-					break
++			} else if in.cat == valueT && in.rtype != nil && in.rtype.Kind() == reflect.Func {
++				rt := in.rtype
++				for i, t := range param.arg {
++					if i < rt.NumIn() {
++						unify(t, valueTOf(rt.In(i)), depth+1)
++					}
+ 				}
+-				nl, err := inferTypes(t, input.ret[i])
+-				if err != nil {
+-					return nil, err
++				for i, t := range param.ret {
++					if i < rt.NumOut() {
++						unify(t, valueTOf(rt.Out(i)), depth+1)
++					}
+ 				}
+-				lt = append(lt, nl...)
+-			}
+-			return lt, nil
+-
+-		case nilT:
+-			if paramTypes[param.name] != nil {
+-				return []*itype{input}, nil
+ 			}
+-
+-		case genericT:
+-			return []*itype{input}, nil
+ 		}
+-		return nil, nil
+ 	}
+ 
+-	types := []*itype{}
+-	for i, c := range ftn.child[1].child {
++	ellipsis := len(args) > 0 && args[0].anc != nil && args[0].anc.action == aCallSlice
++	params := ftn.child[1].child
++	ai := 0
++	for pi, c := range params {
+ 		typ, err := nodeType(fun.interp, sc, c.lastChild())
+ 		if err != nil {
+ 			return nil, err
+ 		}
+-		lt, err := inferTypes(typ, args[i].typ)
+-		if err != nil {
+-			return nil, err
++		names := len(c.child) - 1
++		if names < 1 {
++			names = 1
++		}
++		for k := 0; k < names; k++ {
++			if ai >= len(args) {
++				break
++			}
++			if typ.cat == variadicT && pi == len(params)-1 {
++				if ellipsis {
++					unify(sliceOf(typ.val), args[ai].typ, 0)
++					ai = len(args)
++					break
++				}
++				for ; ai < len(args); ai++ {
++					if args[ai].typ != nil && !args[ai].typ.untyped {
++						unify(typ.val, args[ai].typ, 0)
++					}
++				}
++				for _, a := range args {
++					unify(typ.val, a.typ, 0)
++				}
++				break
++			}
++			unify(typ, args[ai].typ, 0)
++			ai++
+ 		}
+-		types = append(types, lt...)
+ 	}
+-
++	// Core type inference: S ~[]E with S known gives E.
++	for changed := true; changed; {
++		changed = false
++		for _, name := range order {
++			bt := bound[name]
++			ct := paramTypes[name]
++			if bt == nil || ct == nil {
++				continue
++			}
++			cores := ct.ulconstraint
++			switch ct.cat {
++			case sliceT, mapT, ptrT, chanT, arrayT, funcT:
++				// A ~T constraint may be typed as T itself.
++				cores = append([]*itype{ct}, cores...)
++			}
++			for _, u := range cores {
++				before := len(bound)
++				unify(u, bt, 0)
++				if len(bound) > before {
++					changed = true
++				}
++			}
++		}
++	}
++	types := []*itype{}
++	for _, name := range order {
++		if bound[name] == nil {
++			break
++		}
++		types = append(types, bound[name])
++	}
+ 	return types, nil
+ }
+ 
+diff -ruN '--exclude=go1_22_*.go' '--exclude=tmp' pristine/yaegi/interp/interp.go gowasm/yaegi/interp/interp.go
+--- pristine/yaegi/interp/interp.go	2026-12-06 12:26:42.253836792 +0100
++++ gowasm/yaegi/interp/interp.go	2026-12-06 11:59:10.814769350 +0100
+@@ -409,6 +409,8 @@
+ 	bltnCopy     = "copy"
+ 	bltnDelete   = "delete"
+ 	bltnLen      = "len"
++	bltnMax      = "max"
++	bltnMin      = "min"
+ 	bltnMake     = "make"
+ 	bltnNew      = "new"
+ 	bltnOffsetof = "unsafe.Offsetof"
+@@ -464,6 +466,8 @@
+ 		bltnCopy:    {kind: bltnSym, builtin: _copy},
+ 		bltnDelete:  {kind: bltnSym, builtin: _delete},
+ 		bltnLen:     {kind: bltnSym, builtin: _len},
++		bltnMax:     {kind: bltnSym, builtin: _max},
++		bltnMin:     {kind: bltnSym, builtin: _min},
+ 		bltnMake:    {kind: bltnSym, builtin: _make},
+ 		bltnNew:     {kind: bltnSym, builtin: _new},
+ 		bltnPanic:   {kind: bltnSym, builtin: _panic},
+diff -ruN '--exclude=go1_22_*.go' '--exclude=tmp' pristine/yaegi/interp/op.go gowasm/yaegi/interp/op.go
+--- pristine/yaegi/interp/op.go	2026-12-06 12:26:42.253967557 +0100
++++ gowasm/yaegi/interp/op.go	2026-12-06 12:18:24.851318709 +0100
+@@ -2619,6 +2619,9 @@
+ }
+ 
+ func equal(n *node) {
++	if genIfaceConcreteEqual(n, false) { // Semantic Academy fix
++		return
++	}
+ 	tnext := getExec(n.tnext)
+ 	dest := genValueOutput(n, reflect.TypeOf(true))
+ 	typ := n.typ.concrete().TypeOf()
+@@ -2646,17 +2649,17 @@
+ 				n.exec = func(f *frame) bltn {
+ 					i1 := v1(f).Interface()
+ 					if i0 == i1 {
+-						dest(f).SetBool(true)
++						setBoolV(dest(f), true)
+ 						return tnext
+ 					}
+-					dest(f).SetBool(false)
++					setBoolV(dest(f), false)
+ 					return fnext
+ 				}
+ 			} else {
+ 				dest := genValue(n)
+ 				n.exec = func(f *frame) bltn {
+ 					i1 := v1(f).Interface()
+-					dest(f).SetBool(i0 == i1)
++					setBoolV(dest(f), i0 == i1)
+ 					return tnext
+ 				}
+ 			}
+@@ -2668,17 +2671,17 @@
+ 				n.exec = func(f *frame) bltn {
+ 					i0 := v0(f).Interface()
+ 					if i0 == i1 {
+-						dest(f).SetBool(true)
++						setBoolV(dest(f), true)
+ 						return tnext
+ 					}
+-					dest(f).SetBool(false)
++					setBoolV(dest(f), false)
+ 					return fnext
+ 				}
+ 			} else {
+ 				dest := genValue(n)
+ 				n.exec = func(f *frame) bltn {
+ 					i0 := v0(f).Interface()
+-					dest(f).SetBool(i0 == i1)
++					setBoolV(dest(f), i0 == i1)
+ 					return tnext
+ 				}
+ 			}
+@@ -2691,10 +2694,10 @@
+ 					i0 := v0(f).Interface()
+ 					i1 := v1(f).Interface()
+ 					if i0 == i1 {
+-						dest(f).SetBool(true)
++						setBoolV(dest(f), true)
+ 						return tnext
+ 					}
+-					dest(f).SetBool(false)
++					setBoolV(dest(f), false)
+ 					return fnext
+ 				}
+ 			} else {
+@@ -2702,7 +2705,7 @@
+ 				n.exec = func(f *frame) bltn {
+ 					i0 := v0(f).Interface()
+ 					i1 := v1(f).Interface()
+-					dest(f).SetBool(i0 == i1)
++					setBoolV(dest(f), i0 == i1)
+ 					return tnext
+ 				}
+ 			}
+@@ -2722,10 +2725,10 @@
+ 				i0 := v0(f).Interface()
+ 				i1 := v1(f).Interface()
+ 				if i0 == i1 {
+-					dest(f).SetBool(true)
++					setBoolV(dest(f), true)
+ 					return tnext
+ 				}
+-				dest(f).SetBool(false)
++				setBoolV(dest(f), false)
+ 				return fnext
+ 			}
+ 		} else {
+@@ -2733,7 +2736,7 @@
+ 			n.exec = func(f *frame) bltn {
+ 				i0 := v0(f).Interface()
+ 				i1 := v1(f).Interface()
+-				dest(f).SetBool(i0 == i1)
++				setBoolV(dest(f), i0 == i1)
+ 				return tnext
+ 			}
+ 		}
+@@ -2760,16 +2763,16 @@
+ 				n.exec = func(f *frame) bltn {
+ 					_, s1 := v1(f)
+ 					if s0 == s1 {
+-						dest(f).SetBool(true)
++						setBoolV(dest(f), true)
+ 						return tnext
+ 					}
+-					dest(f).SetBool(false)
++					setBoolV(dest(f), false)
+ 					return fnext
+ 				}
+ 			} else {
+ 				n.exec = func(f *frame) bltn {
+ 					_, s1 := v1(f)
+-					dest(f).SetBool(s0 == s1)
++					setBoolV(dest(f), s0 == s1)
+ 					return tnext
+ 				}
+ 			}
+@@ -2781,16 +2784,16 @@
+ 				n.exec = func(f *frame) bltn {
+ 					_, s0 := v0(f)
+ 					if s0 == s1 {
+-						dest(f).SetBool(true)
++						setBoolV(dest(f), true)
+ 						return tnext
+ 					}
+-					dest(f).SetBool(false)
++					setBoolV(dest(f), false)
+ 					return fnext
+ 				}
+ 			} else {
+ 				n.exec = func(f *frame) bltn {
+ 					_, s0 := v0(f)
+-					dest(f).SetBool(s0 == s1)
++					setBoolV(dest(f), s0 == s1)
+ 					return tnext
+ 				}
+ 			}
+@@ -2803,17 +2806,17 @@
+ 					_, s0 := v0(f)
+ 					_, s1 := v1(f)
+ 					if s0 == s1 {
+-						dest(f).SetBool(true)
++						setBoolV(dest(f), true)
+ 						return tnext
+ 					}
+-					dest(f).SetBool(false)
++					setBoolV(dest(f), false)
+ 					return fnext
+ 				}
+ 			} else {
+ 				n.exec = func(f *frame) bltn {
+ 					_, s0 := v0(f)
+ 					_, s1 := v1(f)
+-					dest(f).SetBool(s0 == s1)
++					setBoolV(dest(f), s0 == s1)
+ 					return tnext
+ 				}
+ 			}
+@@ -2837,16 +2840,16 @@
+ 				n.exec = func(f *frame) bltn {
+ 					_, s1 := v1(f)
+ 					if s0 == s1 {
+-						dest(f).SetBool(true)
++						setBoolV(dest(f), true)
+ 						return tnext
+ 					}
+-					dest(f).SetBool(false)
++					setBoolV(dest(f), false)
+ 					return fnext
+ 				}
+ 			} else {
+ 				n.exec = func(f *frame) bltn {
+ 					_, s1 := v1(f)
+-					dest(f).SetBool(s0 == s1)
++					setBoolV(dest(f), s0 == s1)
+ 					return tnext
+ 				}
+ 			}
+@@ -2858,17 +2861,17 @@
+ 				n.exec = func(f *frame) bltn {
+ 					_, s0 := v0(f)
+ 					if s0 == s1 {
+-						dest(f).SetBool(true)
++						setBoolV(dest(f), true)
+ 						return tnext
+ 					}
+-					dest(f).SetBool(false)
++					setBoolV(dest(f), false)
+ 					return fnext
+ 				}
+ 			} else {
+ 				dest := genValue(n)
+ 				n.exec = func(f *frame) bltn {
+ 					_, s0 := v0(f)
+-					dest(f).SetBool(s0 == s1)
++					setBoolV(dest(f), s0 == s1)
+ 					return tnext
+ 				}
+ 			}
+@@ -2881,10 +2884,10 @@
+ 					_, s0 := v0(f)
+ 					_, s1 := v1(f)
+ 					if s0 == s1 {
+-						dest(f).SetBool(true)
++						setBoolV(dest(f), true)
+ 						return tnext
+ 					}
+-					dest(f).SetBool(false)
++					setBoolV(dest(f), false)
+ 					return fnext
+ 				}
+ 			} else {
+@@ -2892,7 +2895,7 @@
+ 				n.exec = func(f *frame) bltn {
+ 					_, s0 := v0(f)
+ 					_, s1 := v1(f)
+-					dest(f).SetBool(s0 == s1)
++					setBoolV(dest(f), s0 == s1)
+ 					return tnext
+ 				}
+ 			}
+@@ -2916,17 +2919,17 @@
+ 				n.exec = func(f *frame) bltn {
+ 					_, s1 := v1(f)
+ 					if s0 == s1 {
+-						dest(f).SetBool(true)
++						setBoolV(dest(f), true)
+ 						return tnext
+ 					}
+-					dest(f).SetBool(false)
++					setBoolV(dest(f), false)
+ 					return fnext
+ 				}
+ 			} else {
+ 				dest := genValue(n)
+ 				n.exec = func(f *frame) bltn {
+ 					_, s1 := v1(f)
+-					dest(f).SetBool(s0 == s1)
++					setBoolV(dest(f), s0 == s1)
+ 					return tnext
+ 				}
+ 			}
+@@ -2938,17 +2941,17 @@
+ 				n.exec = func(f *frame) bltn {
+ 					_, s0 := v0(f)
+ 					if s0 == s1 {
+-						dest(f).SetBool(true)
++						setBoolV(dest(f), true)
+ 						return tnext
+ 					}
+-					dest(f).SetBool(false)
++					setBoolV(dest(f), false)
+ 					return fnext
+ 				}
+ 			} else {
+ 				dest := genValue(n)
+ 				n.exec = func(f *frame) bltn {
+ 					_, s0 := v0(f)
+-					dest(f).SetBool(s0 == s1)
++					setBoolV(dest(f), s0 == s1)
+ 					return tnext
+ 				}
+ 			}
+@@ -2961,10 +2964,10 @@
+ 					_, s0 := v0(f)
+ 					_, s1 := v1(f)
+ 					if s0 == s1 {
+-						dest(f).SetBool(true)
++						setBoolV(dest(f), true)
+ 						return tnext
+ 					}
+-					dest(f).SetBool(false)
++					setBoolV(dest(f), false)
+ 					return fnext
+ 				}
+ 			} else {
+@@ -2972,7 +2975,7 @@
+ 				n.exec = func(f *frame) bltn {
+ 					_, s0 := v0(f)
+ 					_, s1 := v1(f)
+-					dest(f).SetBool(s0 == s1)
++					setBoolV(dest(f), s0 == s1)
+ 					return tnext
+ 				}
+ 			}
+@@ -2996,17 +2999,17 @@
+ 				n.exec = func(f *frame) bltn {
+ 					_, s1 := v1(f)
+ 					if s0 == s1 {
+-						dest(f).SetBool(true)
++						setBoolV(dest(f), true)
+ 						return tnext
+ 					}
+-					dest(f).SetBool(false)
++					setBoolV(dest(f), false)
+ 					return fnext
+ 				}
+ 			} else {
+ 				dest := genValue(n)
+ 				n.exec = func(f *frame) bltn {
+ 					_, s1 := v1(f)
+-					dest(f).SetBool(s0 == s1)
++					setBoolV(dest(f), s0 == s1)
+ 					return tnext
+ 				}
+ 			}
+@@ -3018,17 +3021,17 @@
+ 				n.exec = func(f *frame) bltn {
+ 					_, s0 := v0(f)
+ 					if s0 == s1 {
+-						dest(f).SetBool(true)
++						setBoolV(dest(f), true)
+ 						return tnext
+ 					}
+-					dest(f).SetBool(false)
++					setBoolV(dest(f), false)
+ 					return fnext
+ 				}
+ 			} else {
+ 				dest := genValue(n)
+ 				n.exec = func(f *frame) bltn {
+ 					_, s0 := v0(f)
+-					dest(f).SetBool(s0 == s1)
++					setBoolV(dest(f), s0 == s1)
+ 					return tnext
+ 				}
+ 			}
+@@ -3041,10 +3044,10 @@
+ 					_, s0 := v0(f)
+ 					_, s1 := v1(f)
+ 					if s0 == s1 {
+-						dest(f).SetBool(true)
++						setBoolV(dest(f), true)
+ 						return tnext
+ 					}
+-					dest(f).SetBool(false)
++					setBoolV(dest(f), false)
+ 					return fnext
+ 				}
+ 			} else {
+@@ -3052,7 +3055,7 @@
+ 				n.exec = func(f *frame) bltn {
+ 					_, s0 := v0(f)
+ 					_, s1 := v1(f)
+-					dest(f).SetBool(s0 == s1)
++					setBoolV(dest(f), s0 == s1)
+ 					return tnext
+ 				}
+ 			}
+@@ -3076,16 +3079,16 @@
+ 				n.exec = func(f *frame) bltn {
+ 					s1 := v1(f)
+ 					if s0 == s1 {
+-						dest(f).SetBool(true)
++						setBoolV(dest(f), true)
+ 						return tnext
+ 					}
+-					dest(f).SetBool(false)
++					setBoolV(dest(f), false)
+ 					return fnext
+ 				}
+ 			} else {
+ 				n.exec = func(f *frame) bltn {
+ 					s1 := v1(f)
+-					dest(f).SetBool(s0 == s1)
++					setBoolV(dest(f), s0 == s1)
+ 					return tnext
+ 				}
+ 			}
+@@ -3097,17 +3100,17 @@
+ 				n.exec = func(f *frame) bltn {
+ 					s0 := v0(f)
+ 					if s0 == s1 {
+-						dest(f).SetBool(true)
++						setBoolV(dest(f), true)
+ 						return tnext
+ 					}
+-					dest(f).SetBool(false)
++					setBoolV(dest(f), false)
+ 					return fnext
+ 				}
+ 			} else {
+ 				dest := genValue(n)
+ 				n.exec = func(f *frame) bltn {
+ 					s0 := v0(f)
+-					dest(f).SetBool(s0 == s1)
++					setBoolV(dest(f), s0 == s1)
+ 					return tnext
+ 				}
+ 			}
+@@ -3120,17 +3123,17 @@
+ 					s0 := v0(f)
+ 					s1 := v1(f)
+ 					if s0 == s1 {
+-						dest(f).SetBool(true)
++						setBoolV(dest(f), true)
+ 						return tnext
+ 					}
+-					dest(f).SetBool(false)
++					setBoolV(dest(f), false)
+ 					return fnext
+ 				}
+ 			} else {
+ 				n.exec = func(f *frame) bltn {
+ 					s0 := v0(f)
+ 					s1 := v1(f)
+-					dest(f).SetBool(s0 == s1)
++					setBoolV(dest(f), s0 == s1)
+ 					return tnext
+ 				}
+ 			}
+@@ -3154,17 +3157,17 @@
+ 				n.exec = func(f *frame) bltn {
+ 					i1 := v1(f).Interface()
+ 					if i0 == i1 {
+-						dest(f).SetBool(true)
++						setBoolV(dest(f), true)
+ 						return tnext
+ 					}
+-					dest(f).SetBool(false)
++					setBoolV(dest(f), false)
+ 					return fnext
+ 				}
+ 			} else {
+ 				dest := genValue(n)
+ 				n.exec = func(f *frame) bltn {
+ 					i1 := v1(f).Interface()
+-					dest(f).SetBool(i0 == i1)
++					setBoolV(dest(f), i0 == i1)
+ 					return tnext
+ 				}
+ 			}
+@@ -3176,17 +3179,17 @@
+ 				n.exec = func(f *frame) bltn {
+ 					i0 := v0(f).Interface()
+ 					if i0 == i1 {
+-						dest(f).SetBool(true)
++						setBoolV(dest(f), true)
+ 						return tnext
+ 					}
+-					dest(f).SetBool(false)
++					setBoolV(dest(f), false)
+ 					return fnext
+ 				}
+ 			} else {
+ 				dest := genValue(n)
+ 				n.exec = func(f *frame) bltn {
+ 					i0 := v0(f).Interface()
+-					dest(f).SetBool(i0 == i1)
++					setBoolV(dest(f), i0 == i1)
+ 					return tnext
+ 				}
+ 			}
+@@ -3199,10 +3202,10 @@
+ 					i0 := v0(f).Interface()
+ 					i1 := v1(f).Interface()
+ 					if i0 == i1 {
+-						dest(f).SetBool(true)
++						setBoolV(dest(f), true)
+ 						return tnext
+ 					}
+-					dest(f).SetBool(false)
++					setBoolV(dest(f), false)
+ 					return fnext
+ 				}
+ 			} else {
+@@ -3210,7 +3213,7 @@
+ 				n.exec = func(f *frame) bltn {
+ 					i0 := v0(f).Interface()
+ 					i1 := v1(f).Interface()
+-					dest(f).SetBool(i0 == i1)
++					setBoolV(dest(f), i0 == i1)
+ 					return tnext
+ 				}
+ 			}
+@@ -3246,16 +3249,16 @@
+ 				n.exec = func(f *frame) bltn {
+ 					_, s1 := v1(f)
+ 					if s0 > s1 {
+-						dest(f).SetBool(true)
++						setBoolV(dest(f), true)
+ 						return tnext
+ 					}
+-					dest(f).SetBool(false)
++					setBoolV(dest(f), false)
+ 					return fnext
+ 				}
+ 			} else {
+ 				n.exec = func(f *frame) bltn {
+ 					_, s1 := v1(f)
+-					dest(f).SetBool(s0 > s1)
++					setBoolV(dest(f), s0 > s1)
+ 					return tnext
+ 				}
+ 			}
+@@ -3267,16 +3270,16 @@
+ 				n.exec = func(f *frame) bltn {
+ 					_, s0 := v0(f)
+ 					if s0 > s1 {
+-						dest(f).SetBool(true)
++						setBoolV(dest(f), true)
+ 						return tnext
+ 					}
+-					dest(f).SetBool(false)
++					setBoolV(dest(f), false)
+ 					return fnext
+ 				}
+ 			} else {
+ 				n.exec = func(f *frame) bltn {
+ 					_, s0 := v0(f)
+-					dest(f).SetBool(s0 > s1)
++					setBoolV(dest(f), s0 > s1)
+ 					return tnext
+ 				}
+ 			}
+@@ -3289,17 +3292,17 @@
+ 					_, s0 := v0(f)
+ 					_, s1 := v1(f)
+ 					if s0 > s1 {
+-						dest(f).SetBool(true)
++						setBoolV(dest(f), true)
+ 						return tnext
+ 					}
+-					dest(f).SetBool(false)
++					setBoolV(dest(f), false)
+ 					return fnext
+ 				}
+ 			} else {
+ 				n.exec = func(f *frame) bltn {
+ 					_, s0 := v0(f)
+ 					_, s1 := v1(f)
+-					dest(f).SetBool(s0 > s1)
++					setBoolV(dest(f), s0 > s1)
+ 					return tnext
+ 				}
+ 			}
+@@ -3323,16 +3326,16 @@
+ 				n.exec = func(f *frame) bltn {
+ 					_, s1 := v1(f)
+ 					if s0 > s1 {
+-						dest(f).SetBool(true)
++						setBoolV(dest(f), true)
+ 						return tnext
+ 					}
+-					dest(f).SetBool(false)
++					setBoolV(dest(f), false)
+ 					return fnext
+ 				}
+ 			} else {
+ 				n.exec = func(f *frame) bltn {
+ 					_, s1 := v1(f)
+-					dest(f).SetBool(s0 > s1)
++					setBoolV(dest(f), s0 > s1)
+ 					return tnext
+ 				}
+ 			}
+@@ -3344,17 +3347,17 @@
+ 				n.exec = func(f *frame) bltn {
+ 					_, s0 := v0(f)
+ 					if s0 > s1 {
+-						dest(f).SetBool(true)
++						setBoolV(dest(f), true)
+ 						return tnext
+ 					}
+-					dest(f).SetBool(false)
++					setBoolV(dest(f), false)
+ 					return fnext
+ 				}
+ 			} else {
+ 				dest := genValue(n)
+ 				n.exec = func(f *frame) bltn {
+ 					_, s0 := v0(f)
+-					dest(f).SetBool(s0 > s1)
++					setBoolV(dest(f), s0 > s1)
+ 					return tnext
+ 				}
+ 			}
+@@ -3367,10 +3370,10 @@
+ 					_, s0 := v0(f)
+ 					_, s1 := v1(f)
+ 					if s0 > s1 {
+-						dest(f).SetBool(true)
++						setBoolV(dest(f), true)
+ 						return tnext
+ 					}
+-					dest(f).SetBool(false)
++					setBoolV(dest(f), false)
+ 					return fnext
+ 				}
+ 			} else {
+@@ -3378,7 +3381,7 @@
+ 				n.exec = func(f *frame) bltn {
+ 					_, s0 := v0(f)
+ 					_, s1 := v1(f)
+-					dest(f).SetBool(s0 > s1)
++					setBoolV(dest(f), s0 > s1)
+ 					return tnext
+ 				}
+ 			}
+@@ -3402,17 +3405,17 @@
+ 				n.exec = func(f *frame) bltn {
+ 					_, s1 := v1(f)
+ 					if s0 > s1 {
+-						dest(f).SetBool(true)
++						setBoolV(dest(f), true)
+ 						return tnext
+ 					}
+-					dest(f).SetBool(false)
++					setBoolV(dest(f), false)
+ 					return fnext
+ 				}
+ 			} else {
+ 				dest := genValue(n)
+ 				n.exec = func(f *frame) bltn {
+ 					_, s1 := v1(f)
+-					dest(f).SetBool(s0 > s1)
++					setBoolV(dest(f), s0 > s1)
+ 					return tnext
+ 				}
+ 			}
+@@ -3424,17 +3427,17 @@
+ 				n.exec = func(f *frame) bltn {
+ 					_, s0 := v0(f)
+ 					if s0 > s1 {
+-						dest(f).SetBool(true)
++						setBoolV(dest(f), true)
+ 						return tnext
+ 					}
+-					dest(f).SetBool(false)
++					setBoolV(dest(f), false)
+ 					return fnext
+ 				}
+ 			} else {
+ 				dest := genValue(n)
+ 				n.exec = func(f *frame) bltn {
+ 					_, s0 := v0(f)
+-					dest(f).SetBool(s0 > s1)
++					setBoolV(dest(f), s0 > s1)
+ 					return tnext
+ 				}
+ 			}
+@@ -3447,10 +3450,10 @@
+ 					_, s0 := v0(f)
+ 					_, s1 := v1(f)
+ 					if s0 > s1 {
+-						dest(f).SetBool(true)
++						setBoolV(dest(f), true)
+ 						return tnext
+ 					}
+-					dest(f).SetBool(false)
++					setBoolV(dest(f), false)
+ 					return fnext
+ 				}
+ 			} else {
+@@ -3458,7 +3461,7 @@
+ 				n.exec = func(f *frame) bltn {
+ 					_, s0 := v0(f)
+ 					_, s1 := v1(f)
+-					dest(f).SetBool(s0 > s1)
++					setBoolV(dest(f), s0 > s1)
+ 					return tnext
+ 				}
+ 			}
+@@ -3482,17 +3485,17 @@
+ 				n.exec = func(f *frame) bltn {
+ 					_, s1 := v1(f)
+ 					if s0 > s1 {
+-						dest(f).SetBool(true)
++						setBoolV(dest(f), true)
+ 						return tnext
+ 					}
+-					dest(f).SetBool(false)
++					setBoolV(dest(f), false)
+ 					return fnext
+ 				}
+ 			} else {
+ 				dest := genValue(n)
+ 				n.exec = func(f *frame) bltn {
+ 					_, s1 := v1(f)
+-					dest(f).SetBool(s0 > s1)
++					setBoolV(dest(f), s0 > s1)
+ 					return tnext
+ 				}
+ 			}
+@@ -3504,17 +3507,17 @@
+ 				n.exec = func(f *frame) bltn {
+ 					_, s0 := v0(f)
+ 					if s0 > s1 {
+-						dest(f).SetBool(true)
++						setBoolV(dest(f), true)
+ 						return tnext
+ 					}
+-					dest(f).SetBool(false)
++					setBoolV(dest(f), false)
+ 					return fnext
+ 				}
+ 			} else {
+ 				dest := genValue(n)
+ 				n.exec = func(f *frame) bltn {
+ 					_, s0 := v0(f)
+-					dest(f).SetBool(s0 > s1)
++					setBoolV(dest(f), s0 > s1)
+ 					return tnext
+ 				}
+ 			}
+@@ -3527,10 +3530,10 @@
+ 					_, s0 := v0(f)
+ 					_, s1 := v1(f)
+ 					if s0 > s1 {
+-						dest(f).SetBool(true)
++						setBoolV(dest(f), true)
+ 						return tnext
+ 					}
+-					dest(f).SetBool(false)
++					setBoolV(dest(f), false)
+ 					return fnext
+ 				}
+ 			} else {
+@@ -3538,7 +3541,7 @@
+ 				n.exec = func(f *frame) bltn {
+ 					_, s0 := v0(f)
+ 					_, s1 := v1(f)
+-					dest(f).SetBool(s0 > s1)
++					setBoolV(dest(f), s0 > s1)
+ 					return tnext
+ 				}
+ 			}
+@@ -3574,16 +3577,16 @@
+ 				n.exec = func(f *frame) bltn {
+ 					_, s1 := v1(f)
+ 					if s0 >= s1 {
+-						dest(f).SetBool(true)
++						setBoolV(dest(f), true)
+ 						return tnext
+ 					}
+-					dest(f).SetBool(false)
++					setBoolV(dest(f), false)
+ 					return fnext
+ 				}
+ 			} else {
+ 				n.exec = func(f *frame) bltn {
+ 					_, s1 := v1(f)
+-					dest(f).SetBool(s0 >= s1)
++					setBoolV(dest(f), s0 >= s1)
+ 					return tnext
+ 				}
+ 			}
+@@ -3595,16 +3598,16 @@
+ 				n.exec = func(f *frame) bltn {
+ 					_, s0 := v0(f)
+ 					if s0 >= s1 {
+-						dest(f).SetBool(true)
++						setBoolV(dest(f), true)
+ 						return tnext
+ 					}
+-					dest(f).SetBool(false)
++					setBoolV(dest(f), false)
+ 					return fnext
+ 				}
+ 			} else {
+ 				n.exec = func(f *frame) bltn {
+ 					_, s0 := v0(f)
+-					dest(f).SetBool(s0 >= s1)
++					setBoolV(dest(f), s0 >= s1)
+ 					return tnext
+ 				}
+ 			}
+@@ -3617,17 +3620,17 @@
+ 					_, s0 := v0(f)
+ 					_, s1 := v1(f)
+ 					if s0 >= s1 {
+-						dest(f).SetBool(true)
++						setBoolV(dest(f), true)
+ 						return tnext
+ 					}
+-					dest(f).SetBool(false)
++					setBoolV(dest(f), false)
+ 					return fnext
+ 				}
+ 			} else {
+ 				n.exec = func(f *frame) bltn {
+ 					_, s0 := v0(f)
+ 					_, s1 := v1(f)
+-					dest(f).SetBool(s0 >= s1)
++					setBoolV(dest(f), s0 >= s1)
+ 					return tnext
+ 				}
+ 			}
+@@ -3651,16 +3654,16 @@
+ 				n.exec = func(f *frame) bltn {
+ 					_, s1 := v1(f)
+ 					if s0 >= s1 {
+-						dest(f).SetBool(true)
++						setBoolV(dest(f), true)
+ 						return tnext
+ 					}
+-					dest(f).SetBool(false)
++					setBoolV(dest(f), false)
+ 					return fnext
+ 				}
+ 			} else {
+ 				n.exec = func(f *frame) bltn {
+ 					_, s1 := v1(f)
+-					dest(f).SetBool(s0 >= s1)
++					setBoolV(dest(f), s0 >= s1)
+ 					return tnext
+ 				}
+ 			}
+@@ -3672,17 +3675,17 @@
+ 				n.exec = func(f *frame) bltn {
+ 					_, s0 := v0(f)
+ 					if s0 >= s1 {
+-						dest(f).SetBool(true)
++						setBoolV(dest(f), true)
+ 						return tnext
+ 					}
+-					dest(f).SetBool(false)
++					setBoolV(dest(f), false)
+ 					return fnext
+ 				}
+ 			} else {
+ 				dest := genValue(n)
+ 				n.exec = func(f *frame) bltn {
+ 					_, s0 := v0(f)
+-					dest(f).SetBool(s0 >= s1)
++					setBoolV(dest(f), s0 >= s1)
+ 					return tnext
+ 				}
+ 			}
+@@ -3695,10 +3698,10 @@
+ 					_, s0 := v0(f)
+ 					_, s1 := v1(f)
+ 					if s0 >= s1 {
+-						dest(f).SetBool(true)
++						setBoolV(dest(f), true)
+ 						return tnext
+ 					}
+-					dest(f).SetBool(false)
++					setBoolV(dest(f), false)
+ 					return fnext
+ 				}
+ 			} else {
+@@ -3706,7 +3709,7 @@
+ 				n.exec = func(f *frame) bltn {
+ 					_, s0 := v0(f)
+ 					_, s1 := v1(f)
+-					dest(f).SetBool(s0 >= s1)
++					setBoolV(dest(f), s0 >= s1)
+ 					return tnext
+ 				}
+ 			}
+@@ -3730,17 +3733,17 @@
+ 				n.exec = func(f *frame) bltn {
+ 					_, s1 := v1(f)
+ 					if s0 >= s1 {
+-						dest(f).SetBool(true)
++						setBoolV(dest(f), true)
+ 						return tnext
+ 					}
+-					dest(f).SetBool(false)
++					setBoolV(dest(f), false)
+ 					return fnext
+ 				}
+ 			} else {
+ 				dest := genValue(n)
+ 				n.exec = func(f *frame) bltn {
+ 					_, s1 := v1(f)
+-					dest(f).SetBool(s0 >= s1)
++					setBoolV(dest(f), s0 >= s1)
+ 					return tnext
+ 				}
+ 			}
+@@ -3752,17 +3755,17 @@
+ 				n.exec = func(f *frame) bltn {
+ 					_, s0 := v0(f)
+ 					if s0 >= s1 {
+-						dest(f).SetBool(true)
++						setBoolV(dest(f), true)
+ 						return tnext
+ 					}
+-					dest(f).SetBool(false)
++					setBoolV(dest(f), false)
+ 					return fnext
+ 				}
+ 			} else {
+ 				dest := genValue(n)
+ 				n.exec = func(f *frame) bltn {
+ 					_, s0 := v0(f)
+-					dest(f).SetBool(s0 >= s1)
++					setBoolV(dest(f), s0 >= s1)
+ 					return tnext
+ 				}
+ 			}
+@@ -3775,10 +3778,10 @@
+ 					_, s0 := v0(f)
+ 					_, s1 := v1(f)
+ 					if s0 >= s1 {
+-						dest(f).SetBool(true)
++						setBoolV(dest(f), true)
+ 						return tnext
+ 					}
+-					dest(f).SetBool(false)
++					setBoolV(dest(f), false)
+ 					return fnext
+ 				}
+ 			} else {
+@@ -3786,7 +3789,7 @@
+ 				n.exec = func(f *frame) bltn {
+ 					_, s0 := v0(f)
+ 					_, s1 := v1(f)
+-					dest(f).SetBool(s0 >= s1)
++					setBoolV(dest(f), s0 >= s1)
+ 					return tnext
+ 				}
+ 			}
+@@ -3810,17 +3813,17 @@
+ 				n.exec = func(f *frame) bltn {
+ 					_, s1 := v1(f)
+ 					if s0 >= s1 {
+-						dest(f).SetBool(true)
++						setBoolV(dest(f), true)
+ 						return tnext
+ 					}
+-					dest(f).SetBool(false)
++					setBoolV(dest(f), false)
+ 					return fnext
+ 				}
+ 			} else {
+ 				dest := genValue(n)
+ 				n.exec = func(f *frame) bltn {
+ 					_, s1 := v1(f)
+-					dest(f).SetBool(s0 >= s1)
++					setBoolV(dest(f), s0 >= s1)
+ 					return tnext
+ 				}
+ 			}
+@@ -3832,17 +3835,17 @@
+ 				n.exec = func(f *frame) bltn {
+ 					_, s0 := v0(f)
+ 					if s0 >= s1 {
+-						dest(f).SetBool(true)
++						setBoolV(dest(f), true)
+ 						return tnext
+ 					}
+-					dest(f).SetBool(false)
++					setBoolV(dest(f), false)
+ 					return fnext
+ 				}
+ 			} else {
+ 				dest := genValue(n)
+ 				n.exec = func(f *frame) bltn {
+ 					_, s0 := v0(f)
+-					dest(f).SetBool(s0 >= s1)
++					setBoolV(dest(f), s0 >= s1)
+ 					return tnext
+ 				}
+ 			}
+@@ -3855,10 +3858,10 @@
+ 					_, s0 := v0(f)
+ 					_, s1 := v1(f)
+ 					if s0 >= s1 {
+-						dest(f).SetBool(true)
++						setBoolV(dest(f), true)
+ 						return tnext
+ 					}
+-					dest(f).SetBool(false)
++					setBoolV(dest(f), false)
+ 					return fnext
+ 				}
+ 			} else {
+@@ -3866,7 +3869,7 @@
+ 				n.exec = func(f *frame) bltn {
+ 					_, s0 := v0(f)
+ 					_, s1 := v1(f)
+-					dest(f).SetBool(s0 >= s1)
++					setBoolV(dest(f), s0 >= s1)
+ 					return tnext
+ 				}
+ 			}
+@@ -3902,16 +3905,16 @@
+ 				n.exec = func(f *frame) bltn {
+ 					_, s1 := v1(f)
+ 					if s0 < s1 {
+-						dest(f).SetBool(true)
++						setBoolV(dest(f), true)
+ 						return tnext
+ 					}
+-					dest(f).SetBool(false)
++					setBoolV(dest(f), false)
+ 					return fnext
+ 				}
+ 			} else {
+ 				n.exec = func(f *frame) bltn {
+ 					_, s1 := v1(f)
+-					dest(f).SetBool(s0 < s1)
++					setBoolV(dest(f), s0 < s1)
+ 					return tnext
+ 				}
+ 			}
+@@ -3923,16 +3926,16 @@
+ 				n.exec = func(f *frame) bltn {
+ 					_, s0 := v0(f)
+ 					if s0 < s1 {
+-						dest(f).SetBool(true)
++						setBoolV(dest(f), true)
+ 						return tnext
+ 					}
+-					dest(f).SetBool(false)
++					setBoolV(dest(f), false)
+ 					return fnext
+ 				}
+ 			} else {
+ 				n.exec = func(f *frame) bltn {
+ 					_, s0 := v0(f)
+-					dest(f).SetBool(s0 < s1)
++					setBoolV(dest(f), s0 < s1)
+ 					return tnext
+ 				}
+ 			}
+@@ -3945,17 +3948,17 @@
+ 					_, s0 := v0(f)
+ 					_, s1 := v1(f)
+ 					if s0 < s1 {
+-						dest(f).SetBool(true)
++						setBoolV(dest(f), true)
+ 						return tnext
+ 					}
+-					dest(f).SetBool(false)
++					setBoolV(dest(f), false)
+ 					return fnext
+ 				}
+ 			} else {
+ 				n.exec = func(f *frame) bltn {
+ 					_, s0 := v0(f)
+ 					_, s1 := v1(f)
+-					dest(f).SetBool(s0 < s1)
++					setBoolV(dest(f), s0 < s1)
+ 					return tnext
+ 				}
+ 			}
+@@ -3979,16 +3982,16 @@
+ 				n.exec = func(f *frame) bltn {
+ 					_, s1 := v1(f)
+ 					if s0 < s1 {
+-						dest(f).SetBool(true)
++						setBoolV(dest(f), true)
+ 						return tnext
+ 					}
+-					dest(f).SetBool(false)
++					setBoolV(dest(f), false)
+ 					return fnext
+ 				}
+ 			} else {
+ 				n.exec = func(f *frame) bltn {
+ 					_, s1 := v1(f)
+-					dest(f).SetBool(s0 < s1)
++					setBoolV(dest(f), s0 < s1)
+ 					return tnext
+ 				}
+ 			}
+@@ -4000,17 +4003,17 @@
+ 				n.exec = func(f *frame) bltn {
+ 					_, s0 := v0(f)
+ 					if s0 < s1 {
+-						dest(f).SetBool(true)
++						setBoolV(dest(f), true)
+ 						return tnext
+ 					}
+-					dest(f).SetBool(false)
++					setBoolV(dest(f), false)
+ 					return fnext
+ 				}
+ 			} else {
+ 				dest := genValue(n)
+ 				n.exec = func(f *frame) bltn {
+ 					_, s0 := v0(f)
+-					dest(f).SetBool(s0 < s1)
++					setBoolV(dest(f), s0 < s1)
+ 					return tnext
+ 				}
+ 			}
+@@ -4023,10 +4026,10 @@
+ 					_, s0 := v0(f)
+ 					_, s1 := v1(f)
+ 					if s0 < s1 {
+-						dest(f).SetBool(true)
++						setBoolV(dest(f), true)
+ 						return tnext
+ 					}
+-					dest(f).SetBool(false)
++					setBoolV(dest(f), false)
+ 					return fnext
+ 				}
+ 			} else {
+@@ -4034,7 +4037,7 @@
+ 				n.exec = func(f *frame) bltn {
+ 					_, s0 := v0(f)
+ 					_, s1 := v1(f)
+-					dest(f).SetBool(s0 < s1)
++					setBoolV(dest(f), s0 < s1)
+ 					return tnext
+ 				}
+ 			}
+@@ -4058,17 +4061,17 @@
+ 				n.exec = func(f *frame) bltn {
+ 					_, s1 := v1(f)
+ 					if s0 < s1 {
+-						dest(f).SetBool(true)
++						setBoolV(dest(f), true)
+ 						return tnext
+ 					}
+-					dest(f).SetBool(false)
++					setBoolV(dest(f), false)
+ 					return fnext
+ 				}
+ 			} else {
+ 				dest := genValue(n)
+ 				n.exec = func(f *frame) bltn {
+ 					_, s1 := v1(f)
+-					dest(f).SetBool(s0 < s1)
++					setBoolV(dest(f), s0 < s1)
+ 					return tnext
+ 				}
+ 			}
+@@ -4080,17 +4083,17 @@
+ 				n.exec = func(f *frame) bltn {
+ 					_, s0 := v0(f)
+ 					if s0 < s1 {
+-						dest(f).SetBool(true)
++						setBoolV(dest(f), true)
+ 						return tnext
+ 					}
+-					dest(f).SetBool(false)
++					setBoolV(dest(f), false)
+ 					return fnext
+ 				}
+ 			} else {
+ 				dest := genValue(n)
+ 				n.exec = func(f *frame) bltn {
+ 					_, s0 := v0(f)
+-					dest(f).SetBool(s0 < s1)
++					setBoolV(dest(f), s0 < s1)
+ 					return tnext
+ 				}
+ 			}
+@@ -4103,10 +4106,10 @@
+ 					_, s0 := v0(f)
+ 					_, s1 := v1(f)
+ 					if s0 < s1 {
+-						dest(f).SetBool(true)
++						setBoolV(dest(f), true)
+ 						return tnext
+ 					}
+-					dest(f).SetBool(false)
++					setBoolV(dest(f), false)
+ 					return fnext
+ 				}
+ 			} else {
+@@ -4114,7 +4117,7 @@
+ 				n.exec = func(f *frame) bltn {
+ 					_, s0 := v0(f)
+ 					_, s1 := v1(f)
+-					dest(f).SetBool(s0 < s1)
++					setBoolV(dest(f), s0 < s1)
+ 					return tnext
+ 				}
+ 			}
+@@ -4138,17 +4141,17 @@
+ 				n.exec = func(f *frame) bltn {
+ 					_, s1 := v1(f)
+ 					if s0 < s1 {
+-						dest(f).SetBool(true)
++						setBoolV(dest(f), true)
+ 						return tnext
+ 					}
+-					dest(f).SetBool(false)
++					setBoolV(dest(f), false)
+ 					return fnext
+ 				}
+ 			} else {
+ 				dest := genValue(n)
+ 				n.exec = func(f *frame) bltn {
+ 					_, s1 := v1(f)
+-					dest(f).SetBool(s0 < s1)
++					setBoolV(dest(f), s0 < s1)
+ 					return tnext
+ 				}
+ 			}
+@@ -4160,17 +4163,17 @@
+ 				n.exec = func(f *frame) bltn {
+ 					_, s0 := v0(f)
+ 					if s0 < s1 {
+-						dest(f).SetBool(true)
++						setBoolV(dest(f), true)
+ 						return tnext
+ 					}
+-					dest(f).SetBool(false)
++					setBoolV(dest(f), false)
+ 					return fnext
+ 				}
+ 			} else {
+ 				dest := genValue(n)
+ 				n.exec = func(f *frame) bltn {
+ 					_, s0 := v0(f)
+-					dest(f).SetBool(s0 < s1)
++					setBoolV(dest(f), s0 < s1)
+ 					return tnext
+ 				}
+ 			}
+@@ -4183,10 +4186,10 @@
+ 					_, s0 := v0(f)
+ 					_, s1 := v1(f)
+ 					if s0 < s1 {
+-						dest(f).SetBool(true)
++						setBoolV(dest(f), true)
+ 						return tnext
+ 					}
+-					dest(f).SetBool(false)
++					setBoolV(dest(f), false)
+ 					return fnext
+ 				}
+ 			} else {
+@@ -4194,7 +4197,7 @@
+ 				n.exec = func(f *frame) bltn {
+ 					_, s0 := v0(f)
+ 					_, s1 := v1(f)
+-					dest(f).SetBool(s0 < s1)
++					setBoolV(dest(f), s0 < s1)
+ 					return tnext
+ 				}
+ 			}
+@@ -4230,16 +4233,16 @@
+ 				n.exec = func(f *frame) bltn {
+ 					_, s1 := v1(f)
+ 					if s0 <= s1 {
+-						dest(f).SetBool(true)
++						setBoolV(dest(f), true)
+ 						return tnext
+ 					}
+-					dest(f).SetBool(false)
++					setBoolV(dest(f), false)
+ 					return fnext
+ 				}
+ 			} else {
+ 				n.exec = func(f *frame) bltn {
+ 					_, s1 := v1(f)
+-					dest(f).SetBool(s0 <= s1)
++					setBoolV(dest(f), s0 <= s1)
+ 					return tnext
+ 				}
+ 			}
+@@ -4251,16 +4254,16 @@
+ 				n.exec = func(f *frame) bltn {
+ 					_, s0 := v0(f)
+ 					if s0 <= s1 {
+-						dest(f).SetBool(true)
++						setBoolV(dest(f), true)
+ 						return tnext
+ 					}
+-					dest(f).SetBool(false)
++					setBoolV(dest(f), false)
+ 					return fnext
+ 				}
+ 			} else {
+ 				n.exec = func(f *frame) bltn {
+ 					_, s0 := v0(f)
+-					dest(f).SetBool(s0 <= s1)
++					setBoolV(dest(f), s0 <= s1)
+ 					return tnext
+ 				}
+ 			}
+@@ -4273,17 +4276,17 @@
+ 					_, s0 := v0(f)
+ 					_, s1 := v1(f)
+ 					if s0 <= s1 {
+-						dest(f).SetBool(true)
++						setBoolV(dest(f), true)
+ 						return tnext
+ 					}
+-					dest(f).SetBool(false)
++					setBoolV(dest(f), false)
+ 					return fnext
+ 				}
+ 			} else {
+ 				n.exec = func(f *frame) bltn {
+ 					_, s0 := v0(f)
+ 					_, s1 := v1(f)
+-					dest(f).SetBool(s0 <= s1)
++					setBoolV(dest(f), s0 <= s1)
+ 					return tnext
+ 				}
+ 			}
+@@ -4307,16 +4310,16 @@
+ 				n.exec = func(f *frame) bltn {
+ 					_, s1 := v1(f)
+ 					if s0 <= s1 {
+-						dest(f).SetBool(true)
++						setBoolV(dest(f), true)
+ 						return tnext
+ 					}
+-					dest(f).SetBool(false)
++					setBoolV(dest(f), false)
+ 					return fnext
+ 				}
+ 			} else {
+ 				n.exec = func(f *frame) bltn {
+ 					_, s1 := v1(f)
+-					dest(f).SetBool(s0 <= s1)
++					setBoolV(dest(f), s0 <= s1)
+ 					return tnext
+ 				}
+ 			}
+@@ -4328,17 +4331,17 @@
+ 				n.exec = func(f *frame) bltn {
+ 					_, s0 := v0(f)
+ 					if s0 <= s1 {
+-						dest(f).SetBool(true)
++						setBoolV(dest(f), true)
+ 						return tnext
+ 					}
+-					dest(f).SetBool(false)
++					setBoolV(dest(f), false)
+ 					return fnext
+ 				}
+ 			} else {
+ 				dest := genValue(n)
+ 				n.exec = func(f *frame) bltn {
+ 					_, s0 := v0(f)
+-					dest(f).SetBool(s0 <= s1)
++					setBoolV(dest(f), s0 <= s1)
+ 					return tnext
+ 				}
+ 			}
+@@ -4351,10 +4354,10 @@
+ 					_, s0 := v0(f)
+ 					_, s1 := v1(f)
+ 					if s0 <= s1 {
+-						dest(f).SetBool(true)
++						setBoolV(dest(f), true)
+ 						return tnext
+ 					}
+-					dest(f).SetBool(false)
++					setBoolV(dest(f), false)
+ 					return fnext
+ 				}
+ 			} else {
+@@ -4362,7 +4365,7 @@
+ 				n.exec = func(f *frame) bltn {
+ 					_, s0 := v0(f)
+ 					_, s1 := v1(f)
+-					dest(f).SetBool(s0 <= s1)
++					setBoolV(dest(f), s0 <= s1)
+ 					return tnext
+ 				}
+ 			}
+@@ -4386,17 +4389,17 @@
+ 				n.exec = func(f *frame) bltn {
+ 					_, s1 := v1(f)
+ 					if s0 <= s1 {
+-						dest(f).SetBool(true)
++						setBoolV(dest(f), true)
+ 						return tnext
+ 					}
+-					dest(f).SetBool(false)
++					setBoolV(dest(f), false)
+ 					return fnext
+ 				}
+ 			} else {
+ 				dest := genValue(n)
+ 				n.exec = func(f *frame) bltn {
+ 					_, s1 := v1(f)
+-					dest(f).SetBool(s0 <= s1)
++					setBoolV(dest(f), s0 <= s1)
+ 					return tnext
+ 				}
+ 			}
+@@ -4408,17 +4411,17 @@
+ 				n.exec = func(f *frame) bltn {
+ 					_, s0 := v0(f)
+ 					if s0 <= s1 {
+-						dest(f).SetBool(true)
++						setBoolV(dest(f), true)
+ 						return tnext
+ 					}
+-					dest(f).SetBool(false)
++					setBoolV(dest(f), false)
+ 					return fnext
+ 				}
+ 			} else {
+ 				dest := genValue(n)
+ 				n.exec = func(f *frame) bltn {
+ 					_, s0 := v0(f)
+-					dest(f).SetBool(s0 <= s1)
++					setBoolV(dest(f), s0 <= s1)
+ 					return tnext
+ 				}
+ 			}
+@@ -4431,10 +4434,10 @@
+ 					_, s0 := v0(f)
+ 					_, s1 := v1(f)
+ 					if s0 <= s1 {
+-						dest(f).SetBool(true)
++						setBoolV(dest(f), true)
+ 						return tnext
+ 					}
+-					dest(f).SetBool(false)
++					setBoolV(dest(f), false)
+ 					return fnext
+ 				}
+ 			} else {
+@@ -4442,7 +4445,7 @@
+ 				n.exec = func(f *frame) bltn {
+ 					_, s0 := v0(f)
+ 					_, s1 := v1(f)
+-					dest(f).SetBool(s0 <= s1)
++					setBoolV(dest(f), s0 <= s1)
+ 					return tnext
+ 				}
+ 			}
+@@ -4466,17 +4469,17 @@
+ 				n.exec = func(f *frame) bltn {
+ 					_, s1 := v1(f)
+ 					if s0 <= s1 {
+-						dest(f).SetBool(true)
++						setBoolV(dest(f), true)
+ 						return tnext
+ 					}
+-					dest(f).SetBool(false)
++					setBoolV(dest(f), false)
+ 					return fnext
+ 				}
+ 			} else {
+ 				dest := genValue(n)
+ 				n.exec = func(f *frame) bltn {
+ 					_, s1 := v1(f)
+-					dest(f).SetBool(s0 <= s1)
++					setBoolV(dest(f), s0 <= s1)
+ 					return tnext
+ 				}
+ 			}
+@@ -4488,17 +4491,17 @@
+ 				n.exec = func(f *frame) bltn {
+ 					_, s0 := v0(f)
+ 					if s0 <= s1 {
+-						dest(f).SetBool(true)
++						setBoolV(dest(f), true)
+ 						return tnext
+ 					}
+-					dest(f).SetBool(false)
++					setBoolV(dest(f), false)
+ 					return fnext
+ 				}
+ 			} else {
+ 				dest := genValue(n)
+ 				n.exec = func(f *frame) bltn {
+ 					_, s0 := v0(f)
+-					dest(f).SetBool(s0 <= s1)
++					setBoolV(dest(f), s0 <= s1)
+ 					return tnext
+ 				}
+ 			}
+@@ -4511,10 +4514,10 @@
+ 					_, s0 := v0(f)
+ 					_, s1 := v1(f)
+ 					if s0 <= s1 {
+-						dest(f).SetBool(true)
++						setBoolV(dest(f), true)
+ 						return tnext
+ 					}
+-					dest(f).SetBool(false)
++					setBoolV(dest(f), false)
+ 					return fnext
+ 				}
+ 			} else {
+@@ -4522,7 +4525,7 @@
+ 				n.exec = func(f *frame) bltn {
+ 					_, s0 := v0(f)
+ 					_, s1 := v1(f)
+-					dest(f).SetBool(s0 <= s1)
++					setBoolV(dest(f), s0 <= s1)
+ 					return tnext
+ 				}
+ 			}
+@@ -4531,6 +4534,9 @@
+ }
+ 
+ func notEqual(n *node) {
++	if genIfaceConcreteEqual(n, true) { // Semantic Academy fix
++		return
++	}
+ 	tnext := getExec(n.tnext)
+ 	dest := genValueOutput(n, reflect.TypeOf(true))
+ 	typ := n.typ.concrete().TypeOf()
+@@ -4558,17 +4564,17 @@
+ 				n.exec = func(f *frame) bltn {
+ 					i1 := v1(f).Interface()
+ 					if i0 != i1 {
+-						dest(f).SetBool(true)
++						setBoolV(dest(f), true)
+ 						return tnext
+ 					}
+-					dest(f).SetBool(false)
++					setBoolV(dest(f), false)
+ 					return fnext
+ 				}
+ 			} else {
+ 				dest := genValue(n)
+ 				n.exec = func(f *frame) bltn {
+ 					i1 := v1(f).Interface()
+-					dest(f).SetBool(i0 != i1)
++					setBoolV(dest(f), i0 != i1)
+ 					return tnext
+ 				}
+ 			}
+@@ -4580,17 +4586,17 @@
+ 				n.exec = func(f *frame) bltn {
+ 					i0 := v0(f).Interface()
+ 					if i0 != i1 {
+-						dest(f).SetBool(true)
++						setBoolV(dest(f), true)
+ 						return tnext
+ 					}
+-					dest(f).SetBool(false)
++					setBoolV(dest(f), false)
+ 					return fnext
+ 				}
+ 			} else {
+ 				dest := genValue(n)
+ 				n.exec = func(f *frame) bltn {
+ 					i0 := v0(f).Interface()
+-					dest(f).SetBool(i0 != i1)
++					setBoolV(dest(f), i0 != i1)
+ 					return tnext
+ 				}
+ 			}
+@@ -4603,10 +4609,10 @@
+ 					i0 := v0(f).Interface()
+ 					i1 := v1(f).Interface()
+ 					if i0 != i1 {
+-						dest(f).SetBool(true)
++						setBoolV(dest(f), true)
+ 						return tnext
+ 					}
+-					dest(f).SetBool(false)
++					setBoolV(dest(f), false)
+ 					return fnext
+ 				}
+ 			} else {
+@@ -4614,7 +4620,7 @@
+ 				n.exec = func(f *frame) bltn {
+ 					i0 := v0(f).Interface()
+ 					i1 := v1(f).Interface()
+-					dest(f).SetBool(i0 != i1)
++					setBoolV(dest(f), i0 != i1)
+ 					return tnext
+ 				}
+ 			}
+@@ -4634,10 +4640,10 @@
+ 				i0 := v0(f).Interface()
+ 				i1 := v1(f).Interface()
+ 				if i0 != i1 {
+-					dest(f).SetBool(true)
++					setBoolV(dest(f), true)
+ 					return tnext
+ 				}
+-				dest(f).SetBool(false)
++				setBoolV(dest(f), false)
+ 				return fnext
+ 			}
+ 		} else {
+@@ -4645,7 +4651,7 @@
+ 			n.exec = func(f *frame) bltn {
+ 				i0 := v0(f).Interface()
+ 				i1 := v1(f).Interface()
+-				dest(f).SetBool(i0 != i1)
++				setBoolV(dest(f), i0 != i1)
+ 				return tnext
+ 			}
+ 		}
+@@ -4672,16 +4678,16 @@
+ 				n.exec = func(f *frame) bltn {
+ 					_, s1 := v1(f)
+ 					if s0 != s1 {
+-						dest(f).SetBool(true)
++						setBoolV(dest(f), true)
+ 						return tnext
+ 					}
+-					dest(f).SetBool(false)
++					setBoolV(dest(f), false)
+ 					return fnext
+ 				}
+ 			} else {
+ 				n.exec = func(f *frame) bltn {
+ 					_, s1 := v1(f)
+-					dest(f).SetBool(s0 != s1)
++					setBoolV(dest(f), s0 != s1)
+ 					return tnext
+ 				}
+ 			}
+@@ -4693,16 +4699,16 @@
+ 				n.exec = func(f *frame) bltn {
+ 					_, s0 := v0(f)
+ 					if s0 != s1 {
+-						dest(f).SetBool(true)
++						setBoolV(dest(f), true)
+ 						return tnext
+ 					}
+-					dest(f).SetBool(false)
++					setBoolV(dest(f), false)
+ 					return fnext
+ 				}
+ 			} else {
+ 				n.exec = func(f *frame) bltn {
+ 					_, s0 := v0(f)
+-					dest(f).SetBool(s0 != s1)
++					setBoolV(dest(f), s0 != s1)
+ 					return tnext
+ 				}
+ 			}
+@@ -4715,17 +4721,17 @@
+ 					_, s0 := v0(f)
+ 					_, s1 := v1(f)
+ 					if s0 != s1 {
+-						dest(f).SetBool(true)
++						setBoolV(dest(f), true)
+ 						return tnext
+ 					}
+-					dest(f).SetBool(false)
++					setBoolV(dest(f), false)
+ 					return fnext
+ 				}
+ 			} else {
+ 				n.exec = func(f *frame) bltn {
+ 					_, s0 := v0(f)
+ 					_, s1 := v1(f)
+-					dest(f).SetBool(s0 != s1)
++					setBoolV(dest(f), s0 != s1)
+ 					return tnext
+ 				}
+ 			}
+@@ -4749,16 +4755,16 @@
+ 				n.exec = func(f *frame) bltn {
+ 					_, s1 := v1(f)
+ 					if s0 != s1 {
+-						dest(f).SetBool(true)
++						setBoolV(dest(f), true)
+ 						return tnext
+ 					}
+-					dest(f).SetBool(false)
++					setBoolV(dest(f), false)
+ 					return fnext
+ 				}
+ 			} else {
+ 				n.exec = func(f *frame) bltn {
+ 					_, s1 := v1(f)
+-					dest(f).SetBool(s0 != s1)
++					setBoolV(dest(f), s0 != s1)
+ 					return tnext
+ 				}
+ 			}
+@@ -4770,17 +4776,17 @@
+ 				n.exec = func(f *frame) bltn {
+ 					_, s0 := v0(f)
+ 					if s0 != s1 {
+-						dest(f).SetBool(true)
++						setBoolV(dest(f), true)
+ 						return tnext
+ 					}
+-					dest(f).SetBool(false)
++					setBoolV(dest(f), false)
+ 					return fnext
+ 				}
+ 			} else {
+ 				dest := genValue(n)
+ 				n.exec = func(f *frame) bltn {
+ 					_, s0 := v0(f)
+-					dest(f).SetBool(s0 != s1)
++					setBoolV(dest(f), s0 != s1)
+ 					return tnext
+ 				}
+ 			}
+@@ -4793,10 +4799,10 @@
+ 					_, s0 := v0(f)
+ 					_, s1 := v1(f)
+ 					if s0 != s1 {
+-						dest(f).SetBool(true)
++						setBoolV(dest(f), true)
+ 						return tnext
+ 					}
+-					dest(f).SetBool(false)
++					setBoolV(dest(f), false)
+ 					return fnext
+ 				}
+ 			} else {
+@@ -4804,7 +4810,7 @@
+ 				n.exec = func(f *frame) bltn {
+ 					_, s0 := v0(f)
+ 					_, s1 := v1(f)
+-					dest(f).SetBool(s0 != s1)
++					setBoolV(dest(f), s0 != s1)
+ 					return tnext
+ 				}
+ 			}
+@@ -4828,17 +4834,17 @@
+ 				n.exec = func(f *frame) bltn {
+ 					_, s1 := v1(f)
+ 					if s0 != s1 {
+-						dest(f).SetBool(true)
++						setBoolV(dest(f), true)
+ 						return tnext
+ 					}
+-					dest(f).SetBool(false)
++					setBoolV(dest(f), false)
+ 					return fnext
+ 				}
+ 			} else {
+ 				dest := genValue(n)
+ 				n.exec = func(f *frame) bltn {
+ 					_, s1 := v1(f)
+-					dest(f).SetBool(s0 != s1)
++					setBoolV(dest(f), s0 != s1)
+ 					return tnext
+ 				}
+ 			}
+@@ -4850,17 +4856,17 @@
+ 				n.exec = func(f *frame) bltn {
+ 					_, s0 := v0(f)
+ 					if s0 != s1 {
+-						dest(f).SetBool(true)
++						setBoolV(dest(f), true)
+ 						return tnext
+ 					}
+-					dest(f).SetBool(false)
++					setBoolV(dest(f), false)
+ 					return fnext
+ 				}
+ 			} else {
+ 				dest := genValue(n)
+ 				n.exec = func(f *frame) bltn {
+ 					_, s0 := v0(f)
+-					dest(f).SetBool(s0 != s1)
++					setBoolV(dest(f), s0 != s1)
+ 					return tnext
+ 				}
+ 			}
+@@ -4873,10 +4879,10 @@
+ 					_, s0 := v0(f)
+ 					_, s1 := v1(f)
+ 					if s0 != s1 {
+-						dest(f).SetBool(true)
++						setBoolV(dest(f), true)
+ 						return tnext
+ 					}
+-					dest(f).SetBool(false)
++					setBoolV(dest(f), false)
+ 					return fnext
+ 				}
+ 			} else {
+@@ -4884,7 +4890,7 @@
+ 				n.exec = func(f *frame) bltn {
+ 					_, s0 := v0(f)
+ 					_, s1 := v1(f)
+-					dest(f).SetBool(s0 != s1)
++					setBoolV(dest(f), s0 != s1)
+ 					return tnext
+ 				}
+ 			}
+@@ -4908,17 +4914,17 @@
+ 				n.exec = func(f *frame) bltn {
+ 					_, s1 := v1(f)
+ 					if s0 != s1 {
+-						dest(f).SetBool(true)
++						setBoolV(dest(f), true)
+ 						return tnext
+ 					}
+-					dest(f).SetBool(false)
++					setBoolV(dest(f), false)
+ 					return fnext
+ 				}
+ 			} else {
+ 				dest := genValue(n)
+ 				n.exec = func(f *frame) bltn {
+ 					_, s1 := v1(f)
+-					dest(f).SetBool(s0 != s1)
++					setBoolV(dest(f), s0 != s1)
+ 					return tnext
+ 				}
+ 			}
+@@ -4930,17 +4936,17 @@
+ 				n.exec = func(f *frame) bltn {
+ 					_, s0 := v0(f)
+ 					if s0 != s1 {
+-						dest(f).SetBool(true)
++						setBoolV(dest(f), true)
+ 						return tnext
+ 					}
+-					dest(f).SetBool(false)
++					setBoolV(dest(f), false)
+ 					return fnext
+ 				}
+ 			} else {
+ 				dest := genValue(n)
+ 				n.exec = func(f *frame) bltn {
+ 					_, s0 := v0(f)
+-					dest(f).SetBool(s0 != s1)
++					setBoolV(dest(f), s0 != s1)
+ 					return tnext
+ 				}
+ 			}
+@@ -4953,10 +4959,10 @@
+ 					_, s0 := v0(f)
+ 					_, s1 := v1(f)
+ 					if s0 != s1 {
+-						dest(f).SetBool(true)
++						setBoolV(dest(f), true)
+ 						return tnext
+ 					}
+-					dest(f).SetBool(false)
++					setBoolV(dest(f), false)
+ 					return fnext
+ 				}
+ 			} else {
+@@ -4964,7 +4970,7 @@
+ 				n.exec = func(f *frame) bltn {
+ 					_, s0 := v0(f)
+ 					_, s1 := v1(f)
+-					dest(f).SetBool(s0 != s1)
++					setBoolV(dest(f), s0 != s1)
+ 					return tnext
+ 				}
+ 			}
+@@ -4988,16 +4994,16 @@
+ 				n.exec = func(f *frame) bltn {
+ 					s1 := v1(f)
+ 					if s0 != s1 {
+-						dest(f).SetBool(true)
++						setBoolV(dest(f), true)
+ 						return tnext
+ 					}
+-					dest(f).SetBool(false)
++					setBoolV(dest(f), false)
+ 					return fnext
+ 				}
+ 			} else {
+ 				n.exec = func(f *frame) bltn {
+ 					s1 := v1(f)
+-					dest(f).SetBool(s0 != s1)
++					setBoolV(dest(f), s0 != s1)
+ 					return tnext
+ 				}
+ 			}
+@@ -5009,17 +5015,17 @@
+ 				n.exec = func(f *frame) bltn {
+ 					s0 := v0(f)
+ 					if s0 != s1 {
+-						dest(f).SetBool(true)
++						setBoolV(dest(f), true)
+ 						return tnext
+ 					}
+-					dest(f).SetBool(false)
++					setBoolV(dest(f), false)
+ 					return fnext
+ 				}
+ 			} else {
+ 				dest := genValue(n)
+ 				n.exec = func(f *frame) bltn {
+ 					s0 := v0(f)
+-					dest(f).SetBool(s0 != s1)
++					setBoolV(dest(f), s0 != s1)
+ 					return tnext
+ 				}
+ 			}
+@@ -5032,17 +5038,17 @@
+ 					s0 := v0(f)
+ 					s1 := v1(f)
+ 					if s0 != s1 {
+-						dest(f).SetBool(true)
++						setBoolV(dest(f), true)
+ 						return tnext
+ 					}
+-					dest(f).SetBool(false)
++					setBoolV(dest(f), false)
+ 					return fnext
+ 				}
+ 			} else {
+ 				n.exec = func(f *frame) bltn {
+ 					s0 := v0(f)
+ 					s1 := v1(f)
+-					dest(f).SetBool(s0 != s1)
++					setBoolV(dest(f), s0 != s1)
+ 					return tnext
+ 				}
+ 			}
+@@ -5066,17 +5072,17 @@
+ 				n.exec = func(f *frame) bltn {
+ 					i1 := v1(f).Interface()
+ 					if i0 != i1 {
+-						dest(f).SetBool(true)
++						setBoolV(dest(f), true)
+ 						return tnext
+ 					}
+-					dest(f).SetBool(false)
++					setBoolV(dest(f), false)
+ 					return fnext
+ 				}
+ 			} else {
+ 				dest := genValue(n)
+ 				n.exec = func(f *frame) bltn {
+ 					i1 := v1(f).Interface()
+-					dest(f).SetBool(i0 != i1)
++					setBoolV(dest(f), i0 != i1)
+ 					return tnext
+ 				}
+ 			}
+@@ -5088,17 +5094,17 @@
+ 				n.exec = func(f *frame) bltn {
+ 					i0 := v0(f).Interface()
+ 					if i0 != i1 {
+-						dest(f).SetBool(true)
++						setBoolV(dest(f), true)
+ 						return tnext
+ 					}
+-					dest(f).SetBool(false)
++					setBoolV(dest(f), false)
+ 					return fnext
+ 				}
+ 			} else {
+ 				dest := genValue(n)
+ 				n.exec = func(f *frame) bltn {
+ 					i0 := v0(f).Interface()
+-					dest(f).SetBool(i0 != i1)
++					setBoolV(dest(f), i0 != i1)
+ 					return tnext
+ 				}
+ 			}
+@@ -5111,10 +5117,10 @@
+ 					i0 := v0(f).Interface()
+ 					i1 := v1(f).Interface()
+ 					if i0 != i1 {
+-						dest(f).SetBool(true)
++						setBoolV(dest(f), true)
+ 						return tnext
+ 					}
+-					dest(f).SetBool(false)
++					setBoolV(dest(f), false)
+ 					return fnext
+ 				}
+ 			} else {
+@@ -5122,7 +5128,7 @@
+ 				n.exec = func(f *frame) bltn {
+ 					i0 := v0(f).Interface()
+ 					i1 := v1(f).Interface()
+-					dest(f).SetBool(i0 != i1)
++					setBoolV(dest(f), i0 != i1)
+ 					return tnext
+ 				}
+ 			}
+diff -ruN '--exclude=go1_22_*.go' '--exclude=tmp' pristine/yaegi/interp/run.go gowasm/yaegi/interp/run.go
+--- pristine/yaegi/interp/run.go	2026-12-06 12:26:42.254042227 +0100
++++ gowasm/yaegi/interp/run.go	2026-12-06 12:20:33.345566934 +0100
+@@ -801,15 +801,15 @@
+ 		fnext := getExec(n.fnext)
+ 		n.exec = func(f *frame) bltn {
+ 			if !value(f).Bool() {
+-				dest(f).SetBool(true)
++				setBoolV(dest(f), true)
+ 				return tnext
+ 			}
+-			dest(f).SetBool(false)
++			setBoolV(dest(f), false)
+ 			return fnext
+ 		}
+ 	} else {
+ 		n.exec = func(f *frame) bltn {
+-			dest(f).SetBool(!value(f).Bool())
++			setBoolV(dest(f), !value(f).Bool())
+ 			return tnext
+ 		}
+ 	}
+@@ -867,7 +867,7 @@
+ 	for i, c := range child {
+ 		values[i] = genValue(c)
+ 	}
+-	out := n.interp.stdout
++	out := n.interp.stderr // Semantic Academy: builtin print writes to stderr, as in Go
+ 
+ 	genBuiltinDeferWrapper(n, values, nil, func(args []reflect.Value) []reflect.Value {
+ 		for i, value := range args {
+@@ -886,7 +886,7 @@
+ 	for i, c := range child {
+ 		values[i] = genValue(c)
+ 	}
+-	out := n.interp.stdout
++	out := n.interp.stderr // Semantic Academy: builtin println writes to stderr, as in Go
+ 
+ 	genBuiltinDeferWrapper(n, values, nil, func(args []reflect.Value) []reflect.Value {
+ 		for i, value := range args {
+@@ -1800,7 +1800,7 @@
+ 			fnext := getExec(n.fnext)
+ 			n.exec = func(f *frame) bltn {
+ 				if v := value0(f).MapIndex(mi); v.IsValid() && v.Bool() {
+-					dest(f).SetBool(true)
++					setBoolV(dest(f), true)
+ 					return tnext
+ 				}
+ 				dest(f).Set(z)
+@@ -1824,7 +1824,7 @@
+ 			fnext := getExec(n.fnext)
+ 			n.exec = func(f *frame) bltn {
+ 				if v := value0(f).MapIndex(value1(f)); v.IsValid() && v.Bool() {
+-					dest(f).SetBool(true)
++					setBoolV(dest(f), true)
+ 					return tnext
+ 				}
+ 				dest(f).Set(z)
+@@ -2368,10 +2368,10 @@
+ 		fnext := getExec(n.fnext)
+ 		n.exec = func(f *frame) bltn {
+ 			if value0(f).Bool() && value1(f).Bool() {
+-				dest(f).SetBool(true)
++				setBoolV(dest(f), true)
+ 				return tnext
+ 			}
+-			dest(f).SetBool(false)
++			setBoolV(dest(f), false)
+ 			return fnext
+ 		}
+ 		return
+@@ -2384,7 +2384,7 @@
+ 		return
+ 	}
+ 	n.exec = func(f *frame) bltn {
+-		dest(f).SetBool(value0(f).Bool() && value1(f).Bool())
++		setBoolV(dest(f), value0(f).Bool() && value1(f).Bool())
+ 		return tnext
+ 	}
+ }
+@@ -2401,10 +2401,10 @@
+ 		fnext := getExec(n.fnext)
+ 		n.exec = func(f *frame) bltn {
+ 			if value0(f).Bool() || value1(f).Bool() {
+-				dest(f).SetBool(true)
++				setBoolV(dest(f), true)
+ 				return tnext
+ 			}
+-			dest(f).SetBool(false)
++			setBoolV(dest(f), false)
+ 			return fnext
+ 		}
+ 		return
+@@ -2417,7 +2417,7 @@
+ 		return
+ 	}
+ 	n.exec = func(f *frame) bltn {
+-		dest(f).SetBool(value0(f).Bool() || value1(f).Bool())
++		setBoolV(dest(f), value0(f).Bool() || value1(f).Bool())
+ 		return tnext
+ 	}
+ }
+@@ -4006,7 +4006,7 @@
+ 					return
+ 				}
+ 				n.exec = func(f *frame) bltn {
+-					dest(f).SetBool(value(f).IsNil())
++					setBoolV(dest(f), value(f).IsNil())
+ 					return tnext
+ 				}
+ 				return
+@@ -4033,7 +4033,7 @@
+ 				} else {
+ 					r = v.IsNil()
+ 				}
+-				dest(f).SetBool(r)
++				setBoolV(dest(f), r)
+ 				return tnext
+ 			}
+ 			return
+@@ -4044,10 +4044,10 @@
+ 		if !isInterfaceSrc(child.typ) {
+ 			n.exec = func(f *frame) bltn {
+ 				if value(f).IsNil() {
+-					dest(f).SetBool(true)
++					setBoolV(dest(f), true)
+ 					return tnext
+ 				}
+-				dest(f).SetBool(false)
++				setBoolV(dest(f), false)
+ 				return fnext
+ 			}
+ 			return
+@@ -4057,17 +4057,17 @@
+ 			v := value(f)
+ 			if vi, ok := v.Interface().(valueInterface); ok {
+ 				if (vi == valueInterface{} || vi.node.kind == basicLit && vi.node.typ.cat == nilT) {
+-					dest(f).SetBool(true)
++					setBoolV(dest(f), true)
+ 					return tnext
+ 				}
+-				dest(f).SetBool(false)
++				setBoolV(dest(f), false)
+ 				return fnext
+ 			}
+ 			if v.IsNil() {
+-				dest(f).SetBool(true)
++				setBoolV(dest(f), true)
+ 				return tnext
+ 			}
+-			dest(f).SetBool(false)
++			setBoolV(dest(f), false)
+ 			return fnext
+ 		}
+ 	}
+@@ -4092,7 +4092,7 @@
+ 				return
+ 			}
+ 			n.exec = func(f *frame) bltn {
+-				dest(f).SetBool(!value(f).IsNil())
++				setBoolV(dest(f), !value(f).IsNil())
+ 				return tnext
+ 			}
+ 			return
+@@ -4120,7 +4120,7 @@
+ 			} else {
+ 				r = v.IsNil()
+ 			}
+-			dest(f).SetBool(!r)
++			setBoolV(dest(f), !r)
+ 			return tnext
+ 		}
+ 		return
+@@ -4131,10 +4131,10 @@
+ 	if isInterfaceSrc(c0.typ) && c0.typ.TypeOf() != valueInterfaceType {
+ 		n.exec = func(f *frame) bltn {
+ 			if value(f).IsNil() {
+-				dest(f).SetBool(false)
++				setBoolV(dest(f), false)
+ 				return fnext
+ 			}
+-			dest(f).SetBool(true)
++			setBoolV(dest(f), true)
+ 			return tnext
+ 		}
+ 		return
+@@ -4144,17 +4144,17 @@
+ 		v := value(f)
+ 		if vi, ok := v.Interface().(valueInterface); ok {
+ 			if (vi == valueInterface{} || vi.node.kind == basicLit && vi.node.typ.cat == nilT) {
+-				dest(f).SetBool(false)
++				setBoolV(dest(f), false)
+ 				return fnext
+ 			}
+-			dest(f).SetBool(true)
++			setBoolV(dest(f), true)
+ 			return tnext
+ 		}
+ 		if v.IsNil() {
+-			dest(f).SetBool(false)
++			setBoolV(dest(f), false)
+ 			return fnext
+ 		}
+-		dest(f).SetBool(true)
++		setBoolV(dest(f), true)
+ 		return tnext
+ 	}
+ }
+@@ -4179,3 +4179,133 @@
+ 		n.gen = nop
+ 	}
+ }
++
++// _min and _max implement the Go 1.21 builtins (added for Semantic Academy).
++func _min(n *node) { genMinMax(n, true) }
++func _max(n *node) { genMinMax(n, false) }
++
++func genMinMax(n *node, isMin bool) {
++	in := make([]func(*frame) reflect.Value, 0, len(n.child)-1)
++	for _, c := range n.child[1:] {
++		in = append(in, genValue(c))
++	}
++	typ := n.typ.TypeOf()
++	out := []func(*frame) reflect.Value{genValueOutput(n, typ)}
++	less := func(a, b reflect.Value) bool {
++		switch a.Kind() {
++		case reflect.Int, reflect.Int8, reflect.Int16, reflect.Int32, reflect.Int64:
++			return a.Int() < b.Int()
++		case reflect.Uint, reflect.Uint8, reflect.Uint16, reflect.Uint32, reflect.Uint64, reflect.Uintptr:
++			return a.Uint() < b.Uint()
++		case reflect.Float32, reflect.Float64:
++			return a.Float() < b.Float()
++		case reflect.String:
++			return a.String() < b.String()
++		}
++		panic("min/max: unordered type " + a.Type().String())
++	}
++	genBuiltinDeferWrapper(n, in, out, func(args []reflect.Value) []reflect.Value {
++		best := args[0]
++		if best.Kind() == reflect.Interface {
++			best = best.Elem()
++		}
++		for _, v := range args[1:] {
++			if v.Kind() == reflect.Interface {
++				v = v.Elem()
++			}
++			if v.Kind() == reflect.Float32 || v.Kind() == reflect.Float64 {
++				if v.Float() != v.Float() {
++					best = v
++					break
++				}
++				if best.Float() != best.Float() {
++					break
++				}
++			}
++			if isMin && less(v, best) || !isMin && less(best, v) {
++				best = v
++			}
++		}
++		if typ != nil && best.Type() != typ && best.Type().ConvertibleTo(typ) {
++			best = best.Convert(typ)
++		}
++		return []reflect.Value{best}
++	})
++}
++
++// setBoolV stores a bool into v, which may be an interface slot (for example a
++// result returned directly as `any`). Added for Semantic Academy.
++func setBoolV(v reflect.Value, b bool) {
++	if v.Kind() == reflect.Interface {
++		v.Set(reflect.ValueOf(b))
++		return
++	}
++	v.SetBool(b)
++}
++
++// genIfaceConcreteEqual handles `iface == concrete` (and `!=`) where iface is
++// a non-empty source interface, held in the frame as a valueInterface, and the
++// other operand has a concrete (non-interface) type, e.g. `shapes[0] == Rect{2, 3}`.
++// The generic code compared the valueInterface wrapper with the concrete value,
++// which was always false. As in Go, the result is true when the dynamic value
++// has the same type as the concrete operand and both values are equal.
++// It reports whether it generated n.exec. Added for Semantic Academy.
++func genIfaceConcreteEqual(n *node, neg bool) bool {
++	c0, c1 := n.child[0], n.child[1]
++	isVI := func(c *node) bool {
++		return c.typ != nil && isInterfaceSrc(c.typ) && !isEmptyInterface(c.typ) && c.typ.TypeOf() == valueInterfaceType
++	}
++	isConcrete := func(c *node) bool {
++		if c.typ == nil || c.typ.untyped || c.typ.isNil() || isInterface(c.typ) {
++			return false
++		}
++		t := c.typ.TypeOf()
++		return t != nil && t.Kind() != reflect.Interface && t != valueInterfaceType && t.Comparable()
++	}
++	var vi, vc func(*frame) reflect.Value
++	var ctyp *itype
++	switch {
++	case isVI(c0) && isConcrete(c1):
++		vi, vc, ctyp = genValue(c0), genValue(c1), c1.typ
++	case isVI(c1) && isConcrete(c0):
++		vi, vc, ctyp = genValue(c1), genValue(c0), c0.typ
++	default:
++		return false
++	}
++	cid := ctyp.id()
++	eq := func(f *frame) bool {
++		iv, ok := vi(f).Interface().(valueInterface)
++		if !ok || !iv.value.IsValid() {
++			return neg
++		}
++		cv := vc(f)
++		if iv.value.Type() != cv.Type() {
++			return neg
++		}
++		// Named types with the same underlying struct share one reflect type
++		// in yaegi, so also compare the interpreter type identities.
++		if iv.node != nil && iv.node.typ != nil && iv.node.typ.id() != cid {
++			return neg
++		}
++		return (iv.value.Interface() == cv.Interface()) != neg
++	}
++	tnext := getExec(n.tnext)
++	dest := genValueOutput(n, reflect.TypeOf(true))
++	if n.fnext != nil {
++		fnext := getExec(n.fnext)
++		n.exec = func(f *frame) bltn {
++			if eq(f) {
++				setBoolV(dest(f), true)
++				return tnext
++			}
++			setBoolV(dest(f), false)
++			return fnext
++		}
++		return true
++	}
++	n.exec = func(f *frame) bltn {
++		setBoolV(dest(f), eq(f))
++		return tnext
++	}
++	return true
++}
+diff -ruN '--exclude=go1_22_*.go' '--exclude=tmp' pristine/yaegi/interp/scope.go gowasm/yaegi/interp/scope.go
+--- pristine/yaegi/interp/scope.go	2026-12-06 12:26:42.254086133 +0100
++++ gowasm/yaegi/interp/scope.go	2026-12-06 12:13:58.108931748 +0100
+@@ -160,6 +160,14 @@
+ 		}
+ 	}
+ 
++	// Semantic Academy fix: with 4 children (key, value, expr, body), child[1]
++	// is the value variable, not the ranged expression. If that variable is
++	// itself a channel (e.g. `for _, in := range []<-chan T{...}`), the range
++	// was wrongly compiled as a range over a channel. A channel range has at
++	// most one iteration variable, so it never has 4 children.
++	if len(n.child) == 4 {
++		return nil
++	}
+ 	c := n.child[1]
+ 	if c.typ == nil {
+ 		return nil
+diff -ruN '--exclude=go1_22_*.go' '--exclude=tmp' pristine/yaegi/interp/typecheck.go gowasm/yaegi/interp/typecheck.go
+--- pristine/yaegi/interp/typecheck.go	2026-12-06 12:26:42.255077399 +0100
++++ gowasm/yaegi/interp/typecheck.go	2026-12-06 12:12:59.452638772 +0100
+@@ -733,6 +733,8 @@
+ 	bltnCopy:     {args: 2, variadic: false},
+ 	bltnDelete:   {args: 2, variadic: false},
+ 	bltnLen:      {args: 1, variadic: false},
++	bltnMax:      {args: 1, variadic: true},
++	bltnMin:      {args: 1, variadic: true},
+ 	bltnMake:     {args: 1, variadic: true},
+ 	bltnNew:      {args: 1, variadic: false},
+ 	bltnOffsetof: {args: 1, variadic: false},
+@@ -767,6 +769,48 @@
+ 	}
+ 
+ 	switch name {
++	case bltnMin, bltnMax:
++		// Go 1.21 min and max (added for Semantic Academy).
++		var target *itype
++		for _, p := range params {
++			if t := p.Type(); t != nil && !t.untyped {
++				target = t
++				break
++			}
++		}
++		if target == nil {
++			def := "int"
++			for _, p := range params {
++				t := p.Type()
++				if t == nil || t.TypeOf() == nil {
++					continue
++				}
++				switch k := t.TypeOf().Kind(); {
++				case k == reflect.String:
++					def = "string"
++				case k == reflect.Float32 || k == reflect.Float64:
++					def = "float64"
++				case k == reflect.Int32 && def == "int":
++					def = "int32"
++				}
++			}
++			target = check.scope.getType(def)
++		}
++		for _, p := range params {
++			t := p.Type()
++			if t != nil && t.untyped {
++				if err := check.convertUntyped(p.nod, target); err != nil {
++					return err
++				}
++				continue
++			}
++			if t != nil && t.TypeOf() != nil && target.TypeOf() != nil && t.TypeOf() != target.TypeOf() {
++				return n.cfgErrorf("invalid argument: mismatched types %s and %s", target.id(), t.id())
++			}
++		}
++		if k := target.TypeOf().Kind(); !(isNumber(target.TypeOf()) || k == reflect.String) || isComplex(target.TypeOf()) {
++			return n.cfgErrorf("invalid argument: %s cannot be ordered", target.id())
++		}
+ 	case bltnAppend:
+ 		typ := params[0].Type()
+ 		t := typ.TypeOf()
+diff -ruN '--exclude=go1_22_*.go' '--exclude=tmp' pristine/yaegi/interp/type.go gowasm/yaegi/interp/type.go
+--- pristine/yaegi/interp/type.go	2026-12-06 12:26:42.255047895 +0100
++++ gowasm/yaegi/interp/type.go	2026-12-06 12:17:24.112609484 +0100
+@@ -426,6 +426,21 @@
+ 		if err != nil {
+ 			return nil, err
+ 		}
++		// Semantic Academy fix: a starExpr whose operand is a value (not a
++		// type) is a pointer dereference `*p`, whose type is the pointed-to
++		// type, not `*typeof(p)`. Needed when the type of an expression like
++		// `(*h)[0].val` is computed before its cfg post-order pass.
++		if n.kind == starExpr && !val.incomplete && !n.child[0].isType(sc) {
++			switch {
++			case val.cat == ptrT:
++				t = val.val
++			case val.cat == valueT && val.rtype.Kind() == reflect.Ptr:
++				t = valueTOf(val.rtype.Elem())
++			}
++			if t != nil {
++				break
++			}
++		}
+ 		t = ptrOf(val, withNode(n), withScope(sc))
+ 		t.incomplete = val.incomplete
+ 
+@@ -663,6 +678,16 @@
+ 				}
+ 			case bltnCap, bltnCopy, bltnLen:
+ 				t = sc.getType("int")
++			case bltnMin, bltnMax:
++				for _, c := range n.child[1:] {
++					var ct *itype
++					if ct, err = nodeType2(interp, sc, c, seen); err != nil {
++						return nil, err
++					}
++					if t == nil || (t.untyped && !ct.untyped) {
++						t = ct
++					}
++				}
+ 			case bltnAppend, bltnMake:
+ 				t, err = nodeType2(interp, sc, n.child[1], seen)
+ 			case bltnNew:
+@@ -826,6 +851,12 @@
+ 			}
+ 			break
+ 		}
++		// Semantic Academy fix: resolve named (linked) types such as
++		// `type H []T`, so that `(*h)[0]` gets type T instead of a nil type
++		// (which crashed later, e.g. in `[]int{(*h)[0].val}`).
++		for lt.cat == linkedT && lt.val != nil {
++			lt = lt.val
++		}
+ 		switch lt.cat {
+ 		case arrayT, mapT, sliceT, variadicT:
+ 			t = lt.val
+@@ -1346,7 +1377,7 @@
+ 		}
+ 	case builtinT:
+ 		switch t.name {
+-		case "append", "cap", "complex", "copy", "imag", "len", "make", "new", "real", "recover", "unsafe.Alignof", "unsafe.Offsetof", "unsafe.Sizeof":
++		case "append", "cap", "complex", "copy", "imag", "len", "make", "max", "min", "new", "real", "recover", "unsafe.Alignof", "unsafe.Offsetof", "unsafe.Sizeof":
+ 			return 1
+ 		}
+ 	}
+@@ -2305,8 +2336,13 @@
+ 		case complex128T:
+ 			typ = sc.getType("complex128")
+ 		default:
+-			*typ = *t
+-			typ.untyped = false
++			// Semantic Academy fix: typ aliases t here, so the original code
++			// (`*typ = *t; typ.untyped = false`) mutated t in place. For nil
++			// that is the shared universe type, which then lost its untyped flag
++			// for the whole program (e.g. `[]any{nil}` broke `append(s, nil)`).
++			nt := *t
++			nt.untyped = false
++			typ = &nt
+ 		}
+ 	}
+ 	return typ
+diff -ruN '--exclude=go1_22_*.go' '--exclude=tmp' pristine/yaegi/stdlib/generic/go1_22_maps_maps.go.txt gowasm/yaegi/stdlib/generic/go1_22_maps_maps.go.txt
+--- pristine/yaegi/stdlib/generic/go1_22_maps_maps.go.txt	2026-12-06 12:26:42.256009954 +0100
++++ gowasm/yaegi/stdlib/generic/go1_22_maps_maps.go.txt	2026-12-06 12:06:35.424015146 +0100
+@@ -45,7 +45,12 @@
+ 	if m == nil {
+ 		return nil
+ 	}
+-	return clone(m).(M)
++	// Semantic Academy fix: the runtime clone is not available here.
++	r := make(M, len(m))
++	for k, v := range m {
++		r[k] = v
++	}
++	return r
+ }
+ 
+ // Copy copies all key/value pairs in src adding them to dst.
+@@ -66,3 +71,51 @@
+ 		}
+ 	}
+ }
++
++// ---- Semantic Academy additions: Go 1.23 iterator helpers ----
++
++func Keys[M ~map[K]V, K comparable, V any](m M) func(yield func(K) bool) {
++	return func(yield func(K) bool) {
++		for k := range m {
++			if !yield(k) {
++				return
++			}
++		}
++	}
++}
++
++func Values[M ~map[K]V, K comparable, V any](m M) func(yield func(V) bool) {
++	return func(yield func(V) bool) {
++		for _, v := range m {
++			if !yield(v) {
++				return
++			}
++		}
++	}
++}
++
++func All[M ~map[K]V, K comparable, V any](m M) func(yield func(K, V) bool) {
++	return func(yield func(K, V) bool) {
++		for k, v := range m {
++			if !yield(k, v) {
++				return
++			}
++		}
++	}
++}
++
++func Collect[K comparable, V any](seq func(yield func(K, V) bool)) map[K]V {
++	m := map[K]V{}
++	seq(func(k K, v V) bool {
++		m[k] = v
++		return true
++	})
++	return m
++}
++
++func Insert[M ~map[K]V, K comparable, V any](m M, seq func(yield func(K, V) bool)) {
++	seq(func(k K, v V) bool {
++		m[k] = v
++		return true
++	})
++}
+diff -ruN '--exclude=go1_22_*.go' '--exclude=tmp' pristine/yaegi/stdlib/generic/go1_22_slices_slices.go.txt gowasm/yaegi/stdlib/generic/go1_22_slices_slices.go.txt
+--- pristine/yaegi/stdlib/generic/go1_22_slices_slices.go.txt	2026-12-06 12:26:42.256019936 +0100
++++ gowasm/yaegi/stdlib/generic/go1_22_slices_slices.go.txt	2026-12-06 12:06:09.286265558 +0100
+@@ -7,6 +7,7 @@
+ 
+ import (
+ 	"cmp"
++	"sort"
+ 	// TODO(marc) fix this.  "unsafe"
+ )
+ 
+@@ -516,3 +517,187 @@
+ 	}
+ 	return newslice
+ }
++
++// ---- Semantic Academy additions (see academy notes in BUILD.md) ----
++
++func Sort[S ~[]E, E cmp.Ordered](x S) {
++	sort.Slice(x, func(i, j int) bool { return cmp.Less(x[i], x[j]) })
++}
++
++func SortFunc[S ~[]E, E any](x S, cmp func(a, b E) int) {
++	sort.Slice(x, func(i, j int) bool { return cmp(x[i], x[j]) < 0 })
++}
++
++func SortStableFunc[S ~[]E, E any](x S, cmp func(a, b E) int) {
++	sort.SliceStable(x, func(i, j int) bool { return cmp(x[i], x[j]) < 0 })
++}
++
++func IsSorted[S ~[]E, E cmp.Ordered](x S) bool {
++	for i := len(x) - 1; i > 0; i-- {
++		if cmp.Less(x[i], x[i-1]) {
++			return false
++		}
++	}
++	return true
++}
++
++func IsSortedFunc[S ~[]E, E any](x S, cmp func(a, b E) int) bool {
++	for i := len(x) - 1; i > 0; i-- {
++		if cmp(x[i], x[i-1]) < 0 {
++			return false
++		}
++	}
++	return true
++}
++
++func Min[S ~[]E, E cmp.Ordered](x S) E {
++	if len(x) < 1 {
++		panic("slices.Min: empty list")
++	}
++	m := x[0]
++	for i := 1; i < len(x); i++ {
++		m = min(m, x[i])
++	}
++	return m
++}
++
++func MinFunc[S ~[]E, E any](x S, cmp func(a, b E) int) E {
++	if len(x) < 1 {
++		panic("slices.MinFunc: empty list")
++	}
++	m := x[0]
++	for i := 1; i < len(x); i++ {
++		if cmp(x[i], m) < 0 {
++			m = x[i]
++		}
++	}
++	return m
++}
++
++func Max[S ~[]E, E cmp.Ordered](x S) E {
++	if len(x) < 1 {
++		panic("slices.Max: empty list")
++	}
++	m := x[0]
++	for i := 1; i < len(x); i++ {
++		m = max(m, x[i])
++	}
++	return m
++}
++
++func MaxFunc[S ~[]E, E any](x S, cmp func(a, b E) int) E {
++	if len(x) < 1 {
++		panic("slices.MaxFunc: empty list")
++	}
++	m := x[0]
++	for i := 1; i < len(x); i++ {
++		if cmp(x[i], m) > 0 {
++			m = x[i]
++		}
++	}
++	return m
++}
++
++func BinarySearch[S ~[]E, E cmp.Ordered](x S, target E) (int, bool) {
++	n := len(x)
++	i, j := 0, n
++	for i < j {
++		h := int(uint(i+j) >> 1)
++		if cmp.Less(x[h], target) {
++			i = h + 1
++		} else {
++			j = h
++		}
++	}
++	return i, i < n && (x[i] == target || (isNaN(x[i]) && isNaN(target)))
++}
++
++func BinarySearchFunc[S ~[]E, E, T any](x S, target T, cmp func(E, T) int) (int, bool) {
++	n := len(x)
++	i, j := 0, n
++	for i < j {
++		h := int(uint(i+j) >> 1)
++		if cmp(x[h], target) < 0 {
++			i = h + 1
++		} else {
++			j = h
++		}
++	}
++	return i, i < n && cmp(x[i], target) == 0
++}
++
++func isNaN[T cmp.Ordered](x T) bool {
++	return x != x
++}
++
++// Go 1.23 iterator helpers. iter.Seq values are plain funcs here.
++
++func All[S ~[]E, E any](s S) func(yield func(int, E) bool) {
++	return func(yield func(int, E) bool) {
++		for i, v := range s {
++			if !yield(i, v) {
++				return
++			}
++		}
++	}
++}
++
++func Values[S ~[]E, E any](s S) func(yield func(E) bool) {
++	return func(yield func(E) bool) {
++		for _, v := range s {
++			if !yield(v) {
++				return
++			}
++		}
++	}
++}
++
++func Backward[S ~[]E, E any](s S) func(yield func(int, E) bool) {
++	return func(yield func(int, E) bool) {
++		for i := len(s) - 1; i >= 0; i-- {
++			if !yield(i, s[i]) {
++				return
++			}
++		}
++	}
++}
++
++func AppendSeq[S ~[]E, E any](s S, seq func(yield func(E) bool)) S {
++	seq(func(v E) bool {
++		s = append(s, v)
++		return true
++	})
++	return s
++}
++
++func Collect[E any](seq func(yield func(E) bool)) []E {
++	var s []E
++	seq(func(v E) bool {
++		s = append(s, v)
++		return true
++	})
++	return s
++}
++
++func Sorted[E cmp.Ordered](seq func(yield func(E) bool)) []E {
++	s := Collect(seq)
++	Sort(s)
++	return s
++}
++
++func SortedFunc[E any](seq func(yield func(E) bool), cmp func(E, E) int) []E {
++	s := Collect(seq)
++	SortFunc(s, cmp)
++	return s
++}
++
++func Repeat[S ~[]E, E any](x S, count int) S {
++	if count < 0 {
++		panic("cannot be negative")
++	}
++	out := make(S, 0, len(x)*count)
++	for i := 0; i < count; i++ {
++		out = append(out, x...)
++	}
++	return out
++}
+diff -ruN '--exclude=go1_22_*.go' '--exclude=tmp' pristine/yaegi/stdlib/wrapper-composed.go gowasm/yaegi/stdlib/wrapper-composed.go
+--- pristine/yaegi/stdlib/wrapper-composed.go	2026-12-06 12:26:42.263829213 +0100
++++ gowasm/yaegi/stdlib/wrapper-composed.go	2026-12-06 12:10:09.753313977 +0100
+@@ -1,10 +1,7 @@
+ package stdlib
+ 
+ import (
+-	"bufio"
+ 	"io"
+-	"net"
+-	"net/http"
+ 	"reflect"
+ )
+ 
+@@ -12,29 +9,6 @@
+ // Note: it may become useless to pre-compile composed interface wrappers
+ // once golang/go#15924 is resolved.
+ 
+-// In net/http, a ResponseWriter may also implement a Hijacker.
+-
+-type _netHTTPResponseWriterHijacker struct {
+-	IValue       interface{}
+-	WHeader      func() http.Header
+-	WWrite       func(a0 []byte) (int, error)
+-	WWriteHeader func(statusCode int)
+-
+-	WHijack func() (net.Conn, *bufio.ReadWriter, error)
+-}
+-
+-func (w _netHTTPResponseWriterHijacker) Header() http.Header { return w.WHeader() }
+-
+-func (w _netHTTPResponseWriterHijacker) Write(a0 []byte) (int, error) { return w.WWrite(a0) }
+-
+-func (w _netHTTPResponseWriterHijacker) WriteHeader(statusCode int) { w.WWriteHeader(statusCode) }
+-
+-func (w _netHTTPResponseWriterHijacker) Hijack() (net.Conn, *bufio.ReadWriter, error) {
+-	return w.WHijack()
+-}
+-
+-// In io, a Reader may implement WriteTo, used by io.Copy().
+-
+ type _ioReaderWriteTo struct {
+ 	IValue interface{}
+ 	WRead  func(p []byte) (n int, err error)
+@@ -62,9 +36,6 @@
+ // Each MapType value (each slice) must be sorted by complexity, i.e. by number
+ // of interface methods.
+ func init() {
+-	MapTypes[reflect.ValueOf((*_net_http_ResponseWriter)(nil))] = []reflect.Type{
+-		reflect.ValueOf((*_netHTTPResponseWriterHijacker)(nil)).Type().Elem(),
+-	}
+ 	MapTypes[reflect.ValueOf((*_io_Reader)(nil))] = []reflect.Type{
+ 		reflect.ValueOf((*_ioReaderWriteTo)(nil)).Type().Elem(),
+ 	}
+diff -ruN '--exclude=go1_22_*.go' '--exclude=tmp' pristine/yaegi/stdlib/wrapper-composed-http.go gowasm/yaegi/stdlib/wrapper-composed-http.go
+--- pristine/yaegi/stdlib/wrapper-composed-http.go	1970-01-01 01:00:00.000000000 +0100
++++ gowasm/yaegi/stdlib/wrapper-composed-http.go	2026-12-06 12:10:19.339430320 +0100
+@@ -0,0 +1,39 @@
++//go:build academyfull
++
++package stdlib
++
++import (
++	"bufio"
++	"net"
++	"net/http"
++	"reflect"
++)
++
++// In net/http, a ResponseWriter may also implement a Hijacker.
++
++type _netHTTPResponseWriterHijacker struct {
++	IValue       interface{}
++	WHeader      func() http.Header
++	WWrite       func(a0 []byte) (int, error)
++	WWriteHeader func(statusCode int)
++
++	WHijack func() (net.Conn, *bufio.ReadWriter, error)
++}
++
++func (w _netHTTPResponseWriterHijacker) Header() http.Header { return w.WHeader() }
++
++func (w _netHTTPResponseWriterHijacker) Write(a0 []byte) (int, error) { return w.WWrite(a0) }
++
++func (w _netHTTPResponseWriterHijacker) WriteHeader(statusCode int) { w.WWriteHeader(statusCode) }
++
++func (w _netHTTPResponseWriterHijacker) Hijack() (net.Conn, *bufio.ReadWriter, error) {
++	return w.WHijack()
++}
++
++// In io, a Reader may implement WriteTo, used by io.Copy().
++
++func init() {
++	MapTypes[reflect.ValueOf((*_net_http_ResponseWriter)(nil))] = []reflect.Type{
++		reflect.ValueOf((*_netHTTPResponseWriterHijacker)(nil)).Type().Elem(),
++	}
++}

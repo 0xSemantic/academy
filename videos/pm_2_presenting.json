@@ -1,0 +1,262 @@
+{
+ "pm_2_presenting-L01": [
+  {
+   "id": "p3A8sy9ij7Q",
+   "kind": "video",
+   "title": "",
+   "channel": "",
+   "minutes": 0,
+   "why": "An animated retelling of the 1990 tapping study, the experiment behind the curse of knowledge."
+  }
+ ],
+ "pm_2_presenting-L02": [
+  {
+   "id": "TQ7pnFeyyT4",
+   "kind": "video",
+   "title": "",
+   "channel": "",
+   "minutes": 0,
+   "why": "MIT Sloan on adjusting technical explanations to each audience without talking down to them."
+  },
+  {
+   "id": "pGK2EuLXL7A",
+   "kind": "video",
+   "title": "",
+   "channel": "",
+   "minutes": 0,
+   "why": "An engineer's practical tips for explaining technical work to non-technical people, with analogies."
+  }
+ ],
+ "pm_2_presenting-L03": [
+  {
+   "id": "elMPIxLYtoc",
+   "kind": "video",
+   "title": "",
+   "channel": "",
+   "minutes": 0,
+   "why": "A former consultant shows the Pyramid Principle: lead with the answer, then the supporting points."
+  },
+  {
+   "id": "0JVV1H_uD_M",
+   "kind": "video",
+   "title": "",
+   "channel": "",
+   "minutes": 0,
+   "why": "A short walkthrough of SCQA (situation, complication, question, answer) for opening a talk."
+  }
+ ],
+ "pm_2_presenting-L04": [
+  {
+   "id": "d812a7qG9Kw",
+   "kind": "video",
+   "title": "",
+   "channel": "",
+   "minutes": 0,
+   "why": "A communication coach's step-by-step method for rehearsing a talk, matching the lesson's rehearsal plan."
+  }
+ ],
+ "pm_2_presenting-L05": [
+  {
+   "id": "xNW84FUe0ZA",
+   "kind": "video",
+   "title": "",
+   "channel": "",
+   "minutes": 0,
+   "why": "Shows how to turn topic-title slides into assertion headlines backed by visual evidence."
+  }
+ ],
+ "pm_2_presenting-L06": [
+  {
+   "id": "7o_PgOQWqdY",
+   "kind": "video",
+   "title": "",
+   "channel": "",
+   "minutes": 0,
+   "why": "A four-minute visual tour of the C4 model's context, container, component and code levels."
+  }
+ ],
+ "pm_2_presenting-L07": [
+  {
+   "id": "OXcLwlZOE1s",
+   "kind": "video",
+   "title": "",
+   "channel": "",
+   "minutes": 0,
+   "why": "A plain language expert's TEDx talk on why clear writing gets read and acted on."
+  },
+  {
+   "id": "3XXXr0eLnIk",
+   "kind": "video",
+   "title": "",
+   "channel": "",
+   "minutes": 0,
+   "why": "Explains bottom line up front (BLUF) with before and after examples of real messages."
+  }
+ ],
+ "pm_2_presenting-L08": [
+  {
+   "id": "qC1OYK5oqDo",
+   "kind": "video",
+   "title": "",
+   "channel": "",
+   "minutes": 0,
+   "why": "Daniele Procida, creator of Diataxis, explains the four kinds of documentation in a conference talk."
+  },
+  {
+   "id": "E6NO0rgFub4",
+   "kind": "video",
+   "title": "",
+   "channel": "",
+   "minutes": 0,
+   "why": "A walkthrough of the sections a useful GitHub README needs, from description to quickstart."
+  }
+ ],
+ "pm_2_presenting-L09": [
+  {
+   "id": "Cxl_3ANnE0A",
+   "kind": "video",
+   "title": "",
+   "channel": "",
+   "minutes": 0,
+   "why": "A five-minute Ignite talk on running a demo that works, including what to prepare in case it breaks."
+  }
+ ],
+ "pm_2_presenting-L10": [
+  {
+   "id": "3AUg3fwAleg",
+   "kind": "video",
+   "title": "",
+   "channel": "",
+   "minutes": 0,
+   "why": "The full voice recording process from room and mic placement to editing, on modest gear."
+  },
+  {
+   "id": "xoe9ZOzlfnQ",
+   "kind": "video",
+   "title": "",
+   "channel": "",
+   "minutes": 0,
+   "why": "Kevin Stratvert's beginner walkthrough of screen recording with OBS Studio."
+  }
+ ],
+ "pm_2_presenting-L11": [
+  {
+   "id": "_okcPC9YucA",
+   "kind": "video",
+   "title": "",
+   "channel": "",
+   "minutes": 0,
+   "why": "GitLab, an all-remote company, explains its bias towards async communication from its own handbook."
+  }
+ ],
+ "pm_2_presenting-L12": [
+  {
+   "id": "hSeAGSPDG4w",
+   "kind": "video",
+   "title": "",
+   "channel": "",
+   "minutes": 0,
+   "why": "Stanford GSB session on answering tough questions calmly: listen, rephrase, answer, bridge."
+  },
+  {
+   "id": "K93fMnFKwfI",
+   "kind": "video",
+   "title": "",
+   "channel": "",
+   "minutes": 0,
+   "why": "TED-Ed explains the science of stage fright and practical ways to manage nerves."
+  }
+ ],
+ "pm_2_presenting-L13": [
+  {
+   "id": "bgHL41e7vgI",
+   "kind": "video",
+   "title": "",
+   "channel": "",
+   "minutes": 0,
+   "why": "A full design doc example walked through section by section by a former Google engineer."
+  },
+  {
+   "id": "6H6zfCNeqek",
+   "kind": "video",
+   "title": "",
+   "channel": "",
+   "minutes": 0,
+   "why": "Explains architecture decision records as a log that answers why a choice was made."
+  }
+ ],
+ "pm_2_presenting-L14": [
+  {
+   "id": "Fv0nwb1Qn6A",
+   "kind": "video",
+   "title": "",
+   "channel": "",
+   "minutes": 0,
+   "why": "Explains blameless postmortem culture and what a good incident write-up contains."
+  },
+  {
+   "id": "qgHWzQ2zcqQ",
+   "kind": "video",
+   "title": "",
+   "channel": "",
+   "minutes": 0,
+   "why": "A Google SRE describes how Google writes and learns from postmortems."
+  }
+ ],
+ "pm_2_presenting-L15": [
+  {
+   "id": "YODPgBadj80",
+   "kind": "video",
+   "title": "",
+   "channel": "",
+   "minutes": 0,
+   "why": "freeCodeCamp founder Quincy Larson on writing technical blog posts people read and share."
+  }
+ ],
+ "pm_2_presenting-L16": [
+  {
+   "id": "Fzi4T94QCjw",
+   "kind": "video",
+   "title": "",
+   "channel": "",
+   "minutes": 0,
+   "why": "Five rules for communicating with executives: lead with the point, be brief, bring a clear ask."
+  }
+ ],
+ "pm_2_presenting-L17": [
+  {
+   "id": "N0g3QoCuqH4",
+   "kind": "video",
+   "title": "",
+   "channel": "",
+   "minutes": 0,
+   "why": "Confluent's guide to writing a conference abstract that program committees accept."
+  },
+  {
+   "id": "6OcwnDd8UfE",
+   "kind": "video",
+   "title": "",
+   "channel": "",
+   "minutes": 0,
+   "why": "A lightning talk about giving lightning talks: the short-format structure shown in practice."
+  }
+ ],
+ "pm_2_presenting-L18": [
+  {
+   "id": "KYFZOg_L7Z0",
+   "kind": "video",
+   "title": "",
+   "channel": "",
+   "minutes": 0,
+   "why": "A beginner's guide to UTM parameters for tracking which talk, post or link drove each visit."
+  },
+  {
+   "id": "URub9JhR0Ak",
+   "kind": "video",
+   "title": "",
+   "channel": "",
+   "minutes": 0,
+   "why": "A short explainer of Net Promoter Score and how it is calculated."
+  }
+ ]
+}

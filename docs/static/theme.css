@@ -1,0 +1,146 @@
+/* Semantic Academy "Paper and Ink" theme: the certificate palette (cream paper, ink, gold leaf). Loaded last. */
+:root{
+  --bg:#fbf6e9;--panel:#fffdf7;--panel2:#f5eddb;--line:#e6d9b8;--text:#1b1407;--muted:#5b4a22;--dim:#8a7650;
+  --accent:#a8780a;--gold:#c99415;--gold2:#e2b33c;--accent2:#2f8a5f;--bad:#c23b41;--warn:#c27a00;--info:#2f6db5;
+  --l1:#2f8a5f;--l2:#2f6db5;--l3:#7a4fc4;--l4:#c27a00;--l5:#c23b41;
+  --ink:#1b1407;--ink2:#241b0c;--inkline:#3a2e14;--inktext:#f3ead2;
+  --paper:#fbf6e9;--paper2:#efe4c8;--rule:#cbb98b;
+  --grad:linear-gradient(135deg,#e9c04f 0%,#c99415 45%,#8a5a12 100%);
+  --grad2:linear-gradient(135deg,#1b1407,#5b4a22);
+  color-scheme:light;
+}
+html,body{background:var(--bg);color:var(--text)}
+body{background:radial-gradient(1200px 600px at 100% -10%,rgba(226,179,60,.10),transparent 60%),var(--bg);background-attachment:fixed}
+::selection{background:#f3dc9a;color:var(--ink)}
+
+/* gold on cream: dark text on gold fills */
+.btn.primary,.btn.grad,.mark,.side .brand .mark,.lp .mark,.st5 .n,.skip{color:#1b1407!important}
+.btn.grad{box-shadow:0 10px 26px -12px rgba(138,90,18,.55)}
+.btn.good,.st.ok,.badge2 b,.ed-run .rb,.quiz button.opt.right .L{color:#fff!important}
+.pill{color:#fff}
+.card,.panel,.kpi,.stat{box-shadow:0 1px 0 rgba(90,60,10,.04),0 8px 24px -18px rgba(90,60,10,.35)}
+a.card:hover{border-color:var(--rule);box-shadow:0 14px 30px -16px rgba(90,60,10,.35)}
+.card{background:linear-gradient(180deg,#fffdf8,#fcf7ea)}
+.side{background:linear-gradient(180deg,#f7efdb,#f3e8cf)}
+.side-nav a.on{background:linear-gradient(90deg,rgba(201,148,21,.20),rgba(201,148,21,.04))}
+.apptop{background:rgba(251,246,233,.88)}
+a.link,.link,.foot a{color:#8a5a12}
+:focus-visible{outline-color:var(--gold)}
+.xpbar i{background:linear-gradient(90deg,#c99415,#e8b23a)}
+
+/* code stays ink, like the certificate's printed ink */
+pre,textarea.code,.runout,pre.runpre,.tcode,.editor,.mini-term{background:var(--ink)!important;color:var(--inktext)!important;border-color:var(--inkline)!important}
+pre code,.tcode code{color:inherit;background:none!important}
+:not(pre)>code{background:#f1e6c8;color:#6b4a10;border:1px solid #e6d3a3}
+pre span.kw:hover,.tcode span.kw:hover,pre span.gl:hover{background:#3a2e14}
+.sy-k{color:#ff9d7a}.sy-b{color:#e0b8ff}.sy-s{color:#b7e3a1}.sy-c{color:#a8987a;font-style:italic}.sy-n{color:#ffd27a}
+.tcode .cur,.tcode .on,.tcode .ln.on{background:rgba(226,179,60,.16)!important}
+textarea.code{caret-color:#e2b33c}
+.ed-out{color:#b7e3a1}
+.mini-term .ok{color:#b7e3a1}
+
+/* diagrams: paper card */
+.dg-e{fill:#3d3015}.dg-n{fill:#1b1407}
+svg .dg-t,svg .dg-v{fill:#1b1407}
+
+/* certificate palette accents */
+.callout.key{background:#fbf1d6;border-left-color:var(--gold)}
+h1,h2{color:var(--ink)}
+.tag.core{color:#8a5a12}
+
+/* ================= landing page: paper, ink and gold leaf ================= */
+.lp{--serif:Fraunces,Georgia,"Times New Roman",serif}
+.lp-nav{background:rgba(251,246,233,.82);border-bottom:1px solid #eadfc3}
+.lp .s-head h2,.lp h2{font-family:var(--serif);font-weight:600;letter-spacing:-.02em}
+.lp h1.big{font-family:var(--serif);font-weight:600;letter-spacing:-.035em;color:var(--ink);font-size:clamp(42px,6vw,78px);line-height:1}
+.serif{font-family:var(--serif);font-style:italic;font-weight:500}
+.gold,.gtext{background:linear-gradient(120deg,#b8860b 0%,#e2b33c 45%,#8a5a12 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.gtext2{background:none;color:var(--ink);-webkit-text-fill-color:currentColor;font-family:var(--serif);font-style:italic}
+em.ul{position:relative;display:inline-block}
+em.ul svg{position:absolute;left:0;right:0;bottom:-.08em;width:100%;height:.22em}
+.lp .lead{color:#4a3b1a}
+.badge2{background:#fffaf0;border-color:#eadfc3}
+.lp-hero::before{background:radial-gradient(700px 380px at 12% 8%,rgba(226,179,60,.22),transparent 65%),radial-gradient(600px 420px at 88% 25%,rgba(201,148,21,.14),transparent 65%)}
+.lp-hero::after{background-image:linear-gradient(rgba(138,90,18,.06) 1px,transparent 1px),linear-gradient(90deg,rgba(138,90,18,.06) 1px,transparent 1px)}
+.btn.glass{background:#fffaf0;border:1px solid #e2d2a8;color:var(--ink)}
+.btn.glass:hover{border-color:#c99415}
+
+/* hero visual: certificate behind the editor */
+.hv{padding:40px 0 20px}
+.hcert{position:absolute;right:-18px;top:-26px;width:78%;padding:22px 24px 26px;border-radius:14px;background:linear-gradient(160deg,#fbf6e9,#efe4c8);border:7px solid #fff8e6;box-shadow:0 30px 60px -28px rgba(138,90,18,.55);transform:rotate(5deg);color:var(--ink)}
+.hcert .ct{display:block;font:700 10.5px var(--sans);letter-spacing:2px;text-transform:uppercase;color:#8a6a12}
+.hcert b{display:block;font:600 22px/1.15 var(--serif);margin:10px 0 6px}
+.hcert i{display:block;font:italic 500 18px var(--serif);color:#5b4a22;border-bottom:1px solid #cbb98b;padding-bottom:6px;width:60%}
+.seal{position:absolute;right:18px;bottom:16px;width:54px;height:54px;border-radius:50%;display:grid;place-items:center;font:700 15px var(--serif);color:#5a3b06;background:radial-gradient(circle at 35% 30%,#f7dc8a,#d4a12a 55%,#9c6c0f);box-shadow:0 0 0 3px #f3e3b3,0 0 0 4px #c99415,0 8px 18px -6px rgba(138,90,18,.6)}
+.seal.big{position:static;width:76px;height:76px;font-size:22px;margin:0 auto 14px}
+.editor{position:relative;z-index:1;background:var(--ink)!important;border:1px solid #3a2e14!important;transform:perspective(1400px) rotateY(-4deg) rotateX(2deg)}
+.ed-tabs span.on{background:#33280f;color:#f3ead2}
+.ed-tabs span{color:#a8987a}
+.ed-body{color:#efe4c8}
+.ed-body .k{color:#ff9d7a}.ed-body .f{color:#ffd27a}.ed-body .s{color:#b7e3a1}.ed-body .c{color:#a8987a}.ed-body .n{color:#e0b8ff}
+.float{background:rgba(255,252,243,.95);border:1px solid #e6d3a3;box-shadow:0 18px 36px -18px rgba(138,90,18,.45);z-index:2}
+.float small{color:#7a6a45}
+
+/* counters as printed numerals */
+.counter b{font-family:var(--serif);font-weight:600;color:var(--ink)}
+.counters{border-color:#e6d9b8}
+.marquee span{background:#fffaf0;border-color:#eadfc3;color:#5b4a22}
+
+/* featured shelf */
+.shelf{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:16px}
+.book{position:relative;display:flex;flex-direction:column;gap:10px;padding:22px 20px 18px 26px;border-radius:14px;background:linear-gradient(180deg,#fffdf8,#faf3e1);border:1px solid #eadfc3;box-shadow:0 14px 30px -22px rgba(138,90,18,.5);transition:transform .25s,box-shadow .25s;overflow:hidden}
+.book::before{content:"";position:absolute;left:0;top:0;bottom:0;width:7px;background:var(--dc)}
+.book:hover{transform:translateY(-4px) rotate(-.4deg);box-shadow:0 24px 40px -22px rgba(138,90,18,.6)}
+.book .bn{position:absolute;right:16px;top:8px;font:italic 600 40px var(--serif);color:rgba(138,90,18,.16)}
+.book .bd{font:600 11.5px var(--sans);letter-spacing:1.2px;text-transform:uppercase;color:#8a6a12}
+.book h3{font:600 20px/1.2 var(--serif);margin:0;color:var(--ink);padding-right:30px}
+.ladder{display:flex;gap:4px}.ladder .lv{flex:1;height:6px;border-radius:3px;opacity:.85}
+.ladder .l1{background:var(--l1)}.ladder .l2{background:var(--l2)}.ladder .l3{background:var(--l3)}.ladder .l4{background:var(--l4)}.ladder .l5{background:var(--l5)}
+.book .bm{display:flex;gap:12px;flex-wrap:wrap;font-size:12.5px;color:#7a6a45}
+.book .go{margin-top:auto;font-weight:600;color:#8a5a12;font-size:13.5px}
+
+/* domain cards as chapters */
+.dcard2{background:linear-gradient(180deg,#fffdf8,#fbf5e6)!important;border:1px solid #eadfc3!important}
+.dcard2 h3{font-family:var(--serif);font-weight:600}
+.bx{background:linear-gradient(180deg,#fffdf8,#fbf5e6)!important;border:1px solid #eadfc3!important}
+.bx h3{font-family:var(--serif);font-weight:600;font-size:19px}
+
+/* ink band: the quiz printed in ink */
+.inkband{background:radial-gradient(800px 400px at 85% 0%,rgba(226,179,60,.16),transparent 60%),#1b1407;color:#f3ead2;margin:40px 0;padding:90px 0!important}
+.inkband h2{color:#fbf6e9}.inkband .muted,.inkband .eyebrow2{color:#cbb98b!important}
+.inkband .quiz{background:#241b0c!important;border:1px solid #3a2e14!important;color:#f3ead2}
+.inkband .quiz .qq{color:#fbf6e9}
+.inkband .quiz button.opt{background:#2c2210;border-color:#46381a;color:#efe4c8}
+.inkband .quiz button.opt:hover{border-color:#c99415}
+.inkband .quiz .L{background:#3a2e14;color:#f3dc9a}
+.inkband .quiz .why{color:#efe4c8}
+.inkband .quiz .qh{color:#cbb98b}
+
+/* certificate showcase and final CTA */
+.certmock h4{font-family:var(--serif)}
+.finalcta{position:relative;text-align:center;background:linear-gradient(160deg,#fbf6e9,#efe4c8)!important;border:10px solid #fff8e6!important;outline:1px solid #cbb98b;outline-offset:-18px;border-radius:20px!important;box-shadow:0 40px 80px -40px rgba(138,90,18,.6);padding:56px 28px 60px!important}
+.finalcta .ct{display:block;font:700 11.5px var(--sans);letter-spacing:2.4px;text-transform:uppercase;color:#8a6a12;margin-bottom:18px}
+.finalcta h2{font-size:clamp(32px,4.4vw,54px)!important;color:var(--ink)}
+.finalcta p{color:#5b4a22}
+.lp-foot{background:#f3e8cf;border-top:1px solid #e2d2a8}
+.eyebrow2{color:#8a6a12!important;letter-spacing:2px}
+.faq details{background:#fffdf8;border-color:#eadfc3}
+@media (max-width:1024px){.hcert{display:none}.hv{padding:0}}
+.inkband .tryit{background:transparent!important;border:0!important;box-shadow:none!important}
+.inkband .tryit h2,.inkband .tryit .gtext{color:#fbf6e9}
+.inkband .tryit .gtext{background:linear-gradient(120deg,#e2b33c,#f7dc8a);-webkit-background-clip:text;background-clip:text;color:transparent}
+.inkband .tryit p{color:#d9cba6!important}
+.book .bn{top:auto;bottom:6px;right:14px;font-size:34px}
+.book .bd{padding-right:4px}
+.hcert{top:-46px;right:46px}
+.float.f1{top:-30px;right:-26px}
+.lp-hero .wrap>*{min-width:0}
+.ed-body{overflow-x:auto}
+@media (max-width:640px){
+  .lp h1.big{font-size:clamp(36px,11vw,48px)}
+  .badge2{white-space:normal;font-size:12px}
+  .editor{transform:none}
+  .float{display:none}
+  .lp-hero .cta .btn{flex:1 1 100%;justify-content:center;text-align:center}
+}
+.inkband .quiz button.opt .L{background:#3a2e14!important;color:#f3dc9a!important;border-color:#5b4a22!important}

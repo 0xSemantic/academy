@@ -1,0 +1,300 @@
+{
+ "media_3_audio_motion-L01": [
+  {
+   "id": "oswC6HiqHjM",
+   "kind": "video",
+   "title": "",
+   "channel": "",
+   "minutes": null,
+   "why": "Short animated explanation of amplitude, frequency and wavelength from an audio-engineering educator."
+  }
+ ],
+ "media_3_audio_motion-L02": [
+  {
+   "id": "xJKypZXc3B4",
+   "kind": "video",
+   "title": "",
+   "channel": "",
+   "minutes": null,
+   "why": "iZotope explains sample rate and bit depth with waveform visuals and what each setting changes."
+  },
+  {
+   "id": "IZJQXlbm2dU",
+   "kind": "video",
+   "title": "",
+   "channel": "",
+   "minutes": null,
+   "why": "Shows aliasing happening on screen and why the Nyquist limit is half the sample rate."
+  }
+ ],
+ "media_3_audio_motion-L03": [
+  {
+   "id": "dM5AgwWimEE",
+   "kind": "video",
+   "title": "",
+   "channel": "",
+   "minutes": null,
+   "why": "Compares dynamic and condenser microphones side by side, with audio examples of each."
+  }
+ ],
+ "media_3_audio_motion-L04": [
+  {
+   "id": "_XzGhc9mPVk",
+   "kind": "video",
+   "title": "",
+   "channel": "",
+   "minutes": null,
+   "why": "Clear walkthrough of frame rate, resolution and bitrate with visual examples."
+  }
+ ],
+ "media_3_audio_motion-L05": [
+  {
+   "id": "E0gvT2RHMXk",
+   "kind": "video",
+   "title": "",
+   "channel": "",
+   "minutes": null,
+   "why": "Sweetwater explains gain staging through a signal chain, showing headroom and clipping."
+  }
+ ],
+ "media_3_audio_motion-L06": [
+  {
+   "id": "aahLI1bIe-c",
+   "kind": "video",
+   "title": "",
+   "channel": "",
+   "minutes": null,
+   "why": "Demonstrates why cuts in voice edits need room tone and how to lay it under gaps."
+  }
+ ],
+ "media_3_audio_motion-L07": [
+  {
+   "id": "bPAqLdnA7-0",
+   "kind": "video",
+   "title": "",
+   "channel": "",
+   "minutes": null,
+   "why": "Sweetwater walks through the frequency spectrum and EQ filter types with audible examples."
+  },
+  {
+   "id": "Nnk7qp2TI3I",
+   "kind": "video",
+   "title": "",
+   "channel": "",
+   "minutes": null,
+   "why": "A quick live demo of profile-based noise reduction in Audacity, the free tool most creators start with."
+  }
+ ],
+ "media_3_audio_motion-L08": [
+  {
+   "id": "eyH-a964kAs",
+   "kind": "video",
+   "title": "",
+   "channel": "",
+   "minutes": null,
+   "why": "Shows J and L cuts in real film scenes so you can hear audio leading or trailing the picture."
+  },
+  {
+   "id": "FVR8zz8ci2k",
+   "kind": "video",
+   "title": "",
+   "channel": "",
+   "minutes": null,
+   "why": "StudioBinder breaks down editing techniques (cutting on action, match cuts, cross-cutting) with film clips."
+  }
+ ],
+ "media_3_audio_motion-L09": [
+  {
+   "id": "lgCYjek5_JY",
+   "kind": "video",
+   "title": "",
+   "channel": "",
+   "minutes": null,
+   "why": "Explains threshold, ratio, attack and release with gain-reduction meters and before and after audio."
+  }
+ ],
+ "media_3_audio_motion-L10": [
+  {
+   "id": "nOzZKEWJ5wk",
+   "kind": "video",
+   "title": "",
+   "channel": "",
+   "minutes": null,
+   "why": "Curtis Judd explains loudness vs volume and LUFS/LKFS targets for video, with metering on screen."
+  }
+ ],
+ "media_3_audio_motion-L11": [
+  {
+   "id": "U_tqB4IZvMk",
+   "kind": "video",
+   "title": "",
+   "channel": "",
+   "minutes": null,
+   "why": "The Academy (Oscars) visits foley artists and shows how everyday props become film sound."
+  },
+  {
+   "id": "_Jznye0iqYE",
+   "kind": "video",
+   "title": "",
+   "channel": "",
+   "minutes": null,
+   "why": "Filmmaker IQ covers the history and craft of foley and sound effects layering."
+  }
+ ],
+ "media_3_audio_motion-L12": [
+  {
+   "id": "PG_u4NDJtwU",
+   "kind": "video",
+   "title": "",
+   "channel": "",
+   "minutes": null,
+   "why": "LANDR explains major and minor scales, intervals and keys on a keyboard in six minutes."
+  },
+  {
+   "id": "__VtlxQZhXs",
+   "kind": "video",
+   "title": "",
+   "channel": "",
+   "minutes": null,
+   "why": "Builds triads and simple chords step by step on a piano, the next step after scales."
+  }
+ ],
+ "media_3_audio_motion-L13": [
+  {
+   "id": "pAh83khT1no",
+   "kind": "video",
+   "title": "",
+   "channel": "",
+   "minutes": null,
+   "why": "Film Riot covers correction vs grading, scopes and building a look."
+  },
+  {
+   "id": "APLq7aPlDhk",
+   "kind": "video",
+   "title": "",
+   "channel": "",
+   "minutes": null,
+   "why": "StudioBinder explains colour temperature in kelvin and white balance with on-set examples."
+  }
+ ],
+ "media_3_audio_motion-L14": [
+  {
+   "id": "fvUn8l30VLc",
+   "kind": "video",
+   "title": "",
+   "channel": "",
+   "minutes": null,
+   "why": "Curtis Judd shows how to sit music under dialogue, with levels and ducking you can hear."
+  },
+  {
+   "id": "aanmGbqd6j4",
+   "kind": "video",
+   "title": "",
+   "channel": "",
+   "minutes": null,
+   "why": "A working film composer explains spotting: choosing where cues start, stop and hit."
+  }
+ ],
+ "media_3_audio_motion-L15": [
+  {
+   "id": "AlXEzbhfZJM",
+   "kind": "video",
+   "title": "",
+   "channel": "",
+   "minutes": null,
+   "why": "Shows linear vs eased keyframes and the graph editor in After Effects, side by side."
+  },
+  {
+   "id": "0N0NHlvMEWs",
+   "kind": "video",
+   "title": "",
+   "channel": "",
+   "minutes": null,
+   "why": "Animated tour of motion design principles: easing, offset, overshoot and more."
+  }
+ ],
+ "media_3_audio_motion-L16": [
+  {
+   "id": "UahA-6QYfC0",
+   "kind": "video",
+   "title": "",
+   "channel": "",
+   "minutes": null,
+   "why": "Builds a kinetic typography sequence in After Effects, showing staggered text animation."
+  },
+  {
+   "id": "yG4IK-f3eHA",
+   "kind": "video",
+   "title": "",
+   "channel": "",
+   "minutes": null,
+   "why": "Casey Faris builds an animated lower third in DaVinci Resolve Fusion, step by step."
+  }
+ ],
+ "media_3_audio_motion-L17": [
+  {
+   "id": "o5kUS8ZwR8g",
+   "kind": "video",
+   "title": "",
+   "channel": "",
+   "minutes": null,
+   "why": "Spotify for Artists explains what a sync licence covers and how it relates to the master."
+  }
+ ],
+ "media_3_audio_motion-L18": [
+  {
+   "id": "vHuPWQz9AlI",
+   "kind": "video",
+   "title": "",
+   "channel": "",
+   "minutes": null,
+   "why": "Jeff Geerling shows how easily a voice can be cloned and argues why consent and disclosure matter."
+  }
+ ],
+ "media_3_audio_motion-L19": [
+  {
+   "id": "2p_Ks1ErH78",
+   "kind": "video",
+   "title": "",
+   "channel": "",
+   "minutes": null,
+   "why": "Terminal walkthrough of ffmpeg basics: inputs, codecs, stream copy and common conversions."
+  },
+  {
+   "id": "6uB65PdasQI",
+   "kind": "video",
+   "title": "",
+   "channel": "",
+   "minutes": null,
+   "why": "Fast demo of practical ffmpeg commands (convert, trim, extract audio, compress) on a real terminal."
+  }
+ ],
+ "media_3_audio_motion-L20": [
+  {
+   "id": "-4NXxY4maYc",
+   "kind": "video",
+   "title": "",
+   "channel": "",
+   "minutes": null,
+   "why": "ExplainingComputers separates containers from codecs and compares common formats."
+  },
+  {
+   "id": "QoZ8pccsYo4",
+   "kind": "video",
+   "title": "",
+   "channel": "",
+   "minutes": null,
+   "why": "Visual explanation of how video compression uses I, P and B frames and motion prediction."
+  }
+ ],
+ "media_3_audio_motion-L21": [
+  {
+   "id": "Gm_j5KRm1Ng",
+   "kind": "video",
+   "title": "",
+   "channel": "",
+   "minutes": null,
+   "why": "Casey Faris explains proxy workflows: when to use them, and how to relink for final delivery."
+  }
+ ]
+}

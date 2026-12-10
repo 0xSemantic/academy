@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Semantic Academy: free, open, no account</title>
+<meta name="description" content="From zero to hired, or to founder, in about 3 months. Free courses in AI, software and security engineering, marketing, media and careers, with runnable code and instant feedback. No account.">
+<meta property="og:title" content="Semantic Academy: learn to build, secure and sell in the AI era">
+<meta property="og:description" content="Free courses with runnable Python, Go, JavaScript and SQL in your browser, instant feedback and verifiable certificates. No account.">
+<meta name="theme-color" content="#fbf6e9">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%23f0b429'/%3E%3Cstop offset='1' stop-color='%23f97316'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='32' height='32' rx='8' fill='url(%23g)'/%3E%3Ctext x='16' y='22' font-family='Arial' font-weight='800' font-size='14' text-anchor='middle' fill='%23111'%3ESA%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,700;1,9..144,500;1,9..144,700&family=Inter:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap">
+<link rel="stylesheet" href="static/style.css">
+<link rel="stylesheet" href="static/shell.css">
+<link rel="stylesheet" href="static/theme.css">
+</head>
+<body>
+<a class="skip" href="#app">Skip to content</a>
+<div class="shell">
+  <aside class="side" id="side" aria-label="Main navigation">
+    <div class="side-head">
+      <a class="brand" href="#/" aria-label="Semantic Academy home"><span class="mark">SA</span><span class="bname">Semantic Academy</span></a>
+      <button class="iconbtn side-close" id="side-close" aria-label="Close menu">✕</button>
+    </div>
+    <nav class="side-nav" id="side-nav" aria-label="Pages"></nav>
+    <div class="side-foot" id="side-foot"></div>
+  </aside>
+  <div class="scrim hidden" id="scrim"></div>
+  <div class="maincol">
+    <header class="apptop">
+      <button class="iconbtn" id="menu" aria-expanded="false" aria-controls="side" aria-label="Open menu"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
+      <div class="crumb" id="crumb"></div>
+      <span class="spacer"></span>
+      <div class="chips" id="chips"></div>
+    </header>
+    <main id="app" tabindex="-1"><div class="loading">Loading…</div></main>
+    <footer class="foot">
+      <p>Semantic Academy · free, open, no account · your progress stays in your browser</p>
+      <p>Built by <a href="https://github.com/0xSemantic" target="_blank" rel="noopener">0xSemantic</a> · <a href="https://www.youtube.com/@0xSemantic" target="_blank" rel="noopener">YouTube</a> · <a href="#/verify">Verify a certificate</a></p>
+    </footer>
+  </div>
+</div>
+<nav class="bottomnav" aria-label="Main">
+  <a href="#/dashboard" data-nav="dashboard"><span aria-hidden="true">📊</span>Dashboard</a>
+  <a href="#/domains" data-nav="domains"><span aria-hidden="true">🧭</span>Courses</a>
+  <a href="#/practice" data-nav="practice"><span aria-hidden="true">🎯</span>Practice<b class="pill nav-review hidden"></b></a>
+  <a href="#/library" data-nav="library"><span aria-hidden="true">📚</span>Library</a>
+  <a href="#/progress" data-nav="progress"><span aria-hidden="true">📈</span>Progress</a>
+</nav>
+<input type="file" id="d-import" accept="application/json,.json" class="hidden">
+<noscript><p style="padding:20px">Semantic Academy needs JavaScript to run lessons and code in your browser.</p></noscript>
+<script src="static/diagrams.js"></script>
+<script src="static/runners.js"></script>
+<script src="static/localapi.js"></script>
+<script src="static/codelab.js"></script>
+<script src="static/keywords.js"></script>
+<script src="static/app.js"></script>
+<script src="static/config.js"></script>
+<script src="static/certs_pubkey.js"></script>
+<script src="static/qr.js"></script>
+<script src="static/certs.js"></script>
+<script src="static/shell.js"></script>
+<script src="static/views.js"></script>
+</body>
+</html>

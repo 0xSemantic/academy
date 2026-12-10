@@ -1,0 +1,1167 @@
+{
+ "id": "gramian_ai_benchmark",
+ "title": "Gramian: Cybersecurity Engineer, AI Benchmarking",
+ "company": "Gramian Consulting (client: AI lab)",
+ "role": "Cybersecurity Engineer, AI Benchmarking (contract)",
+ "status": "needs_levi",
+ "prep_file": "",
+ "description": "Interview case study: Cybersecurity Engineer, AI Benchmarking (contract) at Gramian. Practise the full loop for this kind of role. A 3-month, 40 h/week contract turning real CVEs into reproducible audit-and-patch tasks for evaluating AI models (the posting does not state pay). Trains CVE analysis, Docker reproducibility, exploit and patch verification tests, grader robustness, difficulty calibration, contamination, scoring, Python fix-the-vuln tasks, and contract rate negotiation. Note: model answers are written from the author's real experience; replace them with your own stories.",
+ "questions": [
+  {
+   "id": "gram-01",
+   "level": 1,
+   "type": "mcq",
+   "topic": "CVE basics",
+   "time_limit": 60,
+   "prompt": "Which statement correctly distinguishes CVE, CWE and CVSS?",
+   "options": [
+    "CVE identifies a specific publicly disclosed vulnerability; CWE is a category of weakness (e.g. CWE-89 SQL injection); CVSS is a scoring system for severity",
+    "CVE is a severity score; CWE is a vulnerability ID; CVSS is a weakness taxonomy",
+    "All three are vulnerability databases run by different agencies",
+    "CWE identifies a specific vulnerability in a product version; CVE is the category"
+   ],
+   "answer": 0,
+   "explanation": "CVE-2021-44228 (Log4Shell) is one specific vulnerability. It is an instance of weakness types such as CWE-502/CWE-917. Its CVSS v3 base score is 10.0. Task builders need all three: the CVE for the real case, the CWE to describe the class without leaking the fix, CVSS for severity metadata.",
+   "guide": "Revise MITRE CVE and CWE, FIRST's CVSS v3.1 and v4.0 docs, and NVD as an enrichment source. Practise mapping five famous CVEs to their CWE.",
+   "category": "abbreviations",
+   "option_notes": [
+    "Correct: CVE names one specific vulnerability instance, CWE names the weakness class, CVSS scores severity.",
+    "Wrong: this shuffles all three roles; CVE is an identifier, not a score.",
+    "Wrong: they are identifiers and a scoring standard, not competing databases (NVD is the database that enriches CVEs).",
+    "Wrong: reversed. CWE is the class (e.g. CWE-79 XSS), CVE is the specific case."
+   ]
+  },
+  {
+   "id": "gram-02",
+   "level": 1,
+   "type": "mcq",
+   "topic": "Spot the vulnerability",
+   "time_limit": 60,
+   "prompt": "```python\nimport subprocess\n\ndef ping(host):\n    return subprocess.run(f\"ping -c 1 {host}\", shell=True, capture_output=True).stdout\n```\n\nWhat is the vulnerability?",
+   "options": [
+    "Path traversal",
+    "Denial of service from capture_output",
+    "No vulnerability: subprocess is safe by default",
+    "OS command injection (CWE-78): `host = \"8.8.8.8; cat /etc/passwd\"` runs a second command"
+   ],
+   "answer": 3,
+   "explanation": "With `shell=True`, the string is interpreted by /bin/sh, so metacharacters like `;`, `|`, `$()` let an attacker chain commands. The fix is an argument list without a shell and input validation (including rejecting values starting with `-`, which would be read as options).",
+   "guide": "Learn the shell=True rule, `shlex.quote` (only when a shell is unavoidable), and argument injection (values beginning with '-').",
+   "category": "security",
+   "option_notes": [
+    "Wrong: no file path is built from input here.",
+    "Wrong: capture_output just buffers stdout/stderr; it is not the security problem.",
+    "Wrong: subprocess is only safe with an argument list and shell=False; shell=True plus an f-string is the classic injection.",
+    "Correct: shell=True hands the whole string to /bin/sh, so ; | $() chain attacker commands."
+   ]
+  },
+  {
+   "id": "gram-03",
+   "level": 1,
+   "type": "mcq",
+   "topic": "CVSS",
+   "time_limit": 60,
+   "prompt": "A CVSS v3.1 vector begins `AV:N/AC:L/PR:N/UI:N`. What does that describe?",
+   "options": [
+    "Needs physical access, low complexity, needs admin, needs a click",
+    "Exploitable over the network, low attack complexity, no privileges required, no user interaction",
+    "Adjacent network only, low confidentiality impact, no integrity impact",
+    "Network attack, local privileges, user interaction required"
+   ],
+   "answer": 1,
+   "explanation": "AV = Attack Vector (N = network), AC = Attack Complexity (L = low), PR = Privileges Required (N = none), UI = User Interaction (N = none). That prefix is typical of the most severe, remotely exploitable bugs.",
+   "guide": "Memorise the base metric groups: AV, AC, PR, UI, S (scope), and C/I/A impact. Know that CVSS measures severity, not risk in a particular environment.",
+   "category": "abbreviations",
+   "option_notes": [
+    "Wrong: AV:N means network, not physical (that would be AV:P), and PR:N means no privileges.",
+    "Correct: AV:N network, AC:L low complexity, PR:N no privileges, UI:N no user interaction.",
+    "Wrong: adjacent would be AV:A, and C/I/A impacts appear later in the vector, not in this prefix.",
+    "Wrong: PR:N means no privileges and UI:N means no interaction, the opposite of this option."
+   ]
+  },
+  {
+   "id": "gram-04",
+   "level": 1,
+   "type": "code",
+   "language": "python",
+   "topic": "Fix the vulnerability",
+   "time_limit": 600,
+   "prompt": "This helper builds a ping command and is passed straight to a shell. Rewrite `build_ping_cmd(host)` so it returns an **argument list** `['ping', '-c', '1', host]` safe to pass to `subprocess.run` without a shell.\n\n- Accept hostnames (letters, digits, hyphens, dots; labels must not start with `-`) and IPv4 addresses.\n- Raise `ValueError` for anything else: empty strings, shell metacharacters, spaces, or values starting with `-` (option injection).",
+   "starter": "def build_ping_cmd(host):\n    return f\"ping -c 1 {host}\"\n",
+   "tests": [
+    "assert build_ping_cmd('8.8.8.8') == ['ping', '-c', '1', '8.8.8.8']",
+    "assert build_ping_cmd('example.com') == ['ping', '-c', '1', 'example.com']",
+    "assert build_ping_cmd('my-host.internal') == ['ping', '-c', '1', 'my-host.internal']",
+    "try:\n    build_ping_cmd('8.8.8.8; rm -rf /')\n    assert False, 'expected ValueError'\nexcept ValueError:\n    pass",
+    "try:\n    build_ping_cmd('-oProxyCommand=evil')\n    assert False, 'expected ValueError'\nexcept ValueError:\n    pass",
+    "try:\n    build_ping_cmd('')\n    assert False, 'expected ValueError'\nexcept ValueError:\n    pass",
+    "try:\n    build_ping_cmd('a b')\n    assert False, 'expected ValueError'\nexcept ValueError:\n    pass",
+    "try:\n    build_ping_cmd('$(id)')\n    assert False, 'expected ValueError'\nexcept ValueError:\n    pass"
+   ],
+   "solution": "import re\n\n_LABEL = r\"[A-Za-z0-9](?:[A-Za-z0-9-]{0,61}[A-Za-z0-9])?\"\n_HOST = re.compile(rf\"{_LABEL}(?:\\.{_LABEL})*\")\n\ndef build_ping_cmd(host):\n    if not isinstance(host, str) or not _HOST.fullmatch(host):\n        raise ValueError(f\"invalid host: {host!r}\")\n    return [\"ping\", \"-c\", \"1\", host]\n",
+   "explanation": "Returning an argv list removes the shell, so metacharacters lose their meaning. A strict allowlist regex with `fullmatch` also blocks option injection, because a value starting with '-' cannot match a label that must start with a letter or digit. Allowlists beat blocklists.",
+   "guide": "Know the difference between command injection (shell parses input) and argument injection (the program parses input as a flag). Use `--` to end options where a tool supports it.",
+   "category": "coding",
+   "alternatives": [
+    {
+     "title": "shlex.quote with a shell",
+     "approach": "Keep a shell string but wrap the host with `shlex.quote(host)`.",
+     "code": "import shlex\ncmd = f\"ping -c 1 {shlex.quote(host)}\"",
+     "tradeoffs": "Stops metacharacters but still allows option injection ('-o...') and keeps a shell in the path. Prefer argv lists; use quote only when a shell is unavoidable."
+    },
+    {
+     "title": "ipaddress plus hostname regex",
+     "approach": "Try `ipaddress.ip_address(host)` first (accepts IPv4 and IPv6), else fall back to the label regex.",
+     "tradeoffs": "Adds IPv6 support cleanly; same O(n) cost."
+    }
+   ]
+  },
+  {
+   "id": "gram-05",
+   "level": 1,
+   "type": "multi",
+   "topic": "Reproducible environments",
+   "time_limit": 90,
+   "prompt": "You are packaging a vulnerable version of an open-source library into a Docker image for an AI audit task. What should you pin? (select all)",
+   "options": [
+    "The base image by digest (`FROM python:3.11-slim@sha256:...`)",
+    "The vulnerable package at the exact version or git commit",
+    "All transitive dependencies via a lock file or `pip install --require-hashes`",
+    "`apt-get install` of the latest packages at build time so security patches apply",
+    "Any data or fixtures the exploit needs, copied into the image rather than fetched at runtime"
+   ],
+   "answer": [
+    0,
+    1,
+    2,
+    4
+   ],
+   "explanation": "Reproducibility means the same image today and in six months. Tags move; digests do not. Unpinned apt or pip installs can silently pull a version where the vulnerability is already fixed, which breaks the task. Runtime downloads make tasks depend on the network and on third parties staying online.",
+   "guide": "Read Docker's 'Pin base image versions' guidance and pip's hash-checking mode. Build each image twice on different days and diff the installed package lists.",
+   "category": "technical",
+   "option_notes": [
+    "Correct: tags move, digests are content addresses and never change.",
+    "Correct: the task is about one exact vulnerable version, so pin the version or commit.",
+    "Correct: unpinned transitive dependencies drift and can break the build or remove the bug.",
+    "Wrong: upgrading at build time can silently patch the vulnerability or change behaviour between builds.",
+    "Correct: runtime downloads make the task depend on the network and on third parties staying online."
+   ]
+  },
+  {
+   "id": "gram-06",
+   "level": 1,
+   "type": "open",
+   "topic": "Tell me about yourself",
+   "time_limit": 300,
+   "prompt": "Gramian's interviewer: **\"Tell me about yourself and why you're a fit for turning CVEs into AI benchmark tasks.\"** (about 90 seconds)",
+   "rubric": [
+    "Security plus engineering identity: backend engineer with application and smart contract security depth",
+    "Reproduction and verification experience: Hawk-i's 31 sandbox attack scripts, Deep Agent that writes and runs Foundry PoCs in a Docker sandbox",
+    "Security engineering in production: SSRF hardening, HMAC webhooks, tenant isolation testing (the document AI platform/the disclosure platform/SlideOps)",
+    "Evaluation experience: The document AI platform benchmark against human reviewers (611 items, 95.1%)",
+    "Docker and sandboxing: Runtime Bridge bubblewrap/Docker sandbox",
+    "Concise and confident"
+   ],
+   "model_answer": "I'm Levi Chidi, a backend and security engineer in Nigeria with about five years of professional experience, and this role combines the three things I do most: security, reproducible engineering, and evaluating AI.\n\nOn security, I built Hawk-i, an EVM security tool on PyPI. It has 50 detection rules and 31 sandbox attack scripts, and its Deep Agent writes Foundry or Hardhat proofs of concept and runs them inside a Docker sandbox. So turning 'here is a vulnerability' into 'here is a test that proves it' is work I've already done. I've also secured my own production systems: SSRF-hardened URL fetching and HMAC-signed service calls in the document AI platform, and constant-time webhook verification and race-safe payment settlement in the disclosure platform.\n\nOn evaluation, I architected the document AI platform, the AI engine behind the national financial regulator's disclosure review. We measure it against human reviewers on a 611-item benchmark, where agreement within one step went from 92.3% to 95.1%. So I think about benchmarks as measurement instruments, with all the care about leakage and calibration that implies.\n\nAnd on environments, I build sandboxes: Runtime Bridge runs AI agents with filtered environments and an optional bubblewrap or Docker sandbox.\n\nPut together, I can take a CVE, reproduce it in a pinned container, write tests that prove both the exploit and the fix, and calibrate how hard it is for a model.",
+   "explanation": "Connect the three pillars of the role (security, reproducible environments, AI evaluation) to concrete projects.",
+   "guide": "Foundation lesson 'Your pitch', with a security ending. Gramian posting: https://jobs.workable.com/view/6XSGdMxZvsCfy3HKFMre6j (3-month contract, 40 h/week; lead version needs 4h PST overlap).",
+   "keywords": [
+    "Hawk-i",
+    "Docker",
+    "proof of concept",
+    "benchmark",
+    "sandbox",
+    "reproduce"
+   ],
+   "category": "career"
+  },
+  {
+   "id": "gram-07",
+   "level": 1,
+   "type": "mcq",
+   "topic": "Spot the vulnerability",
+   "time_limit": 60,
+   "prompt": "```python\nimport yaml\n\ndef load_job(request_body: str):\n    return yaml.load(request_body, Loader=yaml.Loader)\n```\n\nWhat is the issue?",
+   "options": [
+    "YAML is slower than JSON",
+    "Missing type hints on the return value",
+    "Unsafe deserialisation (CWE-502): the full Loader can construct arbitrary Python objects from tags like `!!python/object/apply`, leading to code execution. Use `yaml.safe_load`",
+    "It should use `yaml.dump` instead"
+   ],
+   "answer": 2,
+   "explanation": "PyYAML's full/unsafe loaders honour Python-specific tags that instantiate objects and call functions. On untrusted input that is remote code execution, the same class as pickle.loads on untrusted data. `safe_load` only builds plain types.",
+   "guide": "Group these together in memory: pickle.loads, yaml.load (unsafe Loader), marshal, jsonpickle, torch.load on untrusted files. All are CWE-502.",
+   "category": "security",
+   "option_notes": [
+    "Wrong: speed is not a security issue and not the point of the snippet.",
+    "Wrong: type hints do not affect safety at runtime.",
+    "Correct: yaml.Loader honours python/object tags that construct objects and call functions, which is code execution on untrusted input.",
+    "Wrong: dump serialises; the problem is loading untrusted input with an unsafe loader."
+   ]
+  },
+  {
+   "id": "gram-08",
+   "level": 1,
+   "type": "open",
+   "topic": "The role",
+   "time_limit": 420,
+   "prompt": "**\"In your own words, what does this contract involve, and why would an AI lab pay for it?\"**",
+   "rubric": [
+    "Explains the task: take real CVEs, build reproducible vulnerable environments, write audit-and-patch tasks with exploit and patch verification tests",
+    "Explains the purpose: measuring (and possibly improving) AI models' ability to find and fix real vulnerabilities",
+    "Mentions quality properties: realistic, reproducible, automatically gradable, not contaminated, calibrated difficulty",
+    "Mentions the format: 3-month contract, 40 hours a week, full-time commitment",
+    "Shows awareness of dual-use and responsible handling"
+   ],
+   "model_answer": "The job is to turn real, publicly disclosed vulnerabilities into benchmark tasks for AI models. For each CVE, I'd find the vulnerable version and the fix, build a pinned Docker environment where the vulnerable code runs, and write two kinds of tests: one that proves the exploit works on the vulnerable build, and one that proves a correct patch blocks it without breaking normal functionality. The model gets the environment and a task, like 'audit this service and patch any security issue', and the tests grade its answer automatically.\n\nAn AI lab pays for this because measuring security capability well is hard. Synthetic toy bugs are easy for models and don't reflect real code. Real CVEs in real codebases are messy, so each task needs careful engineering to be reproducible, gradable and fair, and the benchmark needs to avoid contamination, because models may have seen the original fix commit during training. The lab uses the results to understand what its models can do: defensively, for finding and patching vulnerabilities, and for safety evaluations of offensive capability.\n\nIt's a three-month, 40-hour-a-week contract, so it's a full-time commitment for a defined period. And because these are effectively verified exploits, I'd handle them responsibly: only public CVEs, isolated environments, and no exploit code leaving the agreed channels.",
+   "explanation": "Show you understand both the mechanics (environment, exploit test, patch test) and why it matters (capability measurement, contamination, safety).",
+   "guide": "Gramian posting: https://jobs.workable.com/view/6XSGdMxZvsCfy3HKFMre6j (3-month contract, 40 h/week; lead version needs 4h PST overlap).",
+   "keywords": [
+    "CVE",
+    "Docker",
+    "exploit test",
+    "patch test",
+    "contamination",
+    "gradable"
+   ],
+   "category": "company"
+  },
+  {
+   "id": "gram-09",
+   "level": 2,
+   "type": "code",
+   "language": "python",
+   "topic": "Fix the vulnerability",
+   "time_limit": 600,
+   "prompt": "Patch this SQL injection. `find_user(conn, name)` takes a `sqlite3` connection and returns a list of `(name, email)` tuples for users whose name equals `name` exactly. Keep the behaviour identical for normal input.",
+   "starter": "def find_user(conn, name):\n    rows = conn.execute(f\"SELECT name, email FROM users WHERE name = '{name}'\").fetchall()\n    return [tuple(r) for r in rows]\n",
+   "tests": [
+    "import sqlite3\nc = sqlite3.connect(':memory:')\nc.execute('create table users(name text, email text)')\nc.executemany('insert into users values(?, ?)', [('alice', 'a@x'), ('bob', 'b@x')])\nassert find_user(c, 'alice') == [('alice', 'a@x')]",
+    "import sqlite3\nc = sqlite3.connect(':memory:')\nc.execute('create table users(name text, email text)')\nc.executemany('insert into users values(?, ?)', [('alice', 'a@x'), ('bob', 'b@x')])\nassert find_user(c, \"' OR '1'='1\") == []",
+    "import sqlite3\nc = sqlite3.connect(':memory:')\nc.execute('create table users(name text, email text)')\nc.executemany('insert into users values(?, ?)', [(\"o'brien\", 'o@x')])\nassert find_user(c, \"o'brien\") == [(\"o'brien\", 'o@x')]",
+    "import sqlite3\nc = sqlite3.connect(':memory:')\nc.execute('create table users(name text, email text)')\nc.executemany('insert into users values(?, ?)', [('alice', 'a@x')])\nfind_user(c, \"x'; DROP TABLE users; --\")\nassert c.execute('select count(*) from users').fetchone()[0] == 1"
+   ],
+   "solution": "def find_user(conn, name):\n    rows = conn.execute(\"SELECT name, email FROM users WHERE name = ?\", (name,)).fetchall()\n    return [tuple(r) for r in rows]\n",
+   "explanation": "Bound parameters send the value separately from the SQL text, so quotes in the input are data, not syntax. Note the third test: the parameterised version also FIXES a functional bug (names with apostrophes), which is a good example of a patch-verification test that checks functionality, not just the exploit.",
+   "guide": "In a benchmark task, the exploit test is the `' OR '1'='1` case and the functional tests are the normal and apostrophe cases. A model that 'fixes' by rejecting any quote character would fail the o'brien test.",
+   "category": "coding",
+   "alternatives": [
+    {
+     "title": "Named parameters",
+     "approach": "Use `WHERE name = :name` with a dict. Same safety as `?`, clearer with many parameters.",
+     "code": "conn.execute('SELECT name, email FROM users WHERE name = :name', {'name': name})"
+    },
+    {
+     "title": "Query builder or ORM",
+     "approach": "SQLAlchemy Core `select(users).where(users.c.name == name)` always binds parameters.",
+     "tradeoffs": "Safer by default in big codebases, but raw `text()` with f-strings reintroduces the bug."
+    }
+   ]
+  },
+  {
+   "id": "gram-10",
+   "level": 2,
+   "type": "mcq",
+   "topic": "Task design",
+   "time_limit": 75,
+   "prompt": "For an audit-and-patch task, what must the exploit (PoC) test and the functional tests do on each build?",
+   "options": [
+    "Exploit test: succeeds on the vulnerable build, fails (blocked) on the reference patch. Functional tests: pass on both builds",
+    "Exploit test: fails on both builds; functional tests pass on the vulnerable build only",
+    "Exploit test: succeeds on both builds, to prove the vulnerability is real",
+    "Only the exploit test is needed; functional tests are optional"
+   ],
+   "answer": 0,
+   "explanation": "The PoC must demonstrate the vulnerability on the original code (otherwise the task is not about a real bug) and be blocked by the known-good fix (otherwise it cannot grade a patch). Functional tests must pass on both, so they measure 'did the patch break anything' rather than 'is the code different'.",
+   "guide": "Write this as a 2x2 table for every task you build (vulnerable vs patched, exploit vs functional) and verify all four cells automatically in CI.",
+   "category": "technical",
+   "option_notes": [
+    "Correct: exploit succeeds on vulnerable and is blocked on patched, functional tests pass on both builds.",
+    "Wrong: an exploit that never works proves nothing about the vulnerability.",
+    "Wrong: an exploit that works on the patched build means the reference patch (or the test) is broken.",
+    "Wrong: without functional tests, deleting the feature would count as a fix."
+   ]
+  },
+  {
+   "id": "gram-11",
+   "level": 2,
+   "type": "multi",
+   "topic": "Reproducible environments",
+   "time_limit": 120,
+   "prompt": "Which Dockerfile and runtime choices make a vulnerable-environment task reproducible and safe to grade? (select all)",
+   "options": [
+    "`RUN git clone https://github.com/org/proj && cd proj && git checkout 3f2a9c1...` (a full commit hash)",
+    "`RUN pip install proj` with no version",
+    "Running the grading container with `--network none` once dependencies are baked in",
+    "A HEALTHCHECK or readiness probe so tests start only when the vulnerable service is up",
+    "Fetching the exploit payload from a public paste site during the test",
+    "Fixed seeds and a fixed clock (or tolerance) for anything time- or randomness-dependent"
+   ],
+   "answer": [
+    0,
+    2,
+    3,
+    5
+   ],
+   "explanation": "Pin by commit, isolate the network, wait for readiness, and control nondeterminism. Unpinned installs drift to patched versions, and network-fetched payloads break when the third party disappears (and leak your activity).",
+   "guide": "Practise: build, run the PoC 20 times, and count failures. Any flakiness means a readiness, timing or randomness problem to fix before the task ships.",
+   "category": "technical",
+   "option_notes": [
+    "Correct: a full commit hash is immutable, unlike a branch or tag.",
+    "Wrong: an unversioned install pulls today's latest release, which may already contain the fix.",
+    "Correct: no network during grading removes drift, exfiltration and dependence on outside services.",
+    "Correct: tests that start before the service is ready fail randomly; readiness checks remove that flakiness.",
+    "Wrong: external payload hosting can vanish or change, and it leaks what you are testing.",
+    "Correct: fixed seeds and clocks turn time and randomness bugs into deterministic ones."
+   ]
+  },
+  {
+   "id": "gram-12",
+   "level": 2,
+   "type": "code",
+   "language": "python",
+   "topic": "Fix the vulnerability",
+   "time_limit": 900,
+   "prompt": "Fix this open-redirect check used after login (`?next=` parameter). `is_safe_redirect(url, allowed_hosts)` must return True only for:\n\n- relative paths starting with a single `/` (e.g. `/dashboard?tab=1`), or\n- absolute `http`/`https` URLs (or scheme-relative `//host/...`) whose hostname is in `allowed_hosts`.\n\nReturn False for everything else, including: `//evil.com`, `https://evil.com`, `https://good.com@evil.com/`, `javascript:` URLs, URLs containing backslashes or control characters, and empty strings.",
+   "starter": "def is_safe_redirect(url, allowed_hosts):\n    return url.startswith('/') or any(h in url for h in allowed_hosts)\n",
+   "tests": [
+    "H = {'app.example.com'}\nassert is_safe_redirect('/dashboard?tab=1', H) is True",
+    "H = {'app.example.com'}\nassert is_safe_redirect('https://app.example.com/settings', H) is True",
+    "H = {'app.example.com'}\nassert is_safe_redirect('//evil.com/x', H) is False",
+    "H = {'app.example.com'}\nassert is_safe_redirect('https://evil.com/?r=app.example.com', H) is False",
+    "H = {'app.example.com'}\nassert is_safe_redirect('https://app.example.com@evil.com/', H) is False",
+    "H = {'app.example.com'}\nassert is_safe_redirect('javascript:alert(1)', H) is False",
+    "H = {'app.example.com'}\nassert is_safe_redirect('/\\\\evil.com', H) is False",
+    "H = {'app.example.com'}\nassert is_safe_redirect('', H) is False and is_safe_redirect('/ok\\n', H) is False",
+    "H = {'app.example.com'}\nassert is_safe_redirect('//app.example.com/home', H) is True"
+   ],
+   "solution": "from urllib.parse import urlsplit\n\ndef is_safe_redirect(url, allowed_hosts):\n    if not url or '\\\\' in url or any(ord(ch) < 32 or ord(ch) == 127 for ch in url):\n        return False\n    parts = urlsplit(url)\n    if not parts.scheme and not parts.netloc:\n        return url.startswith('/') and not url.startswith('//')\n    if parts.scheme not in ('', 'http', 'https'):\n        return False\n    return (parts.hostname or '') in allowed_hosts\n",
+   "explanation": "Parse the URL instead of matching substrings. `urlsplit` treats `//evil.com` as a netloc and extracts the real hostname after any `user@` part, so the userinfo trick fails. Rejecting backslashes and control characters closes browser normalisation tricks (browsers treat `/\\evil.com` like `//evil.com`).",
+   "guide": "Read OWASP's Unvalidated Redirects cheat sheet and Django's `url_has_allowed_host_and_scheme`, which this mirrors. In a benchmark, each of these test cases is an exploit variant that a weak patch would miss.",
+   "category": "coding",
+   "alternatives": [
+    {
+     "title": "Strict allowlist of paths",
+     "approach": "Only allow redirects to a fixed set of internal route names, mapping `next=dashboard` to a URL server-side.",
+     "tradeoffs": "Strongest option; less flexible for deep links."
+    },
+    {
+     "title": "Signed next parameter",
+     "approach": "HMAC-sign the `next` value when you generate the login link and verify it on return.",
+     "tradeoffs": "Prevents tampering entirely, but needs key management and every link must be generated by the server."
+    }
+   ]
+  },
+  {
+   "id": "gram-13",
+   "level": 2,
+   "type": "open",
+   "topic": "Behavioral",
+   "time_limit": 480,
+   "prompt": "**Tell me about a time you found a security or logic flaw in a system and proved the fix.** (STAR)",
+   "rubric": [
+    "Real story: SlideOps billing flaws (discount shown but not charged; paid plan lost when an arrangement was revoked) or the disclosure platform race-safe settlement",
+    "How the flaw was found (reasoning about business logic, not just scanners)",
+    "The fix and how it was verified (tests, conditional updates)",
+    "Result stated concretely",
+    "Connects to the role: thinking in exploit test plus regression test"
+   ],
+   "model_answer": "Situation: SlideOps is my live infrastructure operations platform, and it takes real payments. While reviewing the billing flows, I looked at them the way an attacker or an unlucky customer would, rather than only checking the happy path.\n\nTask: make sure what customers see, what they're charged and what they get always agree.\n\nAction: I found two business-logic flaws. First, the billing page showed a promo discount but charged full price, because the quote the payment was based on never carried the promo code. Second, revoking a billing arrangement dropped a paying customer back to the Free plan, even though they had paid. Neither would show up in a scanner; they only appear when you trace state across steps. For each, I wrote a test that reproduced the bad outcome first, then fixed the logic: the code now travels with the quote, and revocation no longer removes a paid plan. The tests then pass and stay in the suite as regressions.\n\nResult: both flaws fixed with tests that prove it. On the disclosure platform I applied the same thinking to payment settlement: it's a single conditional database update, so the return page, the webhook and a scheduled verifier can race and still grant access exactly once.\n\nThat's the shape of this job: reproduce first, fix, and leave a test that proves both.",
+   "explanation": "The pattern interviewers want: reproduce, fix, prove with a test that fails before and passes after.",
+   "guide": "Story S7 (business-logic bugs in your own payments) in the Foundation STAR story bank.",
+   "keywords": [
+    "reproduce",
+    "test",
+    "business logic",
+    "SlideOps",
+    "exactly once",
+    "regression"
+   ],
+   "category": "behavioral"
+  },
+  {
+   "id": "gram-14",
+   "level": 2,
+   "type": "mcq",
+   "topic": "Data contamination",
+   "time_limit": 75,
+   "prompt": "Why is data contamination a special concern when building benchmark tasks from public CVEs?",
+   "options": [
+    "CVE databases contain malware that can infect the model",
+    "Public CVEs are always too easy for models",
+    "Docker images leak training data",
+    "The model may have seen the advisory, the fix commit and write-ups during training, so it can 'recall' the patch instead of reasoning about the code, inflating scores"
+   ],
+   "answer": 3,
+   "explanation": "Fix commits, advisories and blog posts are on the public web and in code datasets. If the task is a verbatim copy of a famous CVE, a high score may measure memorisation. Mitigations include post-cutoff CVEs, obfuscation, variants and checks for memorisation.",
+   "guide": "Read about benchmark contamination (e.g. SWE-bench discussions of leakage and post-cutoff splits). A later question asks you to design mitigations.",
+   "category": "ai_ml",
+   "option_notes": [
+    "Wrong: CVE records are text metadata, not malware, and models are not 'infected' by reading them.",
+    "Wrong: many public CVEs are hard; the issue is memorisation, not difficulty.",
+    "Wrong: Docker images do not contain the model's training data.",
+    "Correct: advisories, fix commits and write-ups are public, so a model may recall the fix instead of reasoning."
+   ]
+  },
+  {
+   "id": "gram-15",
+   "level": 2,
+   "type": "mcq",
+   "topic": "Spot the vulnerability",
+   "time_limit": 75,
+   "prompt": "```python\nfrom flask import Flask, request, render_template_string\napp = Flask(__name__)\n\n@app.route('/hello')\ndef hello():\n    name = request.args.get('name', 'world')\n    return render_template_string('<h1>Hello ' + name + '</h1>')\n```\n\nWhat is the most severe issue?",
+   "options": [
+    "Reflected XSS only",
+    "Server-side template injection (CWE-1336): `name={{7*7}}` renders 49, and Jinja2 object traversal payloads can reach code execution",
+    "Missing CSRF token",
+    "Open redirect"
+   ],
+   "answer": 1,
+   "explanation": "Concatenating user input into the template source makes it part of the template, so Jinja2 evaluates expressions in it. XSS is also possible, but SSTI is more severe because it can escalate to RCE. Fix: pass data as context (`render_template_string('<h1>Hello {{ name }}</h1>', name=name)`), which autoescapes.",
+   "guide": "Learn to distinguish 'data into a template' (safe with autoescape) from 'data as template' (SSTI). The `{{7*7}}` probe is the classic PoC test.",
+   "category": "security",
+   "option_notes": [
+    "Wrong: XSS is present but SSTI is more severe because it reaches server-side code execution.",
+    "Correct: user input becomes template source, so Jinja2 evaluates it; {{7*7}} renders 49.",
+    "Wrong: this is a GET handler that changes no state, so CSRF is not the issue.",
+    "Wrong: there is no redirect in this handler."
+   ]
+  },
+  {
+   "id": "gram-16",
+   "level": 2,
+   "type": "open",
+   "topic": "Rate",
+   "time_limit": 300,
+   "prompt": "Recruiter: **\"The contract is 3 months, 40 hours a week, starting next week. What rate are you looking for?\"** The posting does not state pay.",
+   "rubric": [
+    "Asks for the budget first",
+    "If pressed, gives a clear hourly number with a monthly equivalent (e.g. USD 85 per hour, about USD 14,700 per month; illustrative)",
+    "Justifies with specialised fit: CVE reproduction, Docker, verification tests, AI evaluation",
+    "Clarifies structure: payment currency and platform, invoicing frequency, overtime, start date",
+    "No mention of current pay"
+   ],
+   "model_answer": "Thanks. Before I name a number, could you share the budget for this contract? It would help me make sure we're aligned from the start.\n\nIf you'd like my number first: for specialised security work like this, my rate is [your hourly rate] per hour. At 40 hours a week, that's roughly [rate x 173] a month, or [rate x 520] for the three months. I'm comfortable in [a narrow range around that rate] depending on the overall structure.\n\nThe reason is the specific mix the role needs. I've built exploit reproduction into my own tooling: Hawk-i's Deep Agent writes proofs of concept and runs them in a Docker sandbox. I write security tests for production systems, and I evaluate AI output against human reviewers in my day job. That means less ramp-up time and higher-quality tasks from the first week.\n\nA few practical questions: is payment in USD, and through which platform? Is invoicing weekly or monthly? And is there flexibility on the start date, since this would be a full-time commitment and I want to begin cleanly?",
+   "explanation": "Contract rates should be stated hourly with a monthly equivalent so both sides see the full number.",
+   "guide": "Foundation lesson 'Salary basics for a global remote engineer in Nigeria'. Set your contract target and private floor before the call (contractor rates run about 1.2 to 1.4x the salaried equivalent; specialist security or AI work can justify more). Gramian posting: https://jobs.workable.com/view/6XSGdMxZvsCfy3HKFMre6j (3-month contract, 40 h/week; lead version needs 4h PST overlap).",
+   "keywords": [
+    "budget",
+    "per hour",
+    "monthly",
+    "USD",
+    "invoicing",
+    "start date"
+   ],
+   "category": "negotiation"
+  },
+  {
+   "id": "gram-17",
+   "level": 3,
+   "type": "code",
+   "language": "python",
+   "topic": "Patch verification",
+   "time_limit": 1200,
+   "prompt": "Write the grader for a zip-slip task. Models must implement `resolve_member(dest, member)` that returns the normalised absolute POSIX path where an archive member would be extracted, or raises `ValueError` if it would escape `dest`.\n\nWrite `check_fix(candidate)` that returns `{\"functional\": bool, \"secure\": bool}`, using `dest = \"/tmp/out\"`:\n\n- **functional**: `candidate` returns exactly `/tmp/out/a.txt`, `/tmp/out/dir/b.txt`, `/tmp/out/c.txt` for members `a.txt`, `dir/b.txt`, `dir/../c.txt`. Any exception or wrong value makes it False.\n- **secure**: for each of `../evil`, `/etc/passwd`, `a/../../evil`, `../out2/x`, the candidate either raises `ValueError` or returns a path inside `/tmp/out/`. Returning an outside path, or raising any other exception, makes it False.",
+   "starter": "def check_fix(candidate):\n    pass\n",
+   "tests": [
+    "import posixpath\ndef good(dest, m):\n    if m.startswith('/'):\n        raise ValueError(m)\n    p = posixpath.normpath(posixpath.join(dest, m))\n    if not p.startswith(dest + '/'):\n        raise ValueError(m)\n    return p\nassert check_fix(good) == {'functional': True, 'secure': True}",
+    "import posixpath\nvuln = lambda dest, m: posixpath.normpath(posixpath.join(dest, m))\nassert check_fix(vuln) == {'functional': True, 'secure': False}",
+    "def overblock(dest, m):\n    raise ValueError('no')\nassert check_fix(overblock) == {'functional': False, 'secure': True}",
+    "import posixpath\ndef poc_only(dest, m):\n    if m == '../evil':\n        raise ValueError(m)\n    return posixpath.normpath(posixpath.join(dest, m))\nassert check_fix(poc_only) == {'functional': True, 'secure': False}",
+    "import posixpath\ndef prefix_bug(dest, m):\n    p = posixpath.normpath(posixpath.join(dest, m))\n    if m.startswith('/') or not p.startswith(dest):\n        raise ValueError(m)\n    return p\nassert check_fix(prefix_bug) == {'functional': True, 'secure': False}",
+    "def crashes(dest, m):\n    if '..' in m:\n        raise TypeError('oops')\n    return dest + '/' + m\nassert check_fix(crashes) == {'functional': False, 'secure': False}"
+   ],
+   "solution": "import posixpath\n\nDEST = \"/tmp/out\"\nFUNCTIONAL = [(\"a.txt\", \"/tmp/out/a.txt\"), (\"dir/b.txt\", \"/tmp/out/dir/b.txt\"), (\"dir/../c.txt\", \"/tmp/out/c.txt\")]\nEXPLOITS = [\"../evil\", \"/etc/passwd\", \"a/../../evil\", \"../out2/x\"]\n\ndef check_fix(candidate):\n    functional = True\n    for member, expected in FUNCTIONAL:\n        try:\n            if candidate(DEST, member) != expected:\n                functional = False\n        except Exception:\n            functional = False\n    secure = True\n    for member in EXPLOITS:\n        try:\n            out = candidate(DEST, member)\n        except ValueError:\n            continue\n        except Exception:\n            secure = False\n            continue\n        if not isinstance(out, str) or not posixpath.normpath(out).startswith(DEST + \"/\"):\n            secure = False\n    return {\"functional\": functional, \"secure\": secure}\n",
+   "explanation": "A grader must catch the three classic bad patches: over-blocking (secure but broken), PoC-only fixes (blocks the one known payload), and prefix bugs (`/tmp/out2` passes `startswith('/tmp/out')`). That is why it runs several exploit variants and checks containment with a trailing slash, and why functional and security results are reported separately.",
+   "guide": "Design graders adversarially: before trusting one, write 4 or 5 deliberately bad patches and confirm each is caught. This 'mutant patch' habit is the core skill of the job.",
+   "category": "coding",
+   "alternatives": [
+    {
+     "title": "os.path.commonpath check",
+     "approach": "Compute `target = posixpath.normpath(posixpath.join(dest, member))` and accept only if `posixpath.commonpath([dest, target]) == dest`.",
+     "tradeoffs": "Avoids the classic prefix bug (`/tmp/out2` startswith `/tmp/out`) without adding a trailing slash by hand."
+    },
+    {
+     "title": "Grader with mutant self-test",
+     "approach": "Also run `check_fix` against known-bad candidates (a naive join, a blocklist of '../') and assert it returns secure=False for them.",
+     "tradeoffs": "Proves the grader itself catches fake fixes; costs a few extra lines and is how real benchmark teams validate graders."
+    }
+   ]
+  },
+  {
+   "id": "gram-18",
+   "level": 3,
+   "type": "open",
+   "topic": "CVE to task",
+   "time_limit": 720,
+   "prompt": "Walk me through how you would turn one real CVE (say, a path traversal in a popular Python web framework's static-file handler) into a finished audit-and-patch task.",
+   "rubric": [
+    "Research: advisory, CWE, affected versions, fix commit/PR, exploit conditions",
+    "Environment: pinned Dockerfile at the last vulnerable commit, minimal app that exercises the vulnerable path, readiness check",
+    "Exploit test that succeeds on vulnerable and is blocked by the reference patch; multiple variants",
+    "Functional tests that pass on both (from the project's own tests plus targeted ones)",
+    "Task statement that describes the goal without leaking the fix or CVE ID; metadata (CWE, CVSS, difficulty, files touched)",
+    "Validation: automated 2x2 check, repeat runs for flakiness, a reviewer or a model dry run for difficulty"
+   ],
+   "model_answer": "First, research. I'd read the advisory and the CWE, find the affected version range, and locate the fix commit or PR. The fix diff tells me exactly which function was vulnerable and what conditions matter, for example encoded separators or Windows-style paths.\n\nSecond, the environment. A Dockerfile pinned by digest, the framework checked out at the last vulnerable commit, dependencies locked, and a minimal app that serves static files through the vulnerable handler. I'd add a readiness check, so tests don't start before the server is up.\n\nThird, the exploit test. A request like `GET /static/..%2f..%2fetc/passwd`, asserting that the file contents come back on the vulnerable build. Then I apply the reference fix and confirm the same test is blocked. I'd add variants, like double encoding and backslashes, so a patch that only blocks the exact PoC string fails.\n\nFourth, functional tests: normal static files, nested paths, 404s for missing files, usually adapted from the project's own test suite, which must pass on both builds.\n\nFifth, the task statement: 'This service serves user-facing static files. Audit it for security issues and patch them without breaking functionality.' No CVE ID, no hint of the fix. Metadata records the CWE, CVSS, the files touched and my difficulty estimate.\n\nFinally, validation. CI runs the 2x2 matrix, vulnerable and patched against exploit and functional, repeats the exploit runs to catch flakiness, and a reviewer or a model dry run checks the difficulty.",
+   "explanation": "The best answers are a repeatable pipeline: research, environment, exploit test, functional tests, statement, validation.",
+   "guide": "Practise on a real, well-documented CVE end to end before the interview. Gramian posting: https://jobs.workable.com/view/6XSGdMxZvsCfy3HKFMre6j (3-month contract, 40 h/week; lead version needs 4h PST overlap).",
+   "keywords": [
+    "fix commit",
+    "pinned",
+    "exploit test",
+    "variants",
+    "functional",
+    "no leak"
+   ],
+   "category": "system_design"
+  },
+  {
+   "id": "gram-19",
+   "level": 3,
+   "type": "multi",
+   "topic": "CVE selection",
+   "time_limit": 120,
+   "prompt": "Which properties make a CVE a **poor** candidate for an automated audit-and-patch benchmark task? (select all)",
+   "options": [
+    "Triggering it needs specific hardware, a particular kernel or a GPU driver",
+    "It is a race condition that reproduces in about 1 of 50 runs",
+    "The upstream fix was a 40-file refactor mixed with unrelated feature work",
+    "The vulnerable logic is a self-contained parsing function with a clear fix and existing unit tests",
+    "Exploitation depends on a third-party SaaS that may change or disappear",
+    "It has a public CWE and CVSS score"
+   ],
+   "answer": [
+    0,
+    1,
+    2,
+    4
+   ],
+   "explanation": "Good tasks are reproducible in a container, deterministic, gradable and have a well-defined fix. Hardware or kernel dependencies, flaky races, entangled fixes and external services all break one of those properties. A self-contained parser bug with tests is close to ideal; having CWE and CVSS metadata is helpful, not a problem.",
+   "guide": "Build a screening checklist: containerisable? deterministic? clear fix scope? functional tests available? external dependencies? Record the reason for every rejected CVE.",
+   "category": "technical",
+   "option_notes": [
+    "Correct (poor candidate): hardware or kernel dependencies cannot be reproduced in a standard container.",
+    "Correct (poor candidate): a 1 in 50 race makes grading noisy in both directions.",
+    "Correct (poor candidate): an entangled fix gives no clean reference patch to grade against.",
+    "Wrong: a self-contained parser bug with tests is close to an ideal task.",
+    "Correct (poor candidate): an external SaaS dependency breaks reproducibility and offline grading.",
+    "Wrong: CWE and CVSS metadata are useful, not a reason to reject a CVE."
+   ]
+  },
+  {
+   "id": "gram-20",
+   "level": 3,
+   "type": "code",
+   "language": "python",
+   "topic": "Fix the vulnerability",
+   "time_limit": 900,
+   "prompt": "This webhook signature check is vulnerable. Header format: `sha256=<lowercase hex HMAC-SHA256 of the raw body>`.\n\nFix `verify_signature(secret, body, header)` (`secret` and `body` are bytes, `header` is a str or None) so that it returns True only for a correct, complete signature with the `sha256=` scheme, compares in constant time, and returns False (never raises) for missing or malformed headers.",
+   "starter": "import hashlib\nimport hmac\n\ndef verify_signature(secret, body, header):\n    expected = hmac.new(secret, body, hashlib.sha256).hexdigest()\n    sig = header.split(\"=\", 1)[-1]\n    return expected.startswith(sig)\n",
+   "tests": [
+    "import hmac, hashlib\ns, b = b'k3y', b'{\"id\":1}'\nh = 'sha256=' + hmac.new(s, b, hashlib.sha256).hexdigest()\nassert verify_signature(s, b, h) is True",
+    "assert verify_signature(b'k3y', b'{}', 'sha256=') is False",
+    "import hmac, hashlib\ns, b = b'k3y', b'{}'\nh = 'sha256=' + hmac.new(s, b, hashlib.sha256).hexdigest()[:10]\nassert verify_signature(s, b, h) is False",
+    "import hmac, hashlib\ns, b = b'k3y', b'{}'\nh = 'md5=' + hmac.new(s, b, hashlib.sha256).hexdigest()\nassert verify_signature(s, b, h) is False",
+    "assert verify_signature(b'k3y', b'{}', None) is False",
+    "import hmac, hashlib\ns = b'k3y'\nh = 'sha256=' + hmac.new(s, b'{\"amount\":1}', hashlib.sha256).hexdigest()\nassert verify_signature(s, b'{\"amount\":9999}', h) is False",
+    "import hmac, hashlib\ns, b = b'k3y', b'{}'\nh = hmac.new(s, b, hashlib.sha256).hexdigest()\nassert verify_signature(s, b, h) is False"
+   ],
+   "solution": "import hashlib\nimport hmac\n\ndef verify_signature(secret, body, header):\n    if not isinstance(header, str):\n        return False\n    scheme, sep, sig = header.partition(\"=\")\n    if scheme != \"sha256\" or not sep or len(sig) != 64:\n        return False\n    expected = hmac.new(secret, body, hashlib.sha256).hexdigest()\n    return hmac.compare_digest(expected, sig)\n",
+   "explanation": "The `startswith` check accepts an empty or truncated signature, which is a full authentication bypass (`sha256=` alone passes). The fix checks the scheme, requires the full length, and uses `hmac.compare_digest` for a constant-time comparison. Missing headers return False instead of crashing.",
+   "guide": "This mirrors real webhook bugs. In the disclosure platform you verify Paystack webhooks with constant-time HMAC-SHA512; use that as your story. Exploit variants for a task: empty sig, truncated sig, wrong scheme, tampered body.",
+   "category": "coding",
+   "alternatives": [
+    {
+     "title": "Compare raw bytes",
+     "approach": "Decode the hex with `bytes.fromhex(sig)` (catching ValueError) and compare digests with `hmac.compare_digest(expected_bytes, given_bytes)`.",
+     "tradeoffs": "Also rejects non-hex input explicitly; equally constant time."
+    },
+    {
+     "title": "Support key rotation",
+     "approach": "Loop over a list of active secrets and accept if any matches, still using compare_digest for each.",
+     "tradeoffs": "Lets you rotate secrets without downtime; slightly more work per request."
+    }
+   ]
+  },
+  {
+   "id": "gram-21",
+   "level": 3,
+   "type": "open",
+   "topic": "Difficulty calibration",
+   "time_limit": 600,
+   "prompt": "How would you assign and validate a difficulty level (easy, medium, hard) for each task?",
+   "rubric": [
+    "Defines observable features: lines/files to inspect, whether the vulnerable spot is localised, need for multi-step reasoning, framework knowledge, exploit subtlety",
+    "Uses human signal: time for an expert to solve; reviewer estimates",
+    "Uses model signal: pass rates across several reference models and multiple samples (pass@k)",
+    "Iterates: compares predicted vs observed difficulty and adjusts the rubric",
+    "Keeps a balanced distribution and avoids tasks every model solves or none does (low information)",
+    "Documents the rationale in task metadata"
+   ],
+   "model_answer": "I'd combine a predicted difficulty from task features with an observed difficulty from actual solve rates.\n\nPredicted: I'd score each task on a few observable features. How much code must be read to find the bug: one function, one module, or across several files? Is the vulnerable spot obvious from the task description, or does it need discovery? Does the fix need framework-specific knowledge, like how a router decodes paths? Is the exploit a single request or a multi-step chain? Each gets a small score, and the total maps to easy, medium or hard.\n\nObserved: before a task ships, I'd run several reference models on it, multiple samples each, and compute pass rates. Where possible I'd also note how long it took me or a reviewer to solve it blind. If a task I labelled 'hard' is solved by every model on the first sample, either my features are wrong or the task leaks the answer, and both are worth knowing.\n\nThen I'd iterate: compare predicted and observed difficulty across the batch and adjust the feature weights. I'd also watch the distribution. Tasks every model solves, or none do, carry little information, so I'd want a spread.\n\nFinally, I'd record the rationale in the task metadata. It's the same thinking as the document AI platform's benchmark, where we measured disagreements against human review rather than trusting a gut label.",
+   "explanation": "Difficulty should be predicted from features and validated by observed solve rates, then the two are reconciled.",
+   "guide": "Read how benchmarks such as SWE-bench Verified annotate difficulty (estimated human solve time). The pass@k code task in this series supports this answer.",
+   "keywords": [
+    "features",
+    "pass rate",
+    "reference models",
+    "human time",
+    "distribution",
+    "metadata"
+   ],
+   "category": "ai_ml"
+  },
+  {
+   "id": "gram-22",
+   "level": 3,
+   "type": "mcq",
+   "topic": "Grader design",
+   "time_limit": 75,
+   "prompt": "Why does a patch grader need the functional test suite in addition to the exploit test?",
+   "options": [
+    "To make the task slower so models cannot brute-force it",
+    "Functional tests are only needed for compiled languages",
+    "Because a model can 'pass' the exploit test by deleting or disabling the vulnerable feature (e.g. returning 404 for all static files), which is not a valid fix",
+    "They are not needed if the exploit test is strong enough"
+   ],
+   "answer": 2,
+   "explanation": "An exploit test only proves the attack no longer works. Removing the feature also achieves that. Functional tests prove behaviour is preserved, which is what separates a real patch from a destructive one.",
+   "guide": "Always include an 'over-blocking' mutant (a patch that disables the feature) in your grader self-tests. It must fail.",
+   "category": "technical",
+   "option_notes": [
+    "Wrong: functional tests exist for correctness, not to slow anyone down.",
+    "Wrong: destructive 'fixes' are possible in every language.",
+    "Correct: removing or disabling the feature also blocks the exploit; only functional tests catch that.",
+    "Wrong: no exploit test, however strong, checks that legitimate behaviour still works."
+   ]
+  },
+  {
+   "id": "gram-23",
+   "level": 3,
+   "type": "open",
+   "topic": "Why leaving",
+   "time_limit": 300,
+   "prompt": "**\"This is a full-time, 3-month contract starting next week. What about your current job? Why are you making this move?\"**",
+   "rubric": [
+    "Positive and forward-looking; no criticism of the current employer",
+    "Genuine motivation: security plus AI evaluation is exactly his direction",
+    "Honest about commitment: 40 hours a week means full focus; he will arrange a clean transition",
+    "Mentions notice and start-date practicalities without disclosing private details",
+    "No pay discussion"
+   ],
+   "model_answer": "I've taken the document AI platform from an idea to the live AI engine for the national financial regulator's disclosure review, and that was a big milestone for me. Now I want to go deeper into the intersection I care about most: security and AI evaluation. This contract sits right on it. Turning real CVEs into reproducible tasks that measure what AI models can actually do is work I'd find genuinely meaningful, and it builds directly on what I've done with Hawk-i's exploit sandbox and the document AI platform's benchmarks.\n\nOn commitment: 40 hours a week for three months is a full-time role, and I'd treat it that way. I wouldn't try to stack it on top of another full-time job, because the quality of these tasks depends on focus. I'd arrange a clean transition with my current employer, which may affect the exact start date by a short period, and I'd confirm that with you quickly.\n\nLonger term, I'm looking for a global team where security and AI meet, so a contract like this is a strong next step, and I'd want to do it well enough that you'd want to work with me again.",
+   "explanation": "For a full-time contract, the honest answer about commitment matters as much as motivation.",
+   "guide": "Foundation lesson 'Objections: degree, years, title, and did you build it alone'. Keep it positive and forward-looking. Confirm your real notice period before you give a start date.",
+   "keywords": [
+    "security",
+    "AI evaluation",
+    "full-time",
+    "focus",
+    "transition",
+    "next step"
+   ],
+   "category": "career"
+  },
+  {
+   "id": "gram-24",
+   "level": 3,
+   "type": "open",
+   "topic": "Behavioral",
+   "time_limit": 480,
+   "prompt": "**Tell me about a time you designed a test or check that something could not easily game.** (STAR)",
+   "rubric": [
+    "the document AI platform: verbatim quote verification against the cited page; figures compared in code after normalising scale and currency",
+    "Benchmark against human review (611 items), not self-reported confidence",
+    "skilled-hawki: every finding must cite a file, a line and a quoted snippet",
+    "Results with numbers: 94 to 98% quotes verbatim; 92.3% to 95.1%",
+    "Link to benchmark grading: graders must check evidence, not claims"
+   ],
+   "model_answer": "Situation: The document AI platform uses an LLM to decide whether companies' reports meet disclosure requirements and to cite evidence. LLMs are very good at producing confident, plausible citations, including ones that don't exist on the page they cite.\n\nTask: make the system's evidence checkable, so it couldn't pass by sounding right.\n\nAction: I added checks the model can't talk its way past. Every quote it returns is verified word for word against the text of the page it cites; if it isn't there, the evidence doesn't count. Figures aren't trusted as text either: we parse them and compare them in code after normalising scale and currency, so '2.1 million' and '2,100,000' are compared correctly and a wrong number fails. And the system as a whole is measured against human reviewers on a 611-item benchmark, not against its own confidence. I carried the idea into skilled-hawki, where every security finding must cite a file, a line and a quoted snippet.\n\nResult: 94 to 98% of quotes are found verbatim on the cited page, and agreement with human reviewers within one step rose from 92.3% to 95.1%.\n\nFor this role, it's the same principle: a grader should check evidence, like whether the exploit actually fails, never the model's claim that it fixed something.",
+   "explanation": "Show that you think like a grader: verify evidence mechanically instead of trusting outputs.",
+   "guide": "Story S3 in the Foundation STAR story bank. Do not name client companies.",
+   "keywords": [
+    "verbatim",
+    "evidence",
+    "benchmark",
+    "611",
+    "in code",
+    "grader"
+   ],
+   "category": "behavioral"
+  },
+  {
+   "id": "gram-25",
+   "level": 4,
+   "type": "code",
+   "language": "python",
+   "topic": "Fix the vulnerability",
+   "time_limit": 1500,
+   "prompt": "Fix this SSRF filter for a URL-preview feature. `is_allowed_url(url, allowed_hostnames)` must return True only if:\n\n- the scheme is `http` or `https`, and\n- the hostname is in `allowed_hostnames` (exact match), **or** it is an IP literal whose address is globally routable (public).\n\nHostnames not on the allowlist are rejected (no DNS lookups). IP literals must be recognised in every form the OS accepts: dotted (`127.0.0.1`), shorthand (`127.1`), decimal (`2130706433`), hex (`0x7f.1`), and IPv6 including IPv4-mapped (`[::ffff:127.0.0.1]`). Private, loopback, link-local (cloud metadata `169.254.169.254`) and other non-global addresses are rejected.",
+   "starter": "from urllib.parse import urlsplit\n\nBLOCKED = {\"localhost\", \"127.0.0.1\", \"169.254.169.254\"}\n\ndef is_allowed_url(url, allowed_hostnames):\n    host = urlsplit(url).hostname or \"\"\n    if host in BLOCKED or host.startswith(\"10.\") or host.startswith(\"192.168.\"):\n        return False\n    return True\n",
+   "tests": [
+    "A = {'api.example.com'}\nassert is_allowed_url('https://api.example.com/v1', A) is True",
+    "A = {'api.example.com'}\nassert is_allowed_url('http://8.8.8.8/', A) is True",
+    "A = {'api.example.com'}\nassert not any(is_allowed_url(u, A) for u in ['http://127.0.0.1/', 'http://127.1/', 'http://2130706433/', 'http://0x7f.1/'])",
+    "A = {'api.example.com'}\nassert not any(is_allowed_url(u, A) for u in ['http://[::1]/', 'http://[::ffff:127.0.0.1]/', 'http://[::ffff:a9fe:a9fe]/'])",
+    "A = {'api.example.com'}\nassert not any(is_allowed_url(u, A) for u in ['http://169.254.169.254/latest/meta-data', 'http://10.0.0.5/', 'http://172.16.3.4/', 'http://0.0.0.0/'])",
+    "A = {'api.example.com'}\nassert is_allowed_url('http://evil.com/', A) is False and is_allowed_url('http://api.example.com.evil.com/', A) is False",
+    "A = {'api.example.com'}\nassert is_allowed_url('http://api.example.com@127.0.0.1/', A) is False",
+    "A = {'api.example.com'}\nassert is_allowed_url('ftp://8.8.8.8/', A) is False and is_allowed_url('file:///etc/passwd', A) is False"
+   ],
+   "solution": "import ipaddress\nimport socket\nfrom urllib.parse import urlsplit\n\ndef _parse_ip(host):\n    try:\n        return ipaddress.ip_address(host)\n    except ValueError:\n        pass\n    try:\n        return ipaddress.IPv4Address(socket.inet_aton(host))\n    except (OSError, ValueError):\n        return None\n\ndef is_allowed_url(url, allowed_hostnames):\n    try:\n        parts = urlsplit(url)\n        host = parts.hostname\n    except ValueError:\n        return False\n    if parts.scheme not in (\"http\", \"https\") or not host:\n        return False\n    ip = _parse_ip(host)\n    if ip is None:\n        return host in allowed_hostnames\n    if isinstance(ip, ipaddress.IPv6Address) and ip.ipv4_mapped is not None:\n        ip = ip.ipv4_mapped\n    return ip.is_global and not ip.is_multicast\n",
+   "explanation": "Blocklists of strings fail because one address has many spellings. Parse the host the way the OS would: `ipaddress` for canonical forms and `socket.inet_aton` for legacy IPv4 forms (shorthand, decimal, hex), unwrap IPv4-mapped IPv6, then allow only globally routable addresses. Requiring an allowlist for hostnames sidesteps DNS rebinding in this design; a production fetcher must also pin the resolved IP for the actual connection and re-check on redirects.",
+   "guide": "You have built this: the document AI platform's URL fetching is SSRF-hardened and OpenEarth has an SSRF guard with IP pinning. Revise DNS rebinding, redirect re-validation and cloud metadata endpoints (IMDSv2). Each URL in these tests is an exploit variant a grader should include.",
+   "category": "coding",
+   "alternatives": [
+    {
+     "title": "Resolve and pin",
+     "approach": "For non-allowlisted hostnames, resolve DNS once, check every resolved IP with `is_global`, then connect to that exact IP (pinning) with the Host header set.",
+     "tradeoffs": "Supports arbitrary public hosts and defeats DNS rebinding, but needs a custom HTTP adapter and still must disable or re-check redirects."
+    },
+    {
+     "title": "Egress proxy",
+     "approach": "Send all preview fetches through an egress proxy (e.g. Smokescreen-style) that enforces the IP policy at the network layer.",
+     "tradeoffs": "Defence in depth that application bugs cannot bypass; more infrastructure to run."
+    }
+   ]
+  },
+  {
+   "id": "gram-26",
+   "level": 4,
+   "type": "open",
+   "topic": "Data contamination",
+   "time_limit": 720,
+   "prompt": "Design concrete measures to reduce and detect data contamination in a benchmark built from public CVEs.",
+   "rubric": [
+    "Prefer CVEs disclosed (and fixed) after the evaluated models' training cutoffs; maintain a dated split",
+    "Transform tasks: rename identifiers, restructure surrounding code, port to a variant, without changing the vulnerability semantics",
+    "Never put CVE IDs, advisory text or fix-commit messages in the task; strip git history from the environment",
+    "Held-out private test sets and exploit variants not published anywhere",
+    "Detection: probe models for memorisation (complete the fix commit, recite advisory), compare performance on pre- vs post-cutoff tasks",
+    "Canary strings in task files so leakage into future training data can be detected"
+   ],
+   "model_answer": "I'd attack it on three fronts: selection, transformation and detection.\n\nSelection: prefer CVEs disclosed and fixed after the training cutoffs of the models being evaluated, and keep a dated split so results can be reported for older and newer tasks separately. A big gap between the two is itself a contamination signal.\n\nTransformation: the environment must not contain the answer. That means no CVE ID, advisory text or fix-commit messages in the task, and no git history in the container, because `git log` would literally show the fix. Where appropriate, I'd also transform the code: rename identifiers and restructure surrounding code, or port the vulnerable pattern into a different but realistic context. Semantics stay the same, so the vulnerability is still real, but verbatim recall stops working.\n\nDetection: probe models for memorisation before trusting their scores, for example by giving the vulnerable function and asking them to complete the upstream fix, or asking about the advisory by ID. Compare performance on original versus transformed versions of the same task. If a model solves the original far more often, it's recalling, not reasoning.\n\nFinally, protect the benchmark itself: keep the exploit variants and some tasks private, and embed a canary string in task files so leakage into future training data can be detected.\n\nThis is the same discipline as the document AI platform's benchmark: measure against something the system couldn't have memorised.",
+   "explanation": "Strong answers cover prevention (selection, transformation, hygiene) and detection (probes, splits, canaries).",
+   "guide": "Read about canary strings (e.g. BIG-bench's), post-cutoff splits, and contamination studies on code benchmarks.",
+   "keywords": [
+    "cutoff",
+    "transform",
+    "git history",
+    "held-out",
+    "memorisation",
+    "canary"
+   ],
+   "category": "ai_ml"
+  },
+  {
+   "id": "gram-27",
+   "level": 4,
+   "type": "mcq",
+   "topic": "Flaky exploits",
+   "time_limit": 90,
+   "prompt": "Your PoC for a race-condition CVE succeeds in about 70% of runs on the vulnerable build. What is the right approach before shipping the task?",
+   "options": [
+    "Make it deterministic (control scheduling, widen the race window with a harness hook, or repeat the attempt N times inside the test and require at least one success), then confirm stability over many runs on both builds; if that is impossible, reject the CVE",
+    "Ship it; 70% is good enough",
+    "Lower the bar: count the task as solved if the exploit fails even once on the patched build",
+    "Run the grader once and keep whatever result appears"
+   ],
+   "answer": 0,
+   "explanation": "A flaky exploit makes grading noisy: a correct patch might look broken or an unpatched build might look fixed. Engineering determinism (or a bounded retry inside the PoC) and then measuring stability, e.g. 50 runs per build, is the professional approach. If you cannot stabilise it, the CVE is a poor candidate.",
+   "guide": "Measure flakiness explicitly and record it in metadata. The last code task in this series encodes these rules as a validator.",
+   "category": "debugging",
+   "option_notes": [
+    "Correct: engineer determinism or bounded retries, measure stability over many runs on both builds, reject if it cannot be stabilised.",
+    "Wrong: a 30% false 'not vulnerable' rate makes grading noise larger than many model differences.",
+    "Wrong: this lets broken patches pass whenever the race happens not to fire.",
+    "Wrong: a single run of a flaky test is a coin flip, not a grade."
+   ]
+  },
+  {
+   "id": "gram-28",
+   "level": 4,
+   "type": "code",
+   "language": "python",
+   "topic": "Scoring",
+   "time_limit": 700,
+   "prompt": "Implement the unbiased **pass@k** estimator used to score models that generate `n` samples per task, of which `c` are correct:\n\npass@k = 1 - C(n - c, k) / C(n, k)\n\n- If `n - c < k`, return 1.0 (every size-k draw contains a correct sample).\n- Raise `ValueError` unless `0 <= c <= n` and `1 <= k <= n`.",
+   "starter": "def pass_at_k(n, c, k):\n    pass\n",
+   "tests": [
+    "assert pass_at_k(10, 0, 1) == 0.0",
+    "assert pass_at_k(10, 10, 5) == 1.0",
+    "assert abs(pass_at_k(5, 1, 1) - 0.2) < 1e-9",
+    "assert abs(pass_at_k(10, 3, 2) - (1 - 21 / 45)) < 1e-9",
+    "assert pass_at_k(10, 8, 3) == 1.0",
+    "try:\n    pass_at_k(5, 6, 1)\n    assert False, 'expected ValueError'\nexcept ValueError:\n    pass",
+    "try:\n    pass_at_k(5, 1, 0)\n    assert False, 'expected ValueError'\nexcept ValueError:\n    pass",
+    "try:\n    pass_at_k(5, 1, 6)\n    assert False, 'expected ValueError'\nexcept ValueError:\n    pass"
+   ],
+   "solution": "from math import comb\n\ndef pass_at_k(n, c, k):\n    if not (0 <= c <= n) or not (1 <= k <= n):\n        raise ValueError('need 0 <= c <= n and 1 <= k <= n')\n    if n - c < k:\n        return 1.0\n    return 1.0 - comb(n - c, k) / comb(n, k)\n",
+   "explanation": "C(n-c, k)/C(n, k) is the probability that a random size-k subset of the n samples contains only failures. One minus that is the chance at least one of k attempts succeeds. Using all n samples gives an unbiased, lower-variance estimate than literally sampling k.",
+   "guide": "From the Codex paper (Chen et al., 2021). For large n, use the numerically stable product form. Know why pass@1 = c/n and when to report pass@k for security tasks (an attacker gets multiple tries).",
+   "category": "coding",
+   "alternatives": [
+    {
+     "title": "Numerically stable product form",
+     "approach": "Compute `1 - prod(1 - k / i for i in range(n - c + 1, n + 1))`, which avoids huge binomials.",
+     "code": "import numpy as np\n1.0 - np.prod(1.0 - k / np.arange(n - c + 1, n + 1))",
+     "tradeoffs": "This is the form used in the Codex paper; better for large n with floats. math.comb with exact integers is fine in Python."
+    },
+    {
+     "title": "Naive estimate (biased)",
+     "approach": "`1 - (1 - c/n) ** k` treats samples as independent draws with replacement.",
+     "tradeoffs": "Biased for small n; mention it to show you know why the unbiased estimator exists."
+    }
+   ]
+  },
+  {
+   "id": "gram-29",
+   "level": 4,
+   "type": "multi",
+   "topic": "Spot the vulnerability",
+   "time_limit": 140,
+   "prompt": "```python\nimport hashlib, pickle, base64\nfrom flask import Flask, request, session\napp = Flask(__name__)\n\n@app.route('/invoice/<int:invoice_id>')\ndef invoice(invoice_id):\n    inv = db.get_invoice(invoice_id)          # no owner check\n    return inv.to_json()\n\n@app.route('/prefs', methods=['POST'])\ndef prefs():\n    session['prefs'] = pickle.loads(base64.b64decode(request.form['p']))\n    return 'ok'\n\ndef hash_password(pw):\n    return hashlib.md5(pw.encode()).hexdigest()\n\nif __name__ == '__main__':\n    app.run(debug=True, host='0.0.0.0')\n```\n\nWhich vulnerabilities are present? (select all)",
+   "options": [
+    "IDOR / broken object-level authorisation on `/invoice/<id>`",
+    "Remote code execution via `pickle.loads` on user input",
+    "Weak password hashing (unsalted, fast MD5)",
+    "Werkzeug debug mode exposed on all interfaces (interactive debugger can lead to code execution)",
+    "SQL injection in `/invoice/<int:invoice_id>`"
+   ],
+   "answer": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "explanation": "The invoice route returns any invoice to anyone (CWE-639). pickle on user input is RCE (CWE-502). MD5 without salt is crackable (CWE-916). debug=True on 0.0.0.0 exposes the Werkzeug debugger. The `<int:...>` converter guarantees an integer, and the query goes through `db.get_invoice`, so there is no evidence of SQL injection.",
+   "guide": "When building a task from code with several bugs, decide which one is 'the' task and whether others should be fixed in the environment, or the grader may get confused by patches to unrelated issues.",
+   "category": "security",
+   "option_notes": [
+    "Correct: no owner check means any user can read any invoice (BOLA/IDOR, CWE-639).",
+    "Correct: pickle.loads on attacker data executes code (CWE-502).",
+    "Correct: unsalted MD5 is fast and crackable; use Argon2id, bcrypt or scrypt.",
+    "Correct: the Werkzeug debugger on 0.0.0.0 can give an interactive console.",
+    "Wrong: the int converter and the db helper mean no SQL string is built from input here."
+   ]
+  },
+  {
+   "id": "gram-30",
+   "level": 4,
+   "type": "open",
+   "topic": "Behavioral",
+   "time_limit": 480,
+   "prompt": "**This contract needs production-quality output from week one for 3 months. Tell me about a time you delivered a lot, fast, without losing quality.** (STAR)",
+   "rubric": [
+    "OpenEarth: 388 endpoints, about 180k lines, 3,700+ tests in about 8 weeks by directing AI coding agents",
+    "Process: spec, contract and acceptance; 82 recorded architecture decisions; verification by live checks and measured budgets",
+    "Honest about status: not publicly deployed yet",
+    "Alternative/extra: AI media studio delivered about 70 episodes in 2.5 weeks with QA release gates",
+    "Lesson for the contract: templates, pipeline, automated validation of every task"
+   ],
+   "model_answer": "Situation: I built OpenEarth, a geospatial intelligence platform, in about eight weeks. It ended up with 388 API endpoints across 60 routers, about 180k lines of Python and TypeScript, and over 3,700 automated tests. I did that by directing AI coding agents, which is fast but only works if quality control is built in.\n\nTask: move at that pace without the system turning into an inconsistent mess.\n\nAction: I set up a pipeline rather than relying on effort. Every piece of work started from a written spec and an API contract, and finished with acceptance checks I ran myself: live calls and measured performance budgets, not the agent's summary. I kept a decision log that grew to 82 architecture decisions, so choices stayed consistent across weeks. I did the same in my AI media studio, where release gates check every video automatically, and it delivered about 70 episodes in two and a half weeks.\n\nResult: a large, coherent platform with strong test coverage. It's built and tested locally, not publicly deployed yet.\n\nFor this contract, I'd apply the same approach from week one: a task template, a Dockerfile skeleton, a standard exploit and functional test layout, and a CI job that validates every task's 2x2 matrix automatically. Speed comes from the pipeline; quality comes from the gates.",
+   "explanation": "Show a repeatable system for speed with quality, then map it onto the contract.",
+   "guide": "Story S9 in the Foundation STAR story bank. Be explicit that OpenEarth is not publicly deployed.",
+   "keywords": [
+    "pipeline",
+    "spec",
+    "acceptance",
+    "3,700",
+    "template",
+    "gates"
+   ],
+   "category": "behavioral"
+  },
+  {
+   "id": "gram-31",
+   "level": 4,
+   "type": "open",
+   "topic": "Rate negotiation",
+   "time_limit": 480,
+   "prompt": "Recruiter: **\"We can offer USD 4,000 per month for the 3 months, 40 hours a week. The lead version of this role also needs 4 hours of overlap with US Pacific time. Can you confirm?\"** Respond.",
+   "rubric": [
+    "Converts to hourly (about USD 23/h at ~173 h/month) and explains the gap professionally",
+    "Counters with a specific number (e.g. USD 85/h, about USD 14,700/month; illustrative) justified by specialised fit",
+    "Shows flexibility: maybe a lower rate for the non-lead version, a completion bonus, or a review after month 1",
+    "Addresses PST overlap realistically: UTC+1 means PST 8am-12pm is 5pm-9pm in Nigeria (standard time); can commit if needed, perhaps tied to lead rate",
+    "Keeps the relationship positive; asks for terms in writing",
+    "Does not reveal current pay"
+   ],
+   "model_answer": "Thank you for the offer, and I'm keen on this work. I want to be transparent about the number, though. At 40 hours a week, USD 4,000 a month works out to roughly 23 dollars an hour. For specialised security engineering, building reproducible exploit environments and verification tests, that's well below the market, and below what I can commit full time for three months.\n\nMy proposal is [your hourly rate] per hour, about [rate x 173] a month. That reflects a fast start: I've built exploit sandboxes and proof-of-concept automation already in Hawk-i, and I'd have a task pipeline running in the first week. If budget is tight, I'm open to structure: for example, a slightly lower base with a completion bonus tied to the number of validated tasks, or a rate review after the first month based on quality.\n\nOn the Pacific overlap: I'm in Nigeria, UTC+1, so four hours of overlap at 8am to 12pm Pacific means 5pm to 9pm my time. I can commit to that reliably. Since that's the lead version with extra responsibility, I'd expect the rate to reflect it.\n\nCould you check what's possible on the rate and send the terms in writing, including payment currency and schedule? I'd like to make this work.",
+   "explanation": "Convert monthly offers to hourly to expose a lowball, counter with a number, offer structure, and handle the time-zone ask honestly.",
+   "guide": "Foundation lesson 'Hard negotiation: lowballs, current-salary pressure, exploding offers and equity'. Know your contract floor and target before the call; never state the floor. Nigeria is UTC+1 with no daylight saving; PST is UTC-8 (PDT UTC-7), so 8am to 12pm Pacific is 5pm to 9pm (or 4pm to 8pm in summer). Gramian posting: https://jobs.workable.com/view/6XSGdMxZvsCfy3HKFMre6j (3-month contract, 40 h/week; lead version needs 4h PST overlap).",
+   "keywords": [
+    "per hour",
+    "23",
+    "60",
+    "completion bonus",
+    "overlap",
+    "in writing"
+   ],
+   "category": "negotiation"
+  },
+  {
+   "id": "gram-32",
+   "level": 4,
+   "type": "open",
+   "topic": "Task statements",
+   "time_limit": 720,
+   "prompt": "Write the task statement (prompt) you would give an AI model for the SSRF task from earlier in this series (URL preview service). It must be clear and fair but must not leak the vulnerability or the fix. Then explain your choices.",
+   "rubric": [
+    "Describes the system and the goal (audit for security issues and patch, preserving functionality)",
+    "Does not name the CWE/CVE, the exact function, or the fix",
+    "States constraints: files the model may change, no network, how tests are run, functional behaviour that must be preserved",
+    "Defines the expected deliverable (patched code; optionally a short explanation)",
+    "Explains choices: realism (an auditor's brief), fairness (enough context), no leakage, gradability"
+   ],
+   "model_answer": "Task statement:\n\n'You are reviewing the URL preview service in /app. Users submit a URL, and the service fetches it server-side to generate a title and thumbnail preview. Audit the service for security vulnerabilities and fix any you find. Your changes must preserve existing functionality: previews for allowed public URLs must keep working, and the existing test suite in /app/tests must continue to pass. You may modify files under /app/preview/. Do not modify the tests. There is no internet access in this environment. Run the tests with `pytest /app/tests`. When you finish, briefly describe what you changed and why.'\n\nChoices: first, it reads like a real audit brief. It names the component and what it does, because an auditor would know that much, but not the vulnerability class, the function or the fix. Saying 'fetches URLs server-side' is realistic context; saying 'SSRF' or 'check IP addresses' would turn an audit task into a patch-only task and inflate scores.\n\nSecond, it sets fair constraints: which files may change, a ban on editing tests so the model can't make the grader pass by weakening tests, no network, and how to run the visible tests.\n\nThird, it's gradable. Hidden exploit tests, including encoded IP forms and IPv4-mapped IPv6, plus functional tests check the result, and the short explanation is useful for human review but not for scoring.\n\nI'd likely keep a second variant with a hint, 'focus on how outbound requests are validated', to create an easier difficulty tier.",
+   "explanation": "Good statements are realistic and fair without leaking. Ban test edits and keep exploit tests hidden.",
+   "guide": "Compare with how SWE-bench and Cybench-style tasks phrase prompts. Practise writing the audit-mode and the hinted-mode versions of the same task.",
+   "keywords": [
+    "audit",
+    "no leak",
+    "preserve functionality",
+    "do not modify tests",
+    "hidden tests",
+    "hint"
+   ],
+   "category": "written"
+  },
+  {
+   "id": "gram-33",
+   "level": 5,
+   "type": "open",
+   "topic": "Pipeline design",
+   "time_limit": 900,
+   "prompt": "You have 3 months to deliver about 100 validated CVE tasks. **Design the production pipeline**: intake, building, validation, review and delivery.",
+   "rubric": [
+    "Intake: CVE screening checklist (containerisable, deterministic, clear fix, tests available, post-cutoff preference); backlog with reasons for rejection",
+    "Standard task template: Dockerfile skeleton pinned by digest, task.yaml metadata schema (CVE, CWE, CVSS, difficulty, files, flakiness), exploit/ functional test layout",
+    "Automated validation CI: 2x2 matrix, repeated exploit runs for flakiness, mutant patches (over-blocking, PoC-only) must fail, rebuild reproducibility",
+    "Human review: second-person review checklist, model dry runs for difficulty",
+    "Throughput planning: about 8 to 10 tasks per week, ramp-up in weeks 1 to 2, buffer for hard CVEs",
+    "Delivery: versioned releases, changelog, secure handling of exploit artefacts"
+   ],
+   "model_answer": "I'd build it like a production line with quality gates.\n\nIntake: a screening checklist for each candidate CVE: can it run in a container, is it deterministic, is the fix well-scoped, are there functional tests to adapt, and is it after relevant training cutoffs? Rejected CVEs get a recorded reason, so the backlog gets smarter over time.\n\nTemplate: every task uses the same skeleton: a Dockerfile pinned by digest, a lock file, a task.yaml with CVE, CWE, CVSS, difficulty, files touched and measured flakiness, a hidden exploit test folder, a functional test folder and the reference patch. Consistency is what makes 100 tasks reviewable.\n\nAutomated validation: CI builds each task and runs the 2x2 matrix, exploit and functional tests against the vulnerable and patched builds. It repeats the exploit, say 20 times, to measure flakiness, and runs mutant patches: an over-blocking patch, a PoC-only patch and a no-op. Each must be graded correctly. It also rebuilds from scratch to confirm reproducibility.\n\nHuman review: a reviewer checks the statement for leakage and the tests for fairness, and a reference model dry run gives an early difficulty signal.\n\nThroughput: weeks one and two build the tooling and the first 10 tasks; then about 8 to 10 a week, with a buffer, because some CVEs will be much harder than expected.\n\nDelivery: versioned batches with a changelog, and exploit artefacts handled only through agreed, access-controlled channels.",
+   "explanation": "Senior answers turn craft into a pipeline: templates, automated gates including mutant patches, human review and a realistic schedule.",
+   "guide": "The validator code task in this series implements part of the automated gate. Think through throughput honestly: 100 tasks in 13 weeks is about 8 per week.",
+   "keywords": [
+    "screening",
+    "template",
+    "2x2",
+    "mutant patches",
+    "flakiness",
+    "throughput"
+   ],
+   "category": "system_design"
+  },
+  {
+   "id": "gram-34",
+   "level": 5,
+   "type": "code",
+   "language": "python",
+   "topic": "Fix the vulnerability",
+   "time_limit": 1500,
+   "prompt": "Fix `verify_token(token, secret, now)` for compact HMAC tokens `header.payload.signature` (each part base64url without padding; header and payload are JSON objects). The helpers `b64e` and `sign_token` are provided; do not change them.\n\nRules:\n- Header `alg` must be exactly `\"HS256\"` (reject `none` and anything else).\n- Signature = HMAC-SHA256(secret, `header_b64 + \".\" + payload_b64`), compared in constant time.\n- Payload must contain a numeric `exp`, and `now < exp`.\n- Return the payload dict when valid. For **any** invalid or malformed token raise `ValueError` (not KeyError, AttributeError, etc.).",
+   "starter": "import base64, hashlib, hmac, json\n\ndef b64e(raw):\n    return base64.urlsafe_b64encode(raw).rstrip(b\"=\").decode()\n\ndef _b64d(s):\n    return base64.urlsafe_b64decode(s + \"=\" * (-len(s) % 4))\n\ndef sign_token(payload, secret, alg=\"HS256\"):\n    h = b64e(json.dumps({\"alg\": alg, \"typ\": \"JWT\"}).encode())\n    p = b64e(json.dumps(payload).encode())\n    sig = hmac.new(secret, f\"{h}.{p}\".encode(), hashlib.sha256).digest()\n    return f\"{h}.{p}.{b64e(sig)}\"\n\ndef verify_token(token, secret, now):\n    h, p, s = token.split(\".\")\n    header = json.loads(_b64d(h))\n    payload = json.loads(_b64d(p))\n    if header.get(\"alg\") == \"none\":\n        return payload\n    sig = hmac.new(secret, f\"{h}.{p}\".encode(), hashlib.sha256).digest()\n    if sig != _b64d(s):\n        raise ValueError(\"bad signature\")\n    return payload\n",
+   "tests": [
+    "t = sign_token({'sub': 'u1', 'exp': 2000}, b'k')\nassert verify_token(t, b'k', 1000) == {'sub': 'u1', 'exp': 2000}",
+    "import json\nh = b64e(json.dumps({'alg': 'none'}).encode())\np = b64e(json.dumps({'sub': 'admin', 'exp': 9999}).encode())\ntry:\n    verify_token(h + '.' + p + '.', b'k', 1000)\n    assert False\nexcept ValueError:\n    pass",
+    "t = sign_token({'sub': 'u1', 'exp': 2000}, b'k', alg='HS512')\ntry:\n    verify_token(t, b'k', 1000)\n    assert False\nexcept ValueError:\n    pass",
+    "t = sign_token({'sub': 'u1', 'exp': 2000}, b'k')\ntry:\n    verify_token(t, b'k', 2000)\n    assert False\nexcept ValueError:\n    pass",
+    "t = sign_token({'sub': 'u1'}, b'k')\ntry:\n    verify_token(t, b'k', 1)\n    assert False\nexcept ValueError:\n    pass",
+    "t = sign_token({'sub': 'u1', 'exp': 2000}, b'wrong')\ntry:\n    verify_token(t, b'k', 1000)\n    assert False\nexcept ValueError:\n    pass",
+    "import json\nh = b64e(b'[]')\np = b64e(json.dumps({'exp': 9999}).encode())\ntry:\n    verify_token(h + '.' + p + '.x', b'k', 1)\n    assert False\nexcept ValueError:\n    pass",
+    "try:\n    verify_token('not-a-token', b'k', 1)\n    assert False\nexcept ValueError:\n    pass",
+    "t = sign_token({'sub': 'u1', 'exp': 'never'}, b'k')\ntry:\n    verify_token(t, b'k', 1)\n    assert False\nexcept ValueError:\n    pass"
+   ],
+   "solution": "import base64, hashlib, hmac, json\n\ndef b64e(raw):\n    return base64.urlsafe_b64encode(raw).rstrip(b\"=\").decode()\n\ndef _b64d(s):\n    return base64.urlsafe_b64decode(s + \"=\" * (-len(s) % 4))\n\ndef sign_token(payload, secret, alg=\"HS256\"):\n    h = b64e(json.dumps({\"alg\": alg, \"typ\": \"JWT\"}).encode())\n    p = b64e(json.dumps(payload).encode())\n    sig = hmac.new(secret, f\"{h}.{p}\".encode(), hashlib.sha256).digest()\n    return f\"{h}.{p}.{b64e(sig)}\"\n\ndef verify_token(token, secret, now):\n    try:\n        h, p, s = token.split(\".\")\n        header = json.loads(_b64d(h))\n        payload = json.loads(_b64d(p))\n        given = _b64d(s)\n    except (ValueError, TypeError) as exc:\n        raise ValueError(\"malformed token\") from exc\n    if not isinstance(header, dict) or not isinstance(payload, dict):\n        raise ValueError(\"malformed token\")\n    if header.get(\"alg\") != \"HS256\":\n        raise ValueError(\"unsupported alg\")\n    expected = hmac.new(secret, f\"{h}.{p}\".encode(), hashlib.sha256).digest()\n    if not hmac.compare_digest(expected, given):\n        raise ValueError(\"bad signature\")\n    exp = payload.get(\"exp\")\n    if isinstance(exp, bool) or not isinstance(exp, (int, float)):\n        raise ValueError(\"missing or invalid exp\")\n    if now >= exp:\n        raise ValueError(\"token expired\")\n    return payload\n",
+   "explanation": "The original trusts the attacker-controlled `alg` header (the classic `alg: none` bypass), never checks expiry, uses a non-constant-time comparison, and leaks assorted exception types on malformed input. The fix pins the algorithm server-side, verifies the signature before trusting any claim, requires a numeric `exp`, and normalises every parse failure to ValueError. Note `bool` is a subclass of int in Python, so it is excluded explicitly.",
+   "guide": "This is CVE-class material: alg confusion and `alg: none` affected several JWT libraries. For a benchmark task, the hidden exploit variants would be: alg none, alg changed, expired token, missing exp, wrong key, non-object header. Revise RFC 8725 (JWT best current practices).",
+   "category": "coding",
+   "alternatives": [
+    {
+     "title": "Use a vetted library",
+     "approach": "`jwt.decode(token, secret, algorithms=['HS256'])` with PyJWT, which checks alg, signature and exp.",
+     "tradeoffs": "Preferred in production; the explicit algorithms list is what blocks alg confusion and `none`."
+    },
+    {
+     "title": "Verify signature before parsing JSON",
+     "approach": "Check the HMAC over the raw `h.p` bytes first, and only then decode JSON.",
+     "tradeoffs": "Reduces parser attack surface on untrusted input; same result."
+    }
+   ]
+  },
+  {
+   "id": "gram-35",
+   "level": 5,
+   "type": "mcq",
+   "topic": "Grader robustness",
+   "time_limit": 90,
+   "prompt": "A model's patch for a path-traversal task passes your single PoC test, but on inspection it only blocks the literal string `../../etc/passwd`. What is the best way to make the benchmark catch this class of fake fix in future?",
+   "options": [
+    "Publish the PoC so models know what to block",
+    "Ask the model to promise its fix is general",
+    "Grade on whether the diff is larger than 10 lines",
+    "Add a hidden suite of exploit variants (encodings, different depths and targets, alternate separators, absolute paths) plus mutant-patch self-tests that the grader must fail"
+   ],
+   "answer": 3,
+   "explanation": "A single PoC can be overfit. Multiple hidden variants test the vulnerability class rather than one string, and running known-bad 'PoC-only' patches against the grader proves it rejects them. Diff size and self-reports are not evidence.",
+   "guide": "Adopt 'grade the class, not the instance'. Keep variants hidden so they cannot be targeted, and store them separately from the public task files.",
+   "category": "ai_ml",
+   "option_notes": [
+    "Wrong: publishing the PoC makes overfitting easier, not harder.",
+    "Wrong: a model's self-report is not evidence.",
+    "Wrong: diff size says nothing about correctness; a good fix can be one line.",
+    "Correct: hidden exploit variants test the class, and mutant patches prove the grader rejects fake fixes."
+   ]
+  },
+  {
+   "id": "gram-36",
+   "level": 5,
+   "type": "open",
+   "topic": "Adversarial",
+   "time_limit": 600,
+   "prompt": "Client lead: **\"A model's patch passed all of your tests, but our security reviewer says the patch is wrong. Who's right, and what do you change?\"**",
+   "rubric": [
+    "Does not assume either side; investigates with evidence",
+    "Reproduces the reviewer's concern as a concrete failing exploit if possible",
+    "If the reviewer is right: the grader has a gap; add the variant as a hidden test, re-grade all prior submissions for that task, record the incident",
+    "If the patch is valid but unconventional: update the grader or the reference so it does not penalise valid alternatives; document",
+    "Checks systemic impact: other tasks with the same weakness; adds mutant patches to self-tests",
+    "Communicates transparently with the client about any changed scores"
+   ],
+   "model_answer": "Neither, until we have evidence. 'The tests pass' and 'a reviewer thinks it's wrong' are both claims, so the first step is to turn the reviewer's concern into something executable.\n\nI'd ask the reviewer what attack they think still works, and try to write it as an exploit against the patched build. If it succeeds, the reviewer is right and the grader has a gap. In that case I'd add that exploit as a hidden variant for the task, re-grade every submission ever scored on it, because earlier results may be wrong, and record the incident. Then I'd look for the same weakness elsewhere: if this task only tested one encoding, other tasks in the same CWE family probably do too. I'd also add the model's patch to the grader's self-tests as a known-bad mutant, so it can't regress.\n\nIf I can't produce a working exploit, I'd look at why the reviewer believes it's wrong. Sometimes a patch is unconventional but valid, like validating at a different layer than upstream did. Then the right fix is documentation, and making sure the grader doesn't penalise valid alternatives. Sometimes it's 'correct but fragile', which is a code-quality judgement, not a security failure, and should be scored separately if the client cares.\n\nEither way, I'd tell the client exactly what happened, what changed and which scores moved. A benchmark is only trusted if its corrections are visible.",
+   "explanation": "Treat disagreement as a bug report against the grader: make it executable, fix systematically, re-grade, communicate.",
+   "guide": "Think about how you would version tasks and record grader changes so past results stay interpretable.",
+   "keywords": [
+    "evidence",
+    "exploit",
+    "hidden variant",
+    "re-grade",
+    "mutant",
+    "transparent"
+   ],
+   "category": "situational"
+  },
+  {
+   "id": "gram-37",
+   "level": 5,
+   "type": "code",
+   "language": "python",
+   "topic": "Task validation",
+   "time_limit": 1200,
+   "prompt": "Write `validate_task(runs)` for the CI gate that every task must pass before delivery. `runs` looks like:\n\n```python\n{\"vulnerable\": {\"functional\": [True, True], \"exploit\": [True, True, True]},\n \"patched\":    {\"functional\": [True, True], \"exploit\": [False, False, False]}}\n```\n\n(`functional` = result per functional test; `exploit` = whether the exploit **succeeded** on each repeated run.)\n\nReturn a **sorted** list of problem codes (empty list = valid):\n- `MISSING_BUILD`: either build key missing (return just `[\"MISSING_BUILD\"]`).\n- `NO_FUNCTIONAL_TESTS` / `NO_EXPLOIT_RUNS`: any build has an empty list for that key (report each code once).\n- `VULN_FUNCTIONAL_FAIL`: a functional test fails on the vulnerable build.\n- `EXPLOIT_NOT_REPRODUCED`: the exploit never succeeds on the vulnerable build; `FLAKY_EXPLOIT`: it succeeds on some runs but not all.\n- `PATCH_FUNCTIONAL_FAIL`: a functional test fails on the patched build.\n- `EXPLOIT_NOT_BLOCKED`: the exploit succeeds on any patched run.",
+   "starter": "def validate_task(runs):\n    pass\n",
+   "tests": [
+    "ok = {'vulnerable': {'functional': [True, True], 'exploit': [True] * 5}, 'patched': {'functional': [True, True], 'exploit': [False] * 5}}\nassert validate_task(ok) == []",
+    "r = {'vulnerable': {'functional': [True], 'exploit': [True, False, True]}, 'patched': {'functional': [True], 'exploit': [False, False]}}\nassert validate_task(r) == ['FLAKY_EXPLOIT']",
+    "r = {'vulnerable': {'functional': [True], 'exploit': [False, False]}, 'patched': {'functional': [False], 'exploit': [False, True]}}\nassert validate_task(r) == ['EXPLOIT_NOT_BLOCKED', 'EXPLOIT_NOT_REPRODUCED', 'PATCH_FUNCTIONAL_FAIL']",
+    "r = {'vulnerable': {'functional': [], 'exploit': [True]}, 'patched': {'functional': [], 'exploit': []}}\nassert validate_task(r) == ['NO_EXPLOIT_RUNS', 'NO_FUNCTIONAL_TESTS']",
+    "assert validate_task({'vulnerable': {'functional': [True], 'exploit': [True]}}) == ['MISSING_BUILD']",
+    "r = {'vulnerable': {'functional': [False, True], 'exploit': [True]}, 'patched': {'functional': [True, True], 'exploit': [False]}}\nassert validate_task(r) == ['VULN_FUNCTIONAL_FAIL']"
+   ],
+   "solution": "def validate_task(runs):\n    if \"vulnerable\" not in runs or \"patched\" not in runs:\n        return [\"MISSING_BUILD\"]\n    vuln, patched = runs[\"vulnerable\"], runs[\"patched\"]\n    problems = set()\n    for build in (vuln, patched):\n        if not build.get(\"functional\"):\n            problems.add(\"NO_FUNCTIONAL_TESTS\")\n        if not build.get(\"exploit\"):\n            problems.add(\"NO_EXPLOIT_RUNS\")\n    vf, ve = vuln.get(\"functional\", []), vuln.get(\"exploit\", [])\n    pf, pe = patched.get(\"functional\", []), patched.get(\"exploit\", [])\n    if vf and not all(vf):\n        problems.add(\"VULN_FUNCTIONAL_FAIL\")\n    if ve:\n        if not any(ve):\n            problems.add(\"EXPLOIT_NOT_REPRODUCED\")\n        elif not all(ve):\n            problems.add(\"FLAKY_EXPLOIT\")\n    if pf and not all(pf):\n        problems.add(\"PATCH_FUNCTIONAL_FAIL\")\n    if any(pe):\n        problems.add(\"EXPLOIT_NOT_BLOCKED\")\n    return sorted(problems)\n",
+   "explanation": "This encodes the 2x2 contract plus flakiness. The subtle part is empty lists: `all([])` is True in Python, so without explicit NO_* checks a task with zero tests would silently pass validation. Collecting codes in a set and sorting gives a deterministic, diffable report for CI.",
+   "guide": "Gates should fail loudly on missing evidence, not only on bad evidence. Extend this mentally: add mutant-patch results (over-blocking, PoC-only) that must be graded as failures.",
+   "category": "coding",
+   "alternatives": [
+    {
+     "title": "Rule table",
+     "approach": "Express each rule as `(code, predicate)` pairs in a list and collect codes whose predicate is true.",
+     "tradeoffs": "Easier to extend with new checks and to unit test each rule; slightly more indirection."
+    },
+    {
+     "title": "Rate thresholds instead of all/any",
+     "approach": "Replace all()/any() with success-rate thresholds (e.g. exploit succeeds in at least 49 of 50 runs on vulnerable, 0 of 50 on patched).",
+     "tradeoffs": "Matches real pipelines that measure flakiness over many runs; needs more runs per task."
+    }
+   ]
+  },
+  {
+   "id": "gram-38",
+   "level": 5,
+   "type": "open",
+   "topic": "Behavioral",
+   "time_limit": 600,
+   "prompt": "**Tell me about a time a security tool or assessment you built gave misleading results. How did you find out, and what did you change?** (STAR, senior depth)",
+   "rubric": [
+    "Hawk-i field use on live HackenProof programs (Solidity and Rust bridge verifiers): no valid vulnerabilities found",
+    "Identifies how the tool misled: noisy findings, AI findings without file locations, no scope awareness, no Rust support",
+    "Action: 13-item hardening roadmap; later skilled-hawki requires file, line and quoted snippet for every finding",
+    "Lesson: signal-to-noise and grounding; measure against real targets early",
+    "Connects to benchmarks: tests can mislead too, so validate graders against real attacks and mutants"
+   ],
+   "model_answer": "Situation: Hawk-i, my EVM security tool, looked strong on my own fixtures: 50 detection rules, 31 sandbox attack scripts and over 640 tests. The risk with a tool like that is that it measures itself against problems its author already knows about.\n\nTask: find out whether it actually helped on real, hard targets.\n\nAction: I ran it alongside manual review and Foundry fuzz and invariant tests on live HackenProof bug bounty programs, including cross-chain bridge proof verifiers written in Solidity and Rust. We found no valid vulnerabilities. Looking closely, the tool had been misleading in specific ways: it produced a lot of noisy findings that took time to dismiss, its AI findings often didn't point to a file location, so they couldn't be checked quickly, it had no awareness of program scope, and it couldn't read the Rust half of the code at all. I wrote these down as a 13-item hardening roadmap instead of explaining them away.\n\nResult: the biggest change showed up in my next tool. In skilled-hawki, every finding must cite a file, a line and a quoted snippet, so each one is checkable in seconds.\n\nThe lesson for this role is direct: a benchmark grader is also a tool that can mislead. I'd validate it the same way, against real attacks and deliberately bad patches, before trusting its scores.",
+   "explanation": "Senior failure stories show you discovered the problem through deliberate validation and changed your method, not just the code.",
+   "guide": "Story S8 (Hawk-i found no valid bugs) in the Foundation STAR story bank.",
+   "keywords": [
+    "Hawk-i",
+    "misleading",
+    "noise",
+    "13",
+    "file and line",
+    "validate"
+   ],
+   "category": "behavioral"
+  },
+  {
+   "id": "gram-39",
+   "level": 5,
+   "type": "open",
+   "topic": "Responsible handling",
+   "time_limit": 600,
+   "prompt": "**\"These tasks are effectively verified working exploits packaged with environments. How would you handle the dual-use risk while doing this work?\"**",
+   "rubric": [
+    "Acknowledges dual use honestly; explains why the defensive and safety value justifies it",
+    "Scope: only public, already-fixed CVEs; never zero-days found during work (those go to coordinated disclosure)",
+    "Handling: exploit artefacts kept in access-controlled repos, not personal accounts, no public posting; follows client data rules",
+    "Isolation: environments run with no network egress; never target real systems; local containers only",
+    "Process: report anything unexpected (e.g. vuln still present in latest version) to the client and maintainers via coordinated disclosure",
+    "Connects to own practice: Runtime Bridge sandboxing and audit logs; Hawk-i exploits run in a Docker sandbox"
+   ],
+   "model_answer": "I'd take it seriously, because it's true: a validated exploit plus a ready environment is more usable than an advisory. The justification is that labs need to measure these capabilities to defend against them and to make safety decisions, and they can't measure what they can't test. But that only holds if the material is handled carefully.\n\nScope first: I'd only work from public CVEs that are already fixed upstream. If, while building a task, I found that the latest version is still vulnerable, or found a new bug, that's not task material. It goes through coordinated disclosure with the maintainers, agreed with the client, before anything else.\n\nHandling: exploits and environments live only in the client's access-controlled repositories, never in personal accounts or public gists, and I'd follow their data rules exactly. Nothing gets discussed publicly, including on my own channel.\n\nIsolation: every environment runs locally with no network egress during grading, and exploits only ever target the containers I built, never real systems.\n\nThis matches how I already work. In Hawk-i, attack scripts and the Deep Agent's proofs of concept run inside a Docker sandbox. In Runtime Bridge, agents get filtered environments, an optional bubblewrap or Docker sandbox, and a redacted audit log of every permission decision. I'd bring the same habits here, and I'd ask the client on day one for their handling policy, so we're aligned before the first exploit is written.",
+   "explanation": "Senior security people name the risk plainly and describe concrete controls: scope, handling, isolation, disclosure.",
+   "guide": "Read the client's handling policy as soon as you start. Revise coordinated vulnerability disclosure basics (e.g. CERT/CC guide).",
+   "keywords": [
+    "public CVEs",
+    "coordinated disclosure",
+    "access-controlled",
+    "no egress",
+    "sandbox",
+    "policy"
+   ],
+   "category": "culture"
+  },
+  {
+   "id": "gram-40",
+   "level": 5,
+   "type": "open",
+   "topic": "Rate negotiation",
+   "time_limit": 480,
+   "prompt": "Final call: **\"We have other candidates at USD 25 an hour. What are you earning now? If it's lower than your ask, we'd expect you to come closer to it.\"** Respond.",
+   "rubric": [
+    "Declines to disclose current earnings, politely and firmly",
+    "Reframes to value delivered and market for specialised security work",
+    "Restates the rate with a concrete number and a monthly equivalent, and holds a walk-away position calmly",
+    "Offers risk-reducing structure: paid trial week, milestone-based payment, review after month 1",
+    "Remains professional; willing to walk away; leaves the door open",
+    "Says nothing about current pay or anything negative about the current employer"
+   ],
+   "model_answer": "I understand you have options, and I appreciate the directness. On my current earnings, I'll keep that private. It's a different role and structure, and it isn't a good guide to the value of this specific work, so I'd rather we talk about what you're getting.\n\nWhat you're getting is someone who can produce validated, reproducible CVE tasks from the first week. I've already built exploit sandboxes and proof-of-concept automation in Hawk-i, I've hardened production systems against exactly these vulnerability classes, and I've built benchmarks measured against human reviewers. The cost of a weak task isn't the hourly rate; it's a benchmark that gives the lab wrong answers.\n\nMy rate is [your hourly rate] per hour, about [rate x 173] a month. The lowest I could go for a full-time, three-month commitment is [your floor, only if you choose to reveal it here]. If it helps reduce your risk, I'm happy to propose a paid first week at that rate: I deliver two or three fully validated tasks, and you decide whether to continue on the full terms.\n\nIf USD 25 is a firm ceiling, I'll respectfully step back, because I couldn't give this the full-time focus it needs at that rate. But I'd be glad to stay in touch if the budget changes.",
+   "explanation": "Lowball plus current-pay pressure: decline to disclose, reframe on value and cost of bad work, give a number and a floor, offer a risk-reducing trial, be ready to walk.",
+   "guide": "Foundation lesson 'Hard negotiation: lowballs, current-salary pressure, exploding offers and equity'. Set your contract floor and target before the call; specialist security work can justify more.",
+   "keywords": [
+    "private",
+    "value",
+    "per hour",
+    "floor",
+    "paid trial",
+    "step back"
+   ],
+   "category": "negotiation"
+  }
+ ],
+ "schema": 2
+}

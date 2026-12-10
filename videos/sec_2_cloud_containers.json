@@ -1,0 +1,282 @@
+{
+ "sec_2_cloud_containers-L01": [
+  {
+   "id": "iODPCcQEPto",
+   "kind": "video",
+   "title": "AWS Shared Responsibility Model",
+   "channel": "Digital Cloud Training",
+   "minutes": 0,
+   "why": "A diagram of who secures what across IaaS, PaaS and SaaS."
+  }
+ ],
+ "sec_2_cloud_containers-L02": [
+  {
+   "id": "_ZCTvmaPgao",
+   "kind": "video",
+   "title": "AWS IAM Core Concepts You NEED to Know",
+   "channel": "Be A Better Dev",
+   "minutes": 0,
+   "why": "Walks through users, roles and policies in the real AWS console."
+  }
+ ],
+ "sec_2_cloud_containers-L03": [
+  {
+   "id": "PC6a-5VzrRw",
+   "kind": "video",
+   "title": "IAM Policy Evaluation Logic",
+   "channel": "Digital Cloud Training",
+   "minutes": 0,
+   "why": "Steps through the explicit deny, allow, implicit deny flowchart."
+  }
+ ],
+ "sec_2_cloud_containers-L04": [
+  {
+   "id": "xFzJw6wJ8eY",
+   "kind": "video",
+   "title": "Amazon S3 Access Control - IAM Policies, Bucket Policies and ACLs",
+   "channel": "Digital Cloud Training",
+   "minutes": 0,
+   "why": "Compares bucket policies, ACLs and IAM policies side by side."
+  },
+  {
+   "id": "QQOOIVyCcHg",
+   "kind": "video",
+   "title": "AWS re:Inforce 2024 - Amazon S3 presigned URL security",
+   "channel": "AWS Events",
+   "minutes": 0,
+   "why": "AWS's own talk on how presigned URLs work and how to limit them."
+  }
+ ],
+ "sec_2_cloud_containers-L05": [
+  {
+   "id": "r7HV4s-4ksQ",
+   "kind": "video",
+   "title": "Capital One's $200M Cloud Data Breach",
+   "channel": "Kevin Fang",
+   "minutes": 0,
+   "why": "A clear retelling of the SSRF to metadata to S3 breach chain."
+  }
+ ],
+ "sec_2_cloud_containers-L06": [
+  {
+   "id": "nG8fCdWkLzc",
+   "kind": "video",
+   "title": "HashiCorp Vault Explained in 180 seconds",
+   "channel": "Cybr",
+   "minutes": 0,
+   "why": "Quick picture of what a secrets vault does."
+  },
+  {
+   "id": "OPCzAwY3Wj4",
+   "kind": "video",
+   "title": "AWS Envelope Encryption Explained",
+   "channel": "CloudWolf AWS",
+   "minutes": 0,
+   "why": "Diagram of data keys wrapped by a KMS key."
+  }
+ ],
+ "sec_2_cloud_containers-L07": [
+  {
+   "id": "CC1ELCIoJjE",
+   "kind": "video",
+   "title": "AWS Security Groups vs NACLs",
+   "channel": "Cloud Explainers",
+   "minutes": 0,
+   "why": "Stateful versus stateless filtering, shown on a VPC diagram."
+  },
+  {
+   "id": "bNUdCifl1sQ",
+   "kind": "video",
+   "title": "VPC Endpoints and AWS PrivateLink",
+   "channel": "Cybr",
+   "minutes": 0,
+   "why": "Shows how private endpoints keep traffic off the internet."
+  }
+ ],
+ "sec_2_cloud_containers-L08": [
+  {
+   "id": "IIgMX2ILK6g",
+   "kind": "video",
+   "title": "AWS CloudTrail - API Auditing, Events, and Monitoring",
+   "channel": "Digital Cloud Training",
+   "minutes": 0,
+   "why": "Tour of audit log events and where they go."
+  },
+  {
+   "id": "M4aOKikd7-s",
+   "kind": "video",
+   "title": "Amazon GuardDuty Deep Dive",
+   "channel": "Stephane Maarek",
+   "minutes": 0,
+   "why": "What managed threat detection reads and what findings look like."
+  }
+ ],
+ "sec_2_cloud_containers-L09": [
+  {
+   "id": "Utf-A4rODH8",
+   "kind": "video",
+   "title": "Building a container from scratch in Go",
+   "channel": "Container Camp",
+   "minutes": 0,
+   "why": "Liz Rice builds a container live from namespaces and chroot, proving it is just a process."
+  }
+ ],
+ "sec_2_cloud_containers-L10": [
+  {
+   "id": "LmUw2H6JgJo",
+   "kind": "video",
+   "title": "Best practices for building secure Docker images",
+   "channel": "Docker",
+   "minutes": 0,
+   "why": "Official advice on minimal bases and smaller attack surface."
+  },
+  {
+   "id": "-IH5inFyEqU",
+   "kind": "video",
+   "title": "Container Image Scanning with Trivy",
+   "channel": "Aqua Security Open Source",
+   "minutes": 0,
+   "why": "Shows an image scan and how to read results."
+  },
+  {
+   "id": "HLb1Q086u6M",
+   "kind": "video",
+   "title": "Signing and Verifying Container Images With Sigstore Cosign and Kyverno",
+   "channel": "DevOps & AI Toolkit",
+   "minutes": 0,
+   "why": "Live demo of signing an image and enforcing signatures."
+  }
+ ],
+ "sec_2_cloud_containers-L11": [
+  {
+   "id": "gV9nSU54BOk",
+   "kind": "video",
+   "title": "How to secure Docker Containers",
+   "channel": "Sysdig",
+   "minutes": 0,
+   "why": "Short checklist of runtime hardening flags."
+  }
+ ],
+ "sec_2_cloud_containers-L12": [
+  {
+   "id": "iE9Qb8dHqWI",
+   "kind": "video",
+   "title": "Kubernetes RBAC Explained",
+   "channel": "Anton Putra",
+   "minutes": 0,
+   "why": "Roles, bindings and service accounts with a live cluster."
+  }
+ ],
+ "sec_2_cloud_containers-L13": [
+  {
+   "id": "Fr-6oDHbobM",
+   "kind": "video",
+   "title": "Kubernetes Network Policy Deep Dive",
+   "channel": "Kubesimplify",
+   "minutes": 0,
+   "why": "Demonstrates default-deny and allow rules between pods."
+  }
+ ],
+ "sec_2_cloud_containers-L14": [
+  {
+   "id": "K_G10zywoTs",
+   "kind": "video",
+   "title": "What Is SLSA?",
+   "channel": "Harness",
+   "minutes": 0,
+   "why": "Explains the SLSA levels and provenance."
+  },
+  {
+   "id": "B-y4lXinVLU",
+   "kind": "video",
+   "title": "Software Bill of Materials (SBOM) Explained",
+   "channel": "Harness",
+   "minutes": 0,
+   "why": "Short explainer of what an SBOM contains and why."
+  }
+ ],
+ "sec_2_cloud_containers-L15": [
+  {
+   "id": "Ivl7HMEeCiQ",
+   "kind": "video",
+   "title": "Checkov IaC Security Scan",
+   "channel": "DevOps - Free Tutorials",
+   "minutes": 0,
+   "why": "Runs Checkov against Terraform and reads the findings."
+  }
+ ],
+ "sec_2_cloud_containers-L16": [
+  {
+   "id": "z68feG_L4yE",
+   "kind": "video",
+   "title": "Securing Your GitHub Actions",
+   "channel": "OpenSSF",
+   "minutes": 0,
+   "why": "GitHub Security Lab engineer on workflow injection and pull_request_target risks."
+  },
+  {
+   "id": "Sdzd4N6L5Hg",
+   "kind": "video",
+   "title": "Authenticate GitHub Actions with AWS Using OIDC",
+   "channel": "Integrations Ninjas",
+   "minutes": 0,
+   "why": "Sets up OIDC federation so CI needs no long-lived keys."
+  }
+ ],
+ "sec_2_cloud_containers-L17": [
+  {
+   "id": "IbqjtqTeyr0",
+   "kind": "video",
+   "title": "intro to AWS PENTESTING (with Pacu)",
+   "channel": "Cybr",
+   "minutes": 0,
+   "why": "Enumeration and IAM escalation checks in a lab account you own."
+  }
+ ],
+ "sec_2_cloud_containers-L18": [
+  {
+   "id": "L_ej12aahNI",
+   "kind": "video",
+   "title": "Hacking a Kubernetes Cluster: A Practical Example!",
+   "channel": "KodeKloud",
+   "minutes": 0,
+   "why": "A lab walkthrough of container and cluster attack surface and how it is fixed."
+  },
+  {
+   "id": "oSyEGkX6sX0",
+   "kind": "video",
+   "title": "CVE and CVSS explained",
+   "channel": "Red Hat",
+   "minutes": 0,
+   "why": "Short explanation of how CVSS scores are built."
+  }
+ ],
+ "sec_2_cloud_containers-L19": [
+  {
+   "id": "ihfKRaAHX7g",
+   "kind": "video",
+   "title": "Automated Incident Response in AWS",
+   "channel": "Cybr",
+   "minutes": 0,
+   "why": "Shows containment steps for a compromised resource in AWS."
+  }
+ ],
+ "sec_2_cloud_containers-L20": [
+  {
+   "id": "V4wmb5KVmKM",
+   "kind": "video",
+   "title": "What is CSPM?",
+   "channel": "IBM Technology",
+   "minutes": 0,
+   "why": "Whiteboard view of posture management."
+  },
+  {
+   "id": "mpxaZIUSOmc",
+   "kind": "video",
+   "title": "SOC 2 Compliance: Everything You Need to Know",
+   "channel": "Secureframe",
+   "minutes": 0,
+   "why": "Plain overview of SOC 2 types and trust criteria."
+  }
+ ]
+}

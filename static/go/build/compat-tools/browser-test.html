@@ -1,0 +1,31 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><title>pending</title></head><body><pre id="o"></pre>
+<script src="go/gorunner.js"></script>
+<script>
+const log = (s) => { document.getElementById("o").textContent += s + "\n"; };
+(async () => {
+  const t0 = performance.now();
+  const phases = new Set();
+  GoRunner.onProgress = (p) => phases.add(p.phase);
+  await GoRunner.ready();
+  log("ready ms " + Math.round(performance.now() - t0) + " phases " + [...phases].join(","));
+  let r = await GoRunner.run('package main\nimport "fmt"\nfunc main(){ fmt.Println("hello", max(2, 9)) }\n');
+  log("run " + JSON.stringify(r));
+  r = await GoRunner.test('package main\nfunc Add(a, b int) int { return a + b }\n', 'package main\nimport "fmt"\nfunc main(){ if Add(1,2)==3 { fmt.Println("PASS add") } else { fmt.Println("FAIL add") } }\n');
+  log("test " + JSON.stringify(r));
+  GoRunner.timeoutMs = 2000;
+  const t1 = performance.now();
+  r = await GoRunner.run('package main\nimport "fmt"\nfunc main(){ fmt.Println("start"); for { } }\n');
+  log("loop " + JSON.stringify(r) + " after ms " + Math.round(performance.now() - t1));
+  r = await GoRunner.run('package main\nimport "fmt"\nfunc main(){ fmt.Println("after restart") }\n');
+  log("restart " + JSON.stringify(r));
+  r = await GoRunner.run('package main\nimport ("fmt";"time")\nfunc main(){ go func(){ panic("boom in goroutine") }(); time.Sleep(50*time.Millisecond); fmt.Println("unreached?") }\n');
+  log("goroutine panic " + JSON.stringify(r));
+  r = await GoRunner.run('package main\nimport "fmt"\nfunc main(){ fmt.Println("after crash") }\n');
+  log("after crash " + JSON.stringify(r));
+  const chunks = [];
+  r = await GoRunner.run('package main\nimport "fmt"\nfunc main(){ for i := 0; i < 3; i++ { fmt.Println(i) } }\n', { onOutput: (fd, t) => chunks.push(fd + ":" + t) });
+  log("stream " + JSON.stringify(chunks));
+  log("knownIssue " + JSON.stringify(await GoRunner.knownIssue("nope")) + " / " + JSON.stringify(await GoRunner.knownIssue("wg-L03#1")));
+  document.title = "done";
+})().catch((e) => { log("ERROR " + e.stack); document.title = "done"; });
+</script></body></html>

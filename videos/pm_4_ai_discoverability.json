@@ -1,0 +1,212 @@
+{
+ "pm_4_ai_discoverability-L01": [
+  {
+   "id": "MLKgbeDeCxU",
+   "kind": "video",
+   "title": "Answer Engine Optimization (AEO) Course by Ahrefs: What is AEO?",
+   "channel": "Ahrefs",
+   "minutes": 6.6,
+   "why": "A short overview of how answer engines change the moment someone asks for a recommendation, and why that differs from classic search."
+  }
+ ],
+ "pm_4_ai_discoverability-L02": [
+  {
+   "id": "W3Fq5wiAAcw",
+   "kind": "video",
+   "title": "How AI Search Engines Work | 1.1. AEO Course by Ahrefs",
+   "channel": "Ahrefs",
+   "minutes": 8.6,
+   "why": "Walks through training data versus live retrieval and how assistants pick the pages they cite."
+  }
+ ],
+ "pm_4_ai_discoverability-L03": [
+  {
+   "id": "C8CA4DFbMwA",
+   "kind": "video",
+   "title": "Brand Entity SEO 2026 - Knowledge Graph Optimisation (James Dooley Interviews Jason Barnard)",
+   "channel": "James Dooley",
+   "minutes": 12.2,
+   "why": "A knowledge panel specialist explains how Google resolves a name into an entity and why consistent signals matter."
+  }
+ ],
+ "pm_4_ai_discoverability-L04": [
+  {
+   "id": "JuK7NnfyEuc",
+   "kind": "video",
+   "title": "How Google Search crawls pages",
+   "channel": "Google Search Central",
+   "minutes": 6.8,
+   "why": "Google's own explanation of crawling, discovery and sitemaps, the first half of the lesson."
+  },
+  {
+   "id": "IXNEVt9rZG8",
+   "kind": "video",
+   "title": "How Robots.txt Works",
+   "channel": "Google Search Central",
+   "minutes": 5.9,
+   "why": "Shows robots.txt rules in practice and what blocking crawling does and does not do."
+  }
+ ],
+ "pm_4_ai_discoverability-L05": [
+  {
+   "id": "meonLcN7LD4",
+   "kind": "video",
+   "title": "How Google's PageRank Algorithm Works",
+   "channel": "Spanning Tree",
+   "minutes": 5.3,
+   "why": "An animated visual of how links pass authority, the idea under backlinks and referring domains."
+  },
+  {
+   "id": "Nrz_4P3QCt4",
+   "kind": "video",
+   "title": "What is Google E-E-A-T (plus tools to improve yours)",
+   "channel": "Semrush",
+   "minutes": 10.8,
+   "why": "Unpacks each letter of E-E-A-T with examples of how quality raters look for it."
+  }
+ ],
+ "pm_4_ai_discoverability-L07": [
+  {
+   "id": "hUHjeDylhE8",
+   "kind": "video",
+   "title": "Structured data for web developers",
+   "channel": "Google Search Central",
+   "minutes": 8.5,
+   "why": "Google's developer walkthrough of adding JSON-LD structured data to a page."
+  },
+  {
+   "id": "vioCbTo3C-4",
+   "kind": "video",
+   "title": "What is JSON-LD?",
+   "channel": "Manu Sporny",
+   "minutes": 13.3,
+   "why": "The co-creator of JSON-LD explains @context and linked data from first principles."
+  }
+ ],
+ "pm_4_ai_discoverability-L08": [
+  {
+   "id": "5OccF4g0UKI",
+   "kind": "video",
+   "title": "How to Optimize Content for AI Search Engines | 3.1. AEO Course by Ahrefs",
+   "channel": "Ahrefs",
+   "minutes": 8.0,
+   "why": "Shows passage-level, answer-first writing that AI systems can lift and cite."
+  },
+  {
+   "id": "-p0XyoO1WSA",
+   "kind": "video",
+   "title": "How to Find and Steal Google Featured Snippets [AMS-08]",
+   "channel": "Ahrefs",
+   "minutes": 12.8,
+   "why": "Concrete before and after examples of definition and list formats that win featured snippets."
+  }
+ ],
+ "pm_4_ai_discoverability-L09": [
+  {
+   "id": "Vmfvf8nG09k",
+   "kind": "video",
+   "title": "Monitoring Rich Results in Search Console - Google Search Console Training",
+   "channel": "Google Search Central",
+   "minutes": 7.7,
+   "why": "Demonstrates finding and fixing structured data errors and missing required fields in Search Console."
+  }
+ ],
+ "pm_4_ai_discoverability-L10": [
+  {
+   "id": "ioLcYsLyaII",
+   "kind": "video",
+   "title": "How to build AEO Comparison Pages For AI Dominance",
+   "channel": "CXL",
+   "minutes": 6.2,
+   "why": "Shows how a fair, structured comparison page is built so AI answers can quote it."
+  }
+ ],
+ "pm_4_ai_discoverability-L12": [
+  {
+   "id": "vJHsyq_dbso",
+   "kind": "video",
+   "title": "Brand Mentions for SEO: How to Get Cited by AI (3 Tiers) | 3.2. AEO Course by Ahrefs",
+   "channel": "Ahrefs",
+   "minutes": 6.1,
+   "why": "Explains why mentions on forums, docs, video and other third-party sites feed what AI assistants say about you."
+  }
+ ],
+ "pm_4_ai_discoverability-L13": [
+  {
+   "id": "m_9_23jXPoE",
+   "kind": "video",
+   "title": "An introduction to Wikidata",
+   "channel": "Llyfrgell Genedlaethol - National Library of Wales",
+   "minutes": 3.2,
+   "why": "A short, neutral tour of Wikidata items, Q-ids and statements from a library that edits it."
+  }
+ ],
+ "pm_4_ai_discoverability-L14": [
+  {
+   "id": "r1ZhHme4LjI",
+   "kind": "video",
+   "title": "What Is an llms.txt file? (And Why It Matters for AEO)",
+   "channel": "Webflow",
+   "minutes": 5.9,
+   "why": "Shows what an llms.txt file looks like; compare its claims with the lesson's evidence on what it does not do."
+  }
+ ],
+ "pm_4_ai_discoverability-L16": [
+  {
+   "id": "9TpyYFcAhmk",
+   "kind": "video",
+   "title": "How to Track AI Traffic in GA4 and Ahrefs Web Analytics (ChatGPT & More) | 4.1. AEO Course by Ahrefs",
+   "channel": "Ahrefs",
+   "minutes": 7.6,
+   "why": "Live demo of isolating AI assistant referrers in GA4."
+  },
+  {
+   "id": "Fl5OcKM22Ro",
+   "kind": "video",
+   "title": "UTM parameters in Google Analytics 4 || GA4 campaign tracking with UTMs",
+   "channel": "Analytics Mania - Google Analytics & Tag Manager",
+   "minutes": 13.5,
+   "why": "Step-by-step UTM tagging and where the values show up in GA4 reports."
+  }
+ ],
+ "pm_4_ai_discoverability-L17": [
+  {
+   "id": "s_Ztu6c-IGQ",
+   "kind": "video",
+   "title": "Episode 4: Indirect Prompt Injection Explained | AI Red Teaming 101",
+   "channel": "Microsoft Developer",
+   "minutes": 6.5,
+   "why": "Microsoft's red team shows how hidden instructions in web content hijack an AI system, and why planting them is an attack."
+  }
+ ],
+ "pm_4_ai_discoverability-L18": [
+  {
+   "id": "9HWna4hK47c",
+   "kind": "video",
+   "title": "Republishing Content: How to Update Blog Posts For More Organic Traffic",
+   "channel": "Ahrefs",
+   "minutes": 13.3,
+   "why": "A practical refresh workflow: choosing which pages to update and what to change."
+  }
+ ],
+ "pm_4_ai_discoverability-L19": [
+  {
+   "id": "E0VFNbZtZKM",
+   "kind": "video",
+   "title": "How to Run a Brand Gap Analysis | 2.1. AEO Course by Ahrefs",
+   "channel": "Ahrefs",
+   "minutes": 8.3,
+   "why": "Demonstrates finding the prompts where competitors are named and you are not."
+  }
+ ],
+ "pm_4_ai_discoverability-L20": [
+  {
+   "id": "Y_QrXGeNfQU",
+   "kind": "video",
+   "title": "Your AEO Strategy + Action Plan Checklist | 4.2. AEO Course by Ahrefs",
+   "channel": "Ahrefs",
+   "minutes": 7.9,
+   "why": "A checklist-style recap that maps onto building your own 90-day plan."
+  }
+ ]
+}

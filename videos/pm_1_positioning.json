@@ -1,0 +1,210 @@
+{
+ "pm_1_positioning-L01": [
+  {
+   "id": "F8ZHZRMSxKg",
+   "kind": "video",
+   "title": "Signaling",
+   "channel": "Marginal Revolution University",
+   "minutes": 6.8,
+   "why": "Marginal Revolution University animates Spence's signalling idea, the reason hard-to-fake proof beats claimed skill."
+  },
+  {
+   "id": "f8Ge4AuUnA8",
+   "kind": "video",
+   "title": "Information Economics - Akerlof and the Market for Lemons",
+   "channel": "tutor2u",
+   "minutes": 7.7,
+   "why": "A short whiteboard walk through Akerlof's market for lemons, the economics behind the invisible expert problem."
+  }
+ ],
+ "pm_1_positioning-L02": [
+  {
+   "id": "zWbFQFAxPz4",
+   "kind": "video",
+   "title": "How to Choose a Freelance Niche - for Coders",
+   "channel": "Stefan Mischook",
+   "minutes": 11.1,
+   "why": "A developer-specific take on picking a freelance niche, useful next to the lesson's skills, demand and proof scoring."
+  }
+ ],
+ "pm_1_positioning-L03": [
+  {
+   "id": "MomDOP1Up3c",
+   "kind": "video",
+   "title": "What is a Beachhead Market & How Do You Select It? Feat. AJ Perez, MIT alum & CEO, NVBots (Pt 2/5)",
+   "channel": "MIT Bootcamps",
+   "minutes": 5.2,
+   "why": "MIT Bootcamps explain what a beachhead market is and how to select one before expanding."
+  }
+ ],
+ "pm_1_positioning-L04": [
+  {
+   "id": "IMHneaMO-dg",
+   "kind": "video",
+   "title": "How to become a \"T-shaped\" software engineer",
+   "channel": "Google for Developers",
+   "minutes": 9.4,
+   "why": "Google for Developers on becoming a T-shaped software engineer: depth in one area plus useful breadth."
+  }
+ ],
+ "pm_1_positioning-L05": [
+  {
+   "id": "tlfSkPdQDSU",
+   "kind": "video",
+   "title": "How to Nail Product Positioning | April Dunford (Obviously Awesome) | TechTO",
+   "channel": "TechTO",
+   "minutes": 22.3,
+   "why": "April Dunford, author of Obviously Awesome, walks through positioning against competitive alternatives in a conference talk."
+  },
+  {
+   "id": "_3GSbRSSefk",
+   "kind": "video",
+   "title": "April Dunford’s five steps of product positioning",
+   "channel": "Startup Archive",
+   "minutes": 6.0,
+   "why": "A six-minute summary of Dunford's five positioning steps to use as a checklist for your own statement."
+  }
+ ],
+ "pm_1_positioning-L06": [
+  {
+   "id": "ReM1uqmVfP0",
+   "kind": "video",
+   "title": "Strategyzer's Value Proposition Canvas Explained",
+   "channel": "Strategyzer",
+   "minutes": 3.2,
+   "why": "Strategyzer's own animated explanation of the Value Proposition Canvas the lesson uses."
+  }
+ ],
+ "pm_1_positioning-L07": [
+  {
+   "id": "Stc0beAxavY",
+   "kind": "video",
+   "title": "Clay Christensen: The Jobs to be Done Theory",
+   "channel": "HubSpot Marketing",
+   "minutes": 7.2,
+   "why": "Clay Christensen tells the milkshake story himself, the clearest illustration of jobs to be done."
+  },
+  {
+   "id": "pk3VOO9WT8o",
+   "kind": "video",
+   "title": "TOP 3 TIPS from THE MOM TEST by Rob Fitzpatrick - Book Summary #12",
+   "channel": "Rick Kettner",
+   "minutes": 17.2,
+   "why": "A summary of The Mom Test's main rules for interviews that produce facts instead of polite lies."
+  }
+ ],
+ "pm_1_positioning-L08": [
+  {
+   "id": "tr4saJGic4o",
+   "kind": "video",
+   "title": "How to Get Hired as a Software Engineer in 2026 (The ONE project rule)",
+   "channel": "Phillip Choi",
+   "minutes": 7.2,
+   "why": "Argues for one deep flagship project over many shallow ones, the same idea as the lesson's proof-of-work portfolio."
+  }
+ ],
+ "pm_1_positioning-L09": [
+  {
+   "id": "6a_erix_tb0",
+   "kind": "video",
+   "title": "What is Learn in Public ?  [ EXPLAINED ]",
+   "channel": "Neeraj Walia",
+   "minutes": 4.3,
+   "why": "A short explainer of learning in public and why sharing work as you go builds credibility."
+  },
+  {
+   "id": "dLRA1lffWBw",
+   "kind": "video",
+   "title": "How to contribute to open source projects (our community project walkthrough)",
+   "channel": "Web Dev Cody",
+   "minutes": 11.8,
+   "why": "A live walkthrough of contributing to an open source project, from issue to pull request."
+  }
+ ],
+ "pm_1_positioning-L10": [
+  {
+   "id": "nlSgxeT2_dc",
+   "kind": "video",
+   "title": "Developer Portfolio Do's and Don'ts",
+   "channel": "Kenny Gunderman",
+   "minutes": 12.0,
+   "why": "Concrete do's and don'ts for a developer's personal site, matching the lesson's home-base checklist."
+  }
+ ],
+ "pm_1_positioning-L11": [
+  {
+   "id": "B4OhuzwLc9o",
+   "kind": "video",
+   "title": "5 MUST-KNOW LinkedIn Profile Tips for Job Seekers!",
+   "channel": "Jeff Su",
+   "minutes": 8.2,
+   "why": "Jeff Su's practical LinkedIn profile fixes (headline, About, Featured) for job seekers."
+  },
+  {
+   "id": "9A8sQZDRn5o",
+   "kind": "video",
+   "title": "I Made a Custom GitHub Profile README Portfolio (and you can, too)",
+   "channel": "ForrestKnight",
+   "minutes": 9.4,
+   "why": "A step-by-step build of a GitHub profile README that works as a mini portfolio."
+  }
+ ],
+ "pm_1_positioning-L12": [
+  {
+   "id": "IORZKNcOJyA",
+   "kind": "video",
+   "title": "From Schema Markup to Strategy: Unlocking the Full Value of Knowledge Graphs for SEO and AI",
+   "channel": "Schema App",
+   "minutes": 15.9,
+   "why": "Schema App explains how schema markup and knowledge graphs help search engines and AI systems recognise one entity."
+  }
+ ],
+ "pm_1_positioning-L13": [
+  {
+   "id": "grxQa2o-jCg",
+   "kind": "video",
+   "title": "The Social Proof Principle   The Six Principles of Influence",
+   "channel": "365 Financial Analyst",
+   "minutes": 4.4,
+   "why": "Explains Cialdini's social proof principle, the psychology behind testimonials and credibility signals."
+  },
+  {
+   "id": "Z0RkLSgwQS4",
+   "kind": "video",
+   "title": "How to Disclose Brand Deals and Affiliate Links on YouTube — FTC Endorsement Guidelines",
+   "channel": "Video Influencers",
+   "minutes": 5.7,
+   "why": "A practical guide to disclosing sponsorships and affiliate links under the FTC endorsement guides."
+  }
+ ],
+ "pm_1_positioning-L15": [
+  {
+   "id": "wCPbPMRNnvk",
+   "kind": "video",
+   "title": "Should You Specialize or Be a Generalist?",
+   "channel": "Tim Ferriss",
+   "minutes": 6.0,
+   "why": "Tim Ferriss on when to specialise and when to stay a generalist, a useful counterpoint to the lesson."
+  }
+ ],
+ "pm_1_positioning-L16": [
+  {
+   "id": "ozMCb0wOnMU",
+   "kind": "video",
+   "title": "5 Steps to Building a Personal Brand You Feel Good About | The Way We Work, a TED series",
+   "channel": "TED",
+   "minutes": 6.2,
+   "why": "A TED Way We Work short on five steps to a personal brand you can keep consistent through a change of direction."
+  }
+ ],
+ "pm_1_positioning-L17": [
+  {
+   "id": "RwBrLCGluW4",
+   "kind": "video",
+   "title": "What is the difference between leading and lagging indicators?",
+   "channel": "Bernard Marr",
+   "minutes": 3.7,
+   "why": "Bernard Marr explains leading versus lagging indicators in under four minutes."
+  }
+ ]
+}

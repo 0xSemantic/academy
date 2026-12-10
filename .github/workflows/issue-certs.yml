@@ -1,0 +1,88 @@
+# Issues Semantic Academy certificates from the Google Form responses. No server: runs every 30 minutes.
+# Job 1 (grade) runs submitted exam code with NO secrets in reach: the CSV is fetched in its own step and reduced
+# to claims without names or emails, then code runs as the "nobody" user with no network.
+# Job 2 (issue) never runs submitted code: it re-checks every claim, signs with CERT_SIGNING_KEY and commits the registry.
+name: Issue certificates
+
+on:
+  schedule:
+    - cron: "*/30 * * * *"
+  workflow_dispatch:
+
+concurrency:
+  group: issue-certs
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+jobs:
+  grade:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Fetch new claims (names and emails dropped)
+        env:
+          RESPONSES_CSV_URL: ${{ secrets.RESPONSES_CSV_URL }}
+        run: |
+          mkdir -p "$RUNNER_TEMP/certs"
+          python tools/issue_certs.py fetch --out "$RUNNER_TEMP/certs/rows.json"
+      - name: Grade code and SQL answers (sandboxed, no network)
+        env:
+          SANDBOX_CMD: "sudo -n unshare --net -- setpriv --reuid=65534 --regid=65534 --clear-groups --"
+        run: python tools/issue_certs.py grade --rows "$RUNNER_TEMP/certs/rows.json" --out "$RUNNER_TEMP/certs/verdicts.json"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: verdicts
+          path: ${{ runner.temp }}/certs/verdicts.json
+          retention-days: 1
+
+  issue:
+    needs: grade
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write
+    env:
+      SMTP_USER: ${{ secrets.SMTP_USER }}
+      SMTP_PASS: ${{ secrets.SMTP_PASS }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install --quiet cryptography
+      - uses: actions/download-artifact@v4
+        with:
+          name: verdicts
+          path: ${{ runner.temp }}/certs
+      - name: Check, sign and record
+        env:
+          RESPONSES_CSV_URL: ${{ secrets.RESPONSES_CSV_URL }}
+          CERT_SIGNING_KEY: ${{ secrets.CERT_SIGNING_KEY }}
+        run: python tools/issue_certs.py issue --verdicts "$RUNNER_TEMP/certs/verdicts.json" --new-out "$RUNNER_TEMP/certs/new.json"
+      - name: Commit the registry
+        run: |
+          if git diff --quiet -- docs/certs; then echo "No changes"; exit 0; fi
+          git config user.name "semantic-academy-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add docs/certs/registry.json docs/certs/rejected.json
+          git commit -m "Issue certificates"
+          git pull --rebase --quiet
+          git push
+      - name: Email new certificates (only if SMTP secrets are set)
+        if: env.SMTP_USER != '' && env.SMTP_PASS != ''
+        env:
+          RESPONSES_CSV_URL: ${{ secrets.RESPONSES_CSV_URL }}
+        run: python tools/issue_certs.py email --new "$RUNNER_TEMP/certs/new.json"
