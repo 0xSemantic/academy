@@ -346,7 +346,7 @@ a.qrow{color:inherit}
 .claim.pending{border-color:#234066}
 .verdict{border-radius:14px;padding:18px 22px;border:2px solid var(--line);background:var(--panel)}.verdict>b{font-size:26px;letter-spacing:1px}
 .verdict.good{border-color:var(--accent2)}.verdict.good>b{color:var(--accent2)}.verdict.bad{border-color:var(--bad)}.verdict.bad>b{color:var(--bad)}.verdict.mid{border-color:var(--warn)}.verdict.mid>b{color:var(--warn)}
-.certwrap{background:#f5f7fb;border-radius:14px;overflow:hidden;margin:12px 0}.certwrap svg{display:block;width:100%;height:auto}
+.certwrap{background:#ffffff;border-radius:14px;overflow:hidden;margin:12px 0}.certwrap svg{display:block;width:100%;height:auto}
 .certbar{margin:14px 0 30px}
 .minih{margin:14px 0 6px;font-size:12px;text-transform:uppercase;letter-spacing:.6px;color:var(--muted)}
 .eligs{display:grid;gap:4px}.eligrow{display:grid;grid-template-columns:minmax(0,1.2fr) 1fr 150px;gap:10px;align-items:center;padding:6px 4px;border-radius:8px;font-size:13px}

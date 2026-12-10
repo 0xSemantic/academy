@@ -250,32 +250,35 @@ function certInfo(e, cat) {
   return { code: c.code, color: d.color, title: cTitle(c), domain: c.kind === "case" ? "Interview case study" : d.title, label: "CERTIFIED", stats: `${c.lessons.length} lessons, ${c.count} questions` };
 }
 function certSVG(e, cat) {
+  /* Gold band design (chosen 2026-12-10): light gold band, ink lettering, cream card. Light enough to print cleanly. */
   const I = certInfo(e, cat); const E = esc; const W = 1123, H = 794;
+  const INK = "#1b1407", MUTED = "#6f5f3f", SOFT = "#5c4f36", GOLD = "#c99415", BRAND = "#9a6c06";
+  const SERIF = "Fraunces, Georgia, 'Times New Roman', serif";
   const nameSize = e.name.length > 26 ? Math.max(30, Math.round(54 * 26 / e.name.length)) : 54;
   const t = wrap(I.title, 40).slice(0, 3);
-  const qr = window.QR ? QR.svg(verifyUrl(e.id), { size: 96, margin: 0, fg: "#0f172a" }).replace(/^<svg/, `<svg x="${W - 40 - 60 - 96}" y="${H - 40 - 60 - 96 - 22}"`) : "";
+  const qr = window.QR ? QR.svg(verifyUrl(e.id), { size: 96, margin: 0, fg: INK }).replace(/^<svg/, `<svg x="${W - 40 - 60 - 96}" y="${H - 40 - 60 - 96 - 22}"`) : "";
   const vu = verifyUrl(e.id).replace(/^https?:\/\//, "");
   return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" font-family="Inter, 'Segoe UI', Arial, sans-serif" role="img" aria-label="Certificate ${E(e.id)} for ${E(e.name)}">
-  <defs><linearGradient id="g" x1="0" y1="0" x2="0.6" y2="1"><stop offset="0" stop-color="${I.color}"/><stop offset="1" stop-color="${shade(I.color, -0.45)}"/></linearGradient>
-    <clipPath id="card"><rect x="40" y="40" width="${W - 80}" height="${H - 80}" rx="28"/></clipPath>
-    <filter id="sh" x="-10%" y="-10%" width="120%" height="130%"><feDropShadow dx="0" dy="20" stdDeviation="25" flood-color="#0f172a" flood-opacity=".12"/></filter></defs>
-  <rect width="${W}" height="${H}" fill="#f5f7fb"/>
-  <rect x="40" y="40" width="${W - 80}" height="${H - 80}" rx="28" fill="#fff" filter="url(#sh)"/>
+  <defs><linearGradient id="g" x1="0" y1="0" x2="0.6" y2="1"><stop offset="0" stop-color="#f7e2a3"/><stop offset="1" stop-color="#e6bf62"/></linearGradient>
+    <clipPath id="card"><rect x="40" y="40" width="${W - 80}" height="${H - 80}" rx="28"/></clipPath></defs>
+  <rect width="${W}" height="${H}" fill="#ffffff"/>
+  <rect x="40" y="40" width="${W - 80}" height="${H - 80}" rx="28" fill="#fdf9ef" stroke="${GOLD}" stroke-opacity=".45" stroke-width="1.5"/>
   <g clip-path="url(#card)"><rect x="40" y="40" width="380" height="${H - 80}" fill="url(#g)"/></g>
-  <polygon points="230,282 330,339.5 330,454.5 230,512 130,454.5 130,339.5" fill="#ffffff" fill-opacity=".14"/>
-  <text x="230" y="${I.code.length > 4 ? 405 : 410}" text-anchor="middle" fill="#fff" font-weight="800" font-size="${I.code.length > 4 ? 36 : 46}">${E(I.code)}</text>
-  <text x="230" y="440" text-anchor="middle" fill="#fff" font-size="13" letter-spacing="2">${I.label}</text>
-  <text x="230" y="560" text-anchor="middle" fill="#fff" fill-opacity=".9" font-size="15" letter-spacing="3">${E(I.domain.toUpperCase())}</text>
-  <text x="480" y="125" fill="${shade(I.color, -0.1)}" font-weight="800" font-size="15" letter-spacing="2">SEMANTIC ACADEMY</text>
-  <text x="480" y="200" fill="#64748b" font-size="15" letter-spacing="2">${e.kind === "domain" ? "DOMAIN CERTIFICATE AWARDED TO" : "CERTIFICATE OF COMPLETION AWARDED TO"}</text>
-  <text x="480" y="${215 + Math.round(nameSize * 1.15)}" fill="#0f172a" font-weight="800" font-size="${nameSize}">${E(e.name)}</text>
-  ${t.map((l, k) => `<text x="480" y="${350 + k * 34}" fill="#0f172a" font-weight="600" font-size="26">${E(l)}</text>`).join("")}
-  <text x="480" y="${350 + t.length * 34 + 10}" fill="#64748b" font-size="16">Grade ${E(e.grade)} (${e.score}%) · Issued ${E(longDate(e.date))} · ${E(I.stats)}</text>
-  <text x="480" y="${H - 40 - 60 - 66}" fill="#475569" font-size="14">Credential ID</text>
-  <text x="480" y="${H - 40 - 60 - 42}" fill="#0f172a" font-size="18" font-family="ui-monospace, Menlo, Consolas, monospace" font-weight="700">${E(e.id)}</text>
-  <text x="480" y="${H - 40 - 60 - 18}" fill="#475569" font-size="13">Verify at ${E(vu)}</text>
+  <rect x="440" y="60" width="${W - 520}" height="${H - 120}" rx="16" fill="none" stroke="${GOLD}" stroke-width="1.5" stroke-opacity=".55"/>
+  <polygon points="230,282 330,339.5 330,454.5 230,512 130,454.5 130,339.5" fill="#fdf3d2" fill-opacity=".55" stroke="${INK}" stroke-opacity=".55" stroke-width="2"/>
+  <text x="230" y="${I.code.length > 4 ? 405 : 410}" text-anchor="middle" fill="${INK}" font-weight="800" font-size="${I.code.length > 4 ? 36 : 46}" font-family="${SERIF}">${E(I.code)}</text>
+  <text x="230" y="440" text-anchor="middle" fill="${INK}" font-size="13" letter-spacing="2">${I.label}</text>
+  <text x="230" y="560" text-anchor="middle" fill="${INK}" fill-opacity=".85" font-size="15" letter-spacing="3">${E(I.domain.toUpperCase())}</text>
+  <text x="480" y="125" fill="${BRAND}" font-weight="800" font-size="15" letter-spacing="2">SEMANTIC ACADEMY</text>
+  <text x="480" y="200" fill="${MUTED}" font-size="15" letter-spacing="2">${e.kind === "domain" ? "DOMAIN CERTIFICATE AWARDED TO" : "CERTIFICATE OF COMPLETION AWARDED TO"}</text>
+  <text x="480" y="${215 + Math.round(nameSize * 1.15)}" fill="${INK}" font-weight="800" font-size="${nameSize}" font-family="${SERIF}">${E(e.name)}</text>
+  ${t.map((l, k) => `<text x="480" y="${350 + k * 34}" fill="${INK}" font-weight="600" font-size="26">${E(l)}</text>`).join("")}
+  <text x="480" y="${350 + t.length * 34 + 10}" fill="${MUTED}" font-size="16">Grade ${E(e.grade)} (${e.score}%) · Issued ${E(longDate(e.date))} · ${E(I.stats)}</text>
+  <text x="480" y="${H - 40 - 60 - 66}" fill="${SOFT}" font-size="14">Credential ID</text>
+  <text x="480" y="${H - 40 - 60 - 42}" fill="${INK}" font-size="18" font-family="ui-monospace, Menlo, Consolas, monospace" font-weight="700">${E(e.id)}</text>
+  <text x="480" y="${H - 40 - 60 - 18}" fill="${SOFT}" font-size="13">Verify at ${E(vu)}</text>
   ${qr}
-  <text x="${W - 40 - 60}" y="${H - 40 - 60 - 4}" text-anchor="end" fill="#475569" font-size="13">Signed by 0xSemantic</text>
+  <text x="${W - 40 - 60}" y="${H - 40 - 60 - 4}" text-anchor="end" fill="${SOFT}" font-size="13">Signed by 0xSemantic</text>
 </svg>`;
 }
 
