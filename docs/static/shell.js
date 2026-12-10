@@ -60,6 +60,7 @@ async function renderShell() {
     ${sideLink("#/transcript", "scroll", "Transcript", "transcript")}
     ${sideLink("#/verify", "shield", "Verify a certificate", "verify")}`;
   document.getElementById("side-foot").innerHTML = `
+    <div id="acct-slot"></div>
     <div class="rankcard" id="rankcard"></div>
     <div class="row" style="gap:6px"><button class="sidebtn" id="d-export">${icon("down", 16)}Export</button><label class="sidebtn" for="d-import">${icon("up", 16)}Import</label></div>`;
   const side = document.getElementById("side"), scrim = document.getElementById("scrim"), menu = document.getElementById("menu");
@@ -80,6 +81,7 @@ function closeDrawer() {
 
 /* called by route() after every page render */
 async function shellAfterRoute() {
+  if (window.Account) { Account.paint(); Account.markDirty(); setTimeout(() => Account.nudge(), 1500); }
   const h = location.hash.slice(1) || "/";
   const parts = h.split("/").filter(Boolean);
   const page = parts[0] || "home";
@@ -138,7 +140,7 @@ function toggleTheme() {
   window.applyTheme(next);
   paintThemeButtons();
   // diagrams pick their colours at render time, so redraw the current page
-  if (typeof route === "function" && document.querySelector("#app .dg")) route();
+  if (typeof route === "function") route();
 }
 document.addEventListener("click", (e) => { if (e.target.closest("[data-theme-toggle]")) toggleTheme(); });
 new MutationObserver(() => { if (document.querySelector("[data-theme-toggle]:empty")) paintThemeButtons(); }).observe(document.getElementById("app") || document.body, { childList: true, subtree: false });

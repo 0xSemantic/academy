@@ -1,0 +1,29 @@
+/* account sign-in (shared by light and dark; uses each theme's --panel, --line, --text, --muted) */
+.acct-modal{position:fixed;inset:0;z-index:90;display:grid;place-items:center;padding:16px;background:rgba(10,8,4,.55);backdrop-filter:blur(4px);animation:acctin .2s ease}
+@keyframes acctin{from{opacity:0}to{opacity:1}}
+.acct-card{position:relative;width:min(440px,100%);max-height:92vh;overflow:auto;padding:30px 28px 22px;border-radius:20px;background:var(--panel);border:1px solid var(--line);color:var(--text);box-shadow:0 40px 80px -30px rgba(0,0,0,.55);text-align:left}
+.acct-card h2{font:600 26px/1.15 Fraunces,Georgia,serif;margin:14px 0 6px}
+.acct-sub{color:var(--muted);margin:0 0 18px;line-height:1.55}
+.acct-card label{display:block;font-size:13px;font-weight:600;margin:12px 0 5px}
+.acct-card label.check{display:flex;gap:8px;align-items:center;font-weight:500;color:var(--muted)}
+.acct-card .field{width:100%;padding:11px 13px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--text);font:15px var(--sans)}
+.acct-card .field:focus{outline:2px solid #c99415;outline-offset:1px}
+.acct-code{font:600 26px var(--mono)!important;letter-spacing:10px;text-align:center}
+.acct-go{width:100%;justify-content:center;margin-top:16px;padding:12px 16px;font-size:15px}
+.acct-msg{min-height:20px;margin:10px 0 0;font-size:13.5px;color:var(--muted)}
+.acct-fine{font-size:12.5px;color:var(--muted);margin:14px 0 0;line-height:1.5}
+.acct-x{position:absolute;right:12px;top:10px;width:34px;height:34px;border:0;border-radius:9px;background:transparent;color:var(--muted);font-size:22px;cursor:pointer}
+.acct-x:hover{background:var(--panel2)}
+.acct-seal{display:grid;place-items:center;width:48px;height:48px;border-radius:50%;font:700 14px Fraunces,Georgia,serif;color:#5a3b06;background:radial-gradient(circle at 35% 30%,#f7dc8a,#d4a12a 55%,#9c6c0f);box-shadow:0 0 0 3px #f3e3b3,0 0 0 4px #c99415}
+.linkbtn{background:none;border:0;padding:0;color:inherit;text-decoration:underline;cursor:pointer;font:inherit}
+#acct-slot{display:flex;flex-direction:column;gap:6px}
+#acct-slot:empty{display:none}
+.acct-cta{width:100%;justify-content:center;padding:9px 12px;font-size:13.5px}
+.acct-me{display:flex;align-items:center;gap:10px;padding:8px 10px;border-radius:12px;border:1px solid var(--line);background:var(--panel)}
+.acct-av{flex:0 0 32px;height:32px;border-radius:50%;display:grid;place-items:center;font-weight:700;color:#1b1407;background:linear-gradient(135deg,#e9c04f,#c99415)}
+.acct-who{flex:1;min-width:0}.acct-who b{display:block;font-size:13.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.acct-who small{display:block;color:var(--muted);font-size:11.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.acct-out{flex:0 0 auto;padding:5px 8px;font-size:11.5px}
+.acct-sync{color:var(--muted);font-size:11.5px;padding-left:4px}
+.acct-topbtn{padding:8px 14px;font-size:13.5px;border-radius:10px}
+#acct-top:empty{display:none}

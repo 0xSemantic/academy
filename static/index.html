@@ -18,6 +18,7 @@
 <link rel="stylesheet" href="static/shell-dark.css" data-mode="dark">
 <link rel="stylesheet" href="static/theme-dark.css" data-mode="dark">
 <link rel="stylesheet" href="static/landing.css">
+<link rel="stylesheet" href="static/account.css">
 <script>
 (function () {
   var t = null; try { t = localStorage.getItem("sa-theme"); } catch (e) {}
@@ -50,6 +51,7 @@
       <button class="iconbtn" id="menu" aria-expanded="false" aria-controls="side" aria-label="Open menu"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
       <div class="crumb" id="crumb"></div>
       <span class="spacer"></span>
+      <span id="acct-top"></span>
       <button class="iconbtn themebtn" type="button" data-theme-toggle aria-label="Switch light or dark mode" title="Light or dark mode"></button>
       <div class="chips" id="chips"></div>
     </header>
@@ -79,6 +81,7 @@
 <script src="static/certs_pubkey.js"></script>
 <script src="static/qr.js"></script>
 <script src="static/certs.js"></script>
+<script src="static/account.js"></script>
 <script src="static/shell.js"></script>
 <script src="static/views.js"></script>
 </body>

@@ -65,13 +65,14 @@ async function landingView() {
       <button data-go="paths">Paths</button><button data-go="inside">How it works</button><button data-go="try">Try it</button><button data-go="certs">Certificates</button><button data-go="faq">FAQ</button>
     </nav>
     <button class="iconbtn themebtn" type="button" data-theme-toggle aria-label="Switch light or dark mode" title="Light or dark mode"></button>
+    <span id="acct-top"></span>
     <a class="btn glass hide-sm" href="#/verify">Verify</a>
     <a class="btn grad" href="${startHref}">${started ? "Open dashboard" : "Start free"}</a>
   </div></header>
 
   <section class="x-hero"><div class="wrap">
     <div class="x-copy">
-      <span class="x-eyebrow"><i></i> Free and open · no account · runs in your browser</span>
+      <span class="x-eyebrow"><i></i> Free and open · no account needed to start</span>
       <h1 class="big">Learn to <em class="serif gold">build, secure</em> and <em class="serif ul">sell<svg viewBox="0 0 200 14" preserveAspectRatio="none" aria-hidden="true"><path d="M2 10 C 50 2, 120 2, 198 8" fill="none" stroke-width="4" stroke-linecap="round"/></svg></em> in the AI era.</h1>
       <p class="x-lead">Courses that start at zero and climb to senior level. Read a lesson, run the code, answer graded questions, and earn a certificate anyone can verify.</p>
       <div class="x-cta"><a class="btn grad big" href="${startHref}">${started ? "Continue learning →" : "Start learning free →"}</a><button class="btn glass big" data-go="paths">Choose a path</button></div>
@@ -165,7 +166,7 @@ async function landingView() {
   <section class="x-s" id="lp-faq"><div class="wrap x-faqwrap">
     <div class="x-head left reveal"><span class="eyebrow2">FAQ</span><h2>Questions, answered.</h2><p>Still unsure? Open any lesson. There is nothing to sign up for.</p><a class="btn grad" href="${startHref}" style="margin-top:8px">Start learning free →</a></div>
     <div class="faq">
-      <details><summary>Do I need an account?</summary><p>No. There is no sign-up, no login and no server. Open a lesson and start.</p></details>
+      <details><summary>Do I need an account?</summary><p>Not to start. Open any lesson right away.${window.Account && Account.on() ? " Sign in with your email (free, no password) to save progress to your account and continue on any device." : ""}</p></details>${window.Account && Account.on() ? `<details><summary>What do you store if I sign in?</summary><p>Your email, the name you give, and your learning progress, so your account works across devices. Nothing is sold or shared. You can delete your account and its saved progress any time from <b>Progress</b>.</p></details>` : ""}
       <details><summary>Where is my progress saved?</summary><p>In your browser (IndexedDB), on this device only. Nobody else can see it. Clearing site data erases it, so export a backup now and then.</p></details>
       <details><summary>How do I move to another device?</summary><p>Open <b>Progress</b> and choose <b>Export progress</b> to download a small JSON file, then choose <b>Import progress</b> on the other device. Imports merge with what is already there.</p></details>
       <details><summary>Does the code really run?</summary><p>Yes, inside your browser: Python (Pyodide), Go, JavaScript and SQL (SQLite via sql.js). The first Python, Go or SQL run downloads its runtime once, which takes a few seconds.</p></details>
@@ -609,7 +610,7 @@ async function progressView() {
       <div class="kpi"><div class="v">${st.streak}🔥</div><div class="l">Day streak</div></div>
     </div>
     <section class="panel backup"><div class="row"><h3>Your data</h3><span class="spacer"></span><a class="btn" href="#/transcript">Transcript</a></div>
-      <p class="muted small">There is no account. ${LocalAPI.persistent() ? "Progress is saved in this browser's storage." : "<b>This browser blocked storage, so progress lasts only while this tab is open.</b>"} Export a backup to move to another device, then import it there (imports merge).</p>
+      <p class="muted small">${window.Account && Account.on() ? (Account.signedIn() ? `Signed in as <b>${esc(Account.user().email)}</b>: progress is saved to your account and this browser. <button class="linkbtn" data-acct-sync>Sync now</button> · <button class="linkbtn" data-acct-delete>Delete my account</button><br>` : `<button class="linkbtn" data-acct-in>Sign in</button> to save progress to an account and use it on any device.<br>`) : "There is no account. "}${LocalAPI.persistent() ? "Progress is saved in this browser's storage." : "<b>This browser blocked storage, so progress lasts only while this tab is open.</b>"} Export a backup to move to another device, then import it there (imports merge).</p>
       <div class="row"><button class="btn primary" id="exp">⬇ Export progress</button><label class="btn" for="imp">⬆ Import progress</label><input type="file" id="imp" accept="application/json,.json" class="hidden"><span class="spacer"></span><button class="btn ghost" id="wipe">Erase all progress</button></div>
       <div id="impmsg"></div></section>
     ${notes.length ? `<section class="panel notes"><h3>Notes to self</h3><ul>${notes.map((n) => (n.done ? noteItem(n).replace("<li>", '<li class="donenote">') : noteItem(n))).join("")}</ul></section>` : ""}

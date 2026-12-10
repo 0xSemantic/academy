@@ -135,7 +135,8 @@ async function refreshReviewBadge() {
 }
 
 /* ---------- dashboard (home) ---------- */
-const HEAT = ["#1c2430", "#0e4429", "#006d32", "#26a641", "#39d353"];
+const HEAT_DARK = ["#1c2430", "#0e4429", "#006d32", "#26a641", "#39d353"], HEAT_LIGHT = ["#efe5cc", "#ecd590", "#d9ac3f", "#b07d0a", "#6e4a05"];
+const heatPal = () => (document.documentElement.dataset.theme === "dark" ? HEAT_DARK : HEAT_LIGHT);
 const tip = (() => { const t = document.createElement("div"); t.className = "tip hidden"; document.body.appendChild(t); return t; })();
 function bindTips(root) {
   root.querySelectorAll("[data-tip]").forEach((el) => {
@@ -160,12 +161,12 @@ function heatmap(heat) {
     if (!x) return;
     const dt = new Date(x.d + "T00:00");
     if (dt.getDate() <= 7 && d === 0) months += `<text x="${28 + w * (cell + gap)}" y="10" class="ax">${dt.toLocaleString("en", { month: "short" })}</text>`;
-    svg += `<rect x="${28 + w * (cell + gap)}" y="${16 + d * (cell + gap)}" width="${cell}" height="${cell}" rx="3" fill="${HEAT[lvl(x)]}" data-tip="<b>${dt.toLocaleDateString("en", { weekday: "short", month: "short", day: "numeric" })}</b><br>${x.n} questions${x.lessons ? ` · ${x.lessons} lessons` : ""}${x.n ? `<br>${x.mins} min · avg ${pct(x.avg)}` : ""}"/>`;
+    svg += `<rect x="${28 + w * (cell + gap)}" y="${16 + d * (cell + gap)}" width="${cell}" height="${cell}" rx="3" fill="${heatPal()[lvl(x)]}" data-tip="<b>${dt.toLocaleDateString("en", { weekday: "short", month: "short", day: "numeric" })}</b><br>${x.n} questions${x.lessons ? ` · ${x.lessons} lessons` : ""}${x.n ? `<br>${x.mins} min · avg ${pct(x.avg)}` : ""}"/>`;
   });
   const lab = ["Mon", "", "Wed", "", "Fri", "", ""].map((t, i) => t ? `<text x="0" y="${26 + i * (cell + gap)}" class="ax">${t}</text>` : "").join("");
   const W = 28 + Math.ceil(cells.length / 7) * (cell + gap);
   return `<svg viewBox="0 0 ${W} ${16 + 7 * (cell + gap)}" width="100%" style="max-width:${W * 1.25}px">${months}${lab}${svg}</svg>
-    <div class="row small muted" style="justify-content:flex-end;gap:4px">Less ${HEAT.map((c) => `<span style="width:11px;height:11px;border-radius:3px;background:${c};display:inline-block"></span>`).join("")} More</div>`;
+    <div class="row small muted" style="justify-content:flex-end;gap:4px">Less ${heatPal().map((c) => `<span style="width:11px;height:11px;border-radius:3px;background:${c};display:inline-block"></span>`).join("")} More</div>`;
 }
 function lineChart(points, opts = {}) {
   const W = 560, H = 170, L = 34, R = 10, T = 12, B = 24;

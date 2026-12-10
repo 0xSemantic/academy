@@ -156,3 +156,26 @@ em.ul svg{position:absolute;left:0;right:0;bottom:-.08em;width:100%;height:.22em
   --x-code:#1b1407;--x-codetext:#efe4c8;--x-k:#ff9d7a;--x-f:#ffd27a;--x-n:#e0b8ff;--x-c:#a8987a;
   --x-b1f:#e8f0fb;--x-b1s:#2f6db5;--x-b2f:#fbf0dc;--x-b2s:#c27a00;--x-b3f:#e6f4ec;--x-b3s:#2f8a5f;--x-bad:#c23b41;--x-ok:#2f8a5f;--x-l2:#2f6db5}
 .x-lp em.ul svg path{stroke:#c99415}
+
+/* mobile: course syllabus and lesson rows (were squeezed to zero-width titles) */
+@media (max-width:820px){
+  .lrow,.qrow{grid-template-columns:34px minmax(0,1fr) auto!important;gap:12px;padding:12px 14px}
+  .lrow .ty,.lrow .t + .t,.qrow .ty{display:none}
+  .lrow .t{display:inline;font-size:12.5px;color:var(--muted);white-space:nowrap}
+  .lrow .p b,.qrow .p b{font-size:15px;line-height:1.35;display:block}
+  .lrow .p .muted{display:block;margin-top:2px}
+  .lrow .st,.qrow .st{width:30px;height:30px;font-size:15px}
+}
+/* mobile v2: readable rows, domain bars and charts */
+@media (max-width:820px){
+  .qrow .p,.lrow .p{white-space:normal;overflow:visible;text-overflow:clip}
+}
+@media (max-width:640px){
+  .drow{grid-template-columns:minmax(0,1fr) 44px;row-gap:6px;padding:10px 4px}
+  .drow .drl{grid-column:1 / -1;font-size:14.5px;font-weight:600}
+  .drow .drb{grid-column:1}
+  .drow .drv{grid-column:2;grid-row:2;font-size:12px}
+  section.panel:has(> svg.chart){overflow-x:auto;-webkit-overflow-scrolling:touch}
+  section.panel > svg.chart{min-width:540px}
+  section.panel:has(> svg.chart) > .row{position:sticky;left:0}
+}

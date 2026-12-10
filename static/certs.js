@@ -187,7 +187,7 @@ function claimForm(box, ctx) {
       <label for="cf-name">Full name, exactly as it should be printed <b class="req">*</b></label>
       <input id="cf-name" class="field" required maxlength="80" autocomplete="name" value="${esc(prevName)}">
       <label for="cf-email">Email (optional, only used to send you the certificate)</label>
-      <input id="cf-email" class="field" type="email" maxlength="120" autocomplete="email">
+      <input id="cf-email" class="field" type="email" maxlength="120" autocomplete="email" value="${esc(window.Account && Account.signedIn() ? Account.user().email : "")}">
       <label class="check"><input type="checkbox" id="cf-optin"> Email me news and new courses from Semantic Academy</label>
       <label class="check"><input type="checkbox" id="cf-consent" required> Show my name, course, grade and date on a public verification page <b class="req">*</b></label>
       <p class="muted small">Privacy: email addresses are never published and never stored in the public registry. Only your name, the course, the grade and the date appear on your certificate and its verification page.</p>

@@ -138,7 +138,17 @@
   .x-stats{flex-wrap:wrap;row-gap:16px}
   .x-stats div{padding:0 16px}
   .x-stats div:nth-child(3){padding-left:0;border-left:0}
-  .x-badge{left:10px;bottom:-30px}
+  .x-badge{top:-22px;right:10px;left:auto;bottom:auto;padding:8px 12px 8px 8px}
+  .x-badge .seal{width:32px;height:32px;font-size:11px}
+  .x-win{margin-top:14px}
+  .x-wbody{padding:16px 14px 16px}
+  .x-wtitle b{font-size:15.5px}
+  .x-dia text{font-size:16px}.x-dia text.sm{font-size:14px}
+  .x-code{font-size:12.5px}
+  .x-vis{height:auto;min-height:170px}
+  .x-mini{height:150px}
+  .x-q .o{font-size:14.5px;padding:10px 12px}
+  .x-stats dt{font-size:26px}
   .x-panel{padding:22px 18px}
   .x-pl a{grid-template-columns:30px 1fr 16px}
   .x-pl .m{display:none}
