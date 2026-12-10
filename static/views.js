@@ -60,7 +60,7 @@ async function landingView() {
   };
   app.innerHTML = `<div class="lp x-lp">
   <header class="lp-nav"><div class="wrap">
-    <a class="brand" href="#/"><span class="mark">SA</span><span class="bname">Semantic Academy</span></a>
+    <a class="brand" href="#/"><span class="mark crestmark">${saCrest()}</span><span class="bname">Semantic Academy</span></a>
     <nav class="links" aria-label="Sections">
       <button data-go="paths">Paths</button><button data-go="inside">How it works</button><button data-go="try">Try it</button><button data-go="certs">Certificates</button><button data-go="faq">FAQ</button>
     </nav>
@@ -102,7 +102,7 @@ async function landingView() {
     <span class="k">return</span> <span class="n">False</span>  <span class="c"># send 429</span></pre>
         <div class="x-run"><span class="rb">▶ Run</span><span class="ok">✓ 3 of 3 tests passed</span><span class="xp">+25 XP</span></div>
       </div>
-      <div class="x-badge"><span class="seal">SA</span><div><b>Certificate earned</b><small>Signed · verifiable by QR</small></div></div>
+      <div class="x-badge"><span class="seal crestseal">${saCrest(true)}</span><div><b>Certificate earned</b><small>Signed · verifiable by QR</small></div></div>
     </div>
   </div></section>
 
@@ -175,12 +175,12 @@ async function landingView() {
     </div>
   </div></section>
 
-  <div class="wrap"><div class="finalcta reveal"><span class="ct">Semantic Academy · An invitation</span><span class="seal big">SA</span><h2>Your next skill starts <em class="serif gold">today</em>.</h2><p>${T.lessons.toLocaleString()} lessons and ${T.questions.toLocaleString()} questions, free and open. No account needed.</p>
+  <div class="wrap"><div class="finalcta reveal"><span class="ct">Semantic Academy · An invitation</span><span class="seal big crestseal">${saCrest(true)}</span><h2>Your next skill starts <em class="serif gold">today</em>.</h2><p>${T.lessons.toLocaleString()} lessons and ${T.questions.toLocaleString()} questions, free and open. No account needed.</p>
     <a class="btn grad big" href="${startHref}">${started ? "Continue learning →" : "Start learning free →"}</a></div></div>
 
   <footer class="lp-foot"><div class="wrap">
     <div class="cols">
-      <div><a class="brand" href="#/" style="margin:0 0 12px"><span class="mark">SA</span><span class="bname">Semantic Academy</span></a><p style="max-width:320px;margin:0">Free, open courses in AI, software and security engineering, marketing, media and careers.</p></div>
+      <div><a class="brand" href="#/" style="margin:0 0 12px"><span class="mark crestmark">${saCrest()}</span><span class="bname">Semantic Academy</span></a><p style="max-width:320px;margin:0">Free, open courses in AI, software and security engineering, marketing, media and careers.</p></div>
       <div><h5>Learn</h5>${doms.slice(0, 4).map((d) => `<a href="#/domain/${d.id}">${esc(d.title)}</a>`).join("")}</div>
       <div><h5>More</h5>${doms.slice(4).map((d) => `<a href="#/domain/${d.id}">${esc(d.title)}</a>`).join("")}<a href="#/glossary">Glossary</a><a href="#/playground">Playground</a></div>
       <div><h5>Academy</h5><a href="#/dashboard">Dashboard</a><a href="#/verify">Verify a certificate</a><a href="https://github.com/0xSemantic" target="_blank" rel="noopener">GitHub</a><a href="https://www.youtube.com/@0xSemantic" target="_blank" rel="noopener">YouTube</a></div>

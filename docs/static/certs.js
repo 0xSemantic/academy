@@ -269,7 +269,8 @@ function certSVG(e, cat) {
   <text x="230" y="${I.code.length > 4 ? 405 : 410}" text-anchor="middle" fill="${INK}" font-weight="800" font-size="${I.code.length > 4 ? 36 : 46}" font-family="${SERIF}">${E(I.code)}</text>
   <text x="230" y="440" text-anchor="middle" fill="${INK}" font-size="13" letter-spacing="2">${I.label}</text>
   <text x="230" y="560" text-anchor="middle" fill="${INK}" fill-opacity=".85" font-size="15" letter-spacing="3">${E(I.domain.toUpperCase())}</text>
-  <text x="480" y="125" fill="${BRAND}" font-weight="800" font-size="15" letter-spacing="2">SEMANTIC ACADEMY</text>
+  ${window.saCrest ? saCrest().replace('<svg class="crest"', '<svg x="474" y="92" width="48" height="48" style="color:#1b1407"') : ""}
+  <text x="${window.saCrest ? 530 : 480}" y="125" fill="${BRAND}" font-weight="800" font-size="15" letter-spacing="2">SEMANTIC ACADEMY</text>
   <text x="480" y="200" fill="${MUTED}" font-size="15" letter-spacing="2">${e.kind === "domain" ? "DOMAIN CERTIFICATE AWARDED TO" : "CERTIFICATE OF COMPLETION AWARDED TO"}</text>
   <text x="480" y="${215 + Math.round(nameSize * 1.15)}" fill="${INK}" font-weight="800" font-size="${nameSize}" font-family="${SERIF}">${E(e.name)}</text>
   ${t.map((l, k) => `<text x="480" y="${350 + k * 34}" fill="${INK}" font-weight="600" font-size="26">${E(l)}</text>`).join("")}

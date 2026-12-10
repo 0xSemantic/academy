@@ -179,3 +179,9 @@ em.ul svg{position:absolute;left:0;right:0;bottom:-.08em;width:100%;height:.22em
   section.panel > svg.chart{min-width:540px}
   section.panel:has(> svg.chart) > .row{position:sticky;left:0}
 }
+
+/* laurel crest logo */
+.mark.crestmark,.side .brand .mark.crestmark,.lp .mark.crestmark{background:none!important;box-shadow:none!important;width:36px;height:36px;border-radius:0;color:var(--text);padding:0}
+.crestmark svg,.crestseal svg{width:100%;height:100%;display:block}
+.seal.crestseal,.acct-seal.crestseal{padding:7px;color:#4a3105}
+.seal.big.crestseal{padding:10px}

@@ -68,7 +68,7 @@
 
   function openSignIn(reason) {
     if (!on()) return;
-    const m = modal(`<span class="acct-seal">SA</span>
+    const m = modal(`<span class="acct-seal crestseal">${saCrest(true)}</span>
       <h2 id="acct-h">${E(reason || "Save your progress")}</h2>
       <p class="acct-sub">Sign in with your email. We send a 6-digit code, no password needed. Your progress then follows you to any device.</p>
       <form id="acct-f1" novalidate>
@@ -92,7 +92,7 @@
     };
   }
   function codeStep(email) {
-    const m = modal(`<span class="acct-seal">SA</span>
+    const m = modal(`<span class="acct-seal crestseal">${saCrest(true)}</span>
       <h2 id="acct-h">Check your email</h2>
       <p class="acct-sub">We sent a 6-digit code to <b>${E(email)}</b>. It expires in 15 minutes. Check spam if it is not there in a minute.</p>
       <form id="acct-f2" novalidate>
