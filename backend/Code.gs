@@ -14,7 +14,7 @@
 
 const SITE = "https://0xsemantic.github.io/academy/";
 // The existing certificate Form (owned by the account that runs this script). Empty = create a new Form.
-const EXISTING_FORM_ID = "1732oOMwsMm8cZeIj77Xi4jqjF1fmJswAnyj4a_68waI";
+const EXISTING_FORM_ID = "";
 const USERS = "Users";
 const USER_HEADERS = ["id", "email", "name", "created", "last_seen", "sign_ins", "lessons_studied", "questions_answered", "xp", "courses_enrolled", "newsletter"];
 const CODE_TTL_S = 15 * 60;          // a sign-in code lives 15 minutes
