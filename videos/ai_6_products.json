@@ -1,0 +1,218 @@
+{
+ "ai_6_products-L01": [
+  {
+   "id": "bS9R6aCVEzw",
+   "kind": "video",
+   "title": "n8n will change your life as a developer...",
+   "channel": "Fireship",
+   "minutes": 5.9,
+   "why": "Fast demo of a real workflow automation tool, showing what businesses actually automate with triggers and steps."
+  }
+ ],
+ "ai_6_products-L02": [
+  {
+   "id": "Y7g8vWv11Vk",
+   "kind": "video",
+   "title": "Process Mapping",
+   "channel": "LeanOhio",
+   "minutes": 4.7,
+   "why": "A lean practitioner shows how to map a process with sticky notes and spot waste and repetition."
+  },
+  {
+   "id": "sUdhXn1w75Y",
+   "kind": "video",
+   "title": "What is Business Process Modeling?",
+   "channel": "IBM Technology",
+   "minutes": 6.6,
+   "why": "Whiteboard explanation of modelling a process before automating it."
+  }
+ ],
+ "ai_6_products-L05": [
+  {
+   "id": "xAYthoT7Sk0",
+   "kind": "video",
+   "title": "Deep dive into Dead-Letter Queues",
+   "channel": "Software Developer Diaries",
+   "minutes": 15.1,
+   "why": "Explains retries, poison messages and dead-letter queues with diagrams and handling strategies."
+  }
+ ],
+ "ai_6_products-L06": [
+  {
+   "id": "9iS-YYLIXiw",
+   "kind": "video",
+   "title": "What is Human In The Loop with AI? How HITL Shapes AI Systems",
+   "channel": "IBM Technology",
+   "minutes": 10.7,
+   "why": "Shows where human review fits in an AI workflow and how confidence routes items to people."
+  },
+  {
+   "id": "qeuRQAityB8",
+   "kind": "video",
+   "title": "What is Human-in-the-Loop?",
+   "channel": "Google Cloud Tech",
+   "minutes": 5.5,
+   "why": "Google's short take on human review queues for ML predictions."
+  }
+ ],
+ "ai_6_products-L07": [
+  {
+   "id": "SFVfLfVI5PI",
+   "kind": "video",
+   "title": "AI Use Cases: Use Zapier to Automatically Update Your CRM After Every Sales Call",
+   "channel": "Zapier",
+   "minutes": 4.0,
+   "why": "Official demo of wiring an AI step into a CRM update, the integration pattern of the lesson."
+  }
+ ],
+ "ai_6_products-L08": [
+  {
+   "id": "x_jjhcDrISk",
+   "kind": "video",
+   "title": "Top 3 Things You Should Know About Webhooks!",
+   "channel": "ByteByteGo",
+   "minutes": 3.9,
+   "why": "Animated explanation of webhooks versus polling, retries and security."
+  },
+  {
+   "id": "XAccGbtl3Z8",
+   "kind": "video",
+   "title": "Idempotency - What it is and How to Implement it",
+   "channel": "Alex Hyett",
+   "minutes": 8.1,
+   "why": "Shows idempotency keys in code so duplicate webhook deliveries do no harm."
+  }
+ ],
+ "ai_6_products-L09": [
+  {
+   "id": "O673mX9n9Rw",
+   "kind": "video",
+   "title": "What is Document Processing?",
+   "channel": "IBM Technology",
+   "minutes": 5.5,
+   "why": "Overview of turning documents into structured data: OCR, classification and extraction."
+  },
+  {
+   "id": "FpfhY-_0uCw",
+   "kind": "video",
+   "title": "Intelligent Document Understanding Explained",
+   "channel": "IBM Technology",
+   "minutes": 12.8,
+   "why": "Deeper look at layout-aware extraction with modern models."
+  }
+ ],
+ "ai_6_products-L11": [
+  {
+   "id": "vDXkpJw16os",
+   "kind": "video",
+   "title": "How to Get and Test Startup Ideas - Michael Seibel",
+   "channel": "Y Combinator",
+   "minutes": 6.3,
+   "why": "YC partner on picking a problem people urgently have and testing it before building."
+  }
+ ],
+ "ai_6_products-L12": [
+  {
+   "id": "1hHMwLxN6EM",
+   "kind": "video",
+   "title": "Michael Seibel - How to Plan an MVP",
+   "channel": "Y Combinator",
+   "minutes": 13.8,
+   "why": "How to scope a first version tightly, launch it and iterate toward a dependable product."
+  }
+ ],
+ "ai_6_products-L13": [
+  {
+   "id": "jwXlo9gy_k4",
+   "kind": "video",
+   "title": "Kevin Hale - Startup Pricing 101",
+   "channel": "Y Combinator",
+   "minutes": 19.5,
+   "why": "Pricing fundamentals: value-based pricing, tiers and why founders underprice."
+  },
+  {
+   "id": "4hjiRmgmHiU",
+   "kind": "video",
+   "title": "How To Price For B2B | Startup School",
+   "channel": "Y Combinator",
+   "minutes": 17.8,
+   "why": "B2B pricing models including seats and usage, directly relevant to AI product pricing."
+  }
+ ],
+ "ai_6_products-L14": [
+  {
+   "id": "_FBivfgOvuE",
+   "kind": "video",
+   "title": "How to Get Your First 10 Customers",
+   "channel": "Y Combinator",
+   "minutes": 13.8,
+   "why": "Concrete founder-led tactics for landing the first paying customers."
+  }
+ ],
+ "ai_6_products-L15": [
+  {
+   "id": "mb2_kskQDDU",
+   "kind": "video",
+   "title": "What is a Cohort? How to Read a Cohort Analysis Chart...",
+   "channel": "Peel",
+   "minutes": 5.5,
+   "why": "Reads a cohort retention chart line by line, the core skill of the lesson."
+  },
+  {
+   "id": "OwCATJh4lNg",
+   "kind": "video",
+   "title": "Customer Retention & Cohort Analysis | How VCs Calculate Customer Retention",
+   "channel": "Eric Andrews",
+   "minutes": 17.8,
+   "why": "Shows how investors judge retention curves and what flattening means."
+  }
+ ],
+ "ai_6_products-L16": [
+  {
+   "id": "c9SJAPxU5bs",
+   "kind": "video",
+   "title": "How to Build an Open Source Business",
+   "channel": "a16z",
+   "minutes": 24.9,
+   "why": "How open source projects become companies through hosted and enterprise offerings."
+  }
+ ],
+ "ai_6_products-L17": [
+  {
+   "id": "0fKYVl12VTA",
+   "kind": "video",
+   "title": "Enterprise Sales | Startup School",
+   "channel": "Y Combinator",
+   "minutes": 23.1,
+   "why": "How enterprise deals are found, run and closed, background for AI consulting and automation contracts."
+  }
+ ],
+ "ai_6_products-L19": [
+  {
+   "id": "NcHSD3fWJiQ",
+   "kind": "video",
+   "title": "What are the 7 principles of GDPR?",
+   "channel": "Privacy Kitchen",
+   "minutes": 8.0,
+   "why": "Clear tour of the GDPR principles that also underpin Nigeria's data protection law."
+  },
+  {
+   "id": "anUigx6dj5o",
+   "kind": "video",
+   "title": "Data Protection in Nigeria: Legal Framework and Frequently Asked Questions.",
+   "channel": "TEMPLARS",
+   "minutes": 15.8,
+   "why": "A Nigerian law firm explains the local data protection framework (NDPR and the 2023 Act)."
+  }
+ ],
+ "ai_6_products-L20": [
+  {
+   "id": "CUZ6PKJZvXE",
+   "kind": "video",
+   "title": "Don't Make These Hiring Mistakes",
+   "channel": "Y Combinator",
+   "minutes": 19.8,
+   "why": "YC partners on why and when to hire slowly, matching the lesson's stay-small advice."
+  }
+ ]
+}

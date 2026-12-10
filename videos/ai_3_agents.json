@@ -1,0 +1,212 @@
+{
+ "ai_3_agents-L01": [
+  {
+   "id": "F8NKVhkZZWI",
+   "kind": "video",
+   "title": "What are AI Agents?",
+   "channel": "IBM Technology",
+   "minutes": 12.5,
+   "why": "Whiteboard explanation of what makes a system an agent: reasoning, acting with tools and observing results in a loop."
+  },
+  {
+   "id": "D7_ipDqhtwk",
+   "kind": "video",
+   "title": "How We Build Effective Agents: Barry Zhang, Anthropic",
+   "channel": "AI Engineer",
+   "minutes": 15.2,
+   "why": "Anthropic's Barry Zhang on when to use workflows versus agents and why to keep agents simple."
+  }
+ ],
+ "ai_3_agents-L02": [
+  {
+   "id": "-uW5-TaVXu4",
+   "kind": "video",
+   "title": "Most devs don’t understand how context windows work",
+   "channel": "Matt Pocock",
+   "minutes": 9.6,
+   "why": "Shows concretely how messages accumulate in the context window and why the API is stateless."
+  }
+ ],
+ "ai_3_agents-L03": [
+  {
+   "id": "h8gMhXYAv1k",
+   "kind": "video",
+   "title": "What is Tool Calling? Connecting LLMs to Your Data",
+   "channel": "IBM Technology",
+   "minutes": 4.9,
+   "why": "Five-minute whiteboard of the tool-calling round trip between the model and your dispatcher."
+  }
+ ],
+ "ai_3_agents-L05": [
+  {
+   "id": "vFdIrZyKEwQ",
+   "kind": "video",
+   "title": "ReAct AI Agents, clearly explained!",
+   "channel": "Akshay Pachaar",
+   "minutes": 5.8,
+   "why": "Short, clear diagram of the ReAct thought, action, observation cycle."
+  }
+ ],
+ "ai_3_agents-L06": [
+  {
+   "id": "BacJ6sEhqMo",
+   "kind": "video",
+   "title": "The Four Types of Memory Every AI Agent Needs",
+   "channel": "IBM Technology",
+   "minutes": 10.7,
+   "why": "Maps the four kinds of agent memory (short-term, long-term, episodic and more) to how they are stored."
+  }
+ ],
+ "ai_3_agents-L07": [
+  {
+   "id": "tzrwxLNHtRY",
+   "kind": "video",
+   "title": "Model Context Protocol Clearly Explained | MCP Beyond the Hype",
+   "channel": "codebasics",
+   "minutes": 15.1,
+   "why": "Explains MCP hosts, clients and servers and what problem the protocol actually solves."
+  },
+  {
+   "id": "eur8dUO9mvE",
+   "kind": "video",
+   "title": "What is MCP? Integrate AI Agents with Databases & APIs",
+   "channel": "IBM Technology",
+   "minutes": 3.8,
+   "why": "Under-four-minute overview of how MCP connects agents to databases and APIs."
+  }
+ ],
+ "ai_3_agents-L08": [
+  {
+   "id": "sWH0T4Zez6I",
+   "kind": "video",
+   "title": "Multi Agent Systems Explained: How AI Agents & LLMs Work Together",
+   "channel": "IBM Technology",
+   "minutes": 8.0,
+   "why": "Explains how multiple agents divide work, coordinate and pass tasks between each other."
+  },
+  {
+   "id": "Fbr_Solax1w",
+   "kind": "video",
+   "title": "Introduction to Agent2Agent (A2A) Protocol",
+   "channel": "Google Cloud Tech",
+   "minutes": 8.0,
+   "why": "Google Cloud's introduction to the Agent2Agent (A2A) protocol and agent cards."
+  }
+ ],
+ "ai_3_agents-L09": [
+  {
+   "id": "V_K6PCmdtRg",
+   "kind": "video",
+   "title": "What is an LLM Router?",
+   "channel": "Sam Witteveen",
+   "minutes": 9.3,
+   "why": "Explains LLM routers that send each request to the cheapest model that can handle it."
+  }
+ ],
+ "ai_3_agents-L10": [
+  {
+   "id": "2HjnQlnA5eY",
+   "kind": "video",
+   "title": "Temporal in 7 Minutes - the TL;DR Intro",
+   "channel": "Temporal",
+   "minutes": 7.1,
+   "why": "Temporal's own seven-minute intro to workflows, activities and durable execution."
+  },
+  {
+   "id": "GT9k8OSjzX8",
+   "kind": "video",
+   "title": "Durable Execution (Temporal/Inngest) | Distributed Systems Deep Dives With Ex-Google SWE",
+   "channel": "Jordan has no life",
+   "minutes": 18.6,
+   "why": "Deeper look at how durable execution engines record event history and replay after a crash."
+  }
+ ],
+ "ai_3_agents-L11": [
+  {
+   "id": "d8d9EZHU7fw",
+   "kind": "video",
+   "title": "Securing AI Agents with Zero Trust",
+   "channel": "IBM Technology",
+   "minutes": 13.5,
+   "why": "Applies zero trust and least privilege to AI agents: scoped credentials, policy checks and blast radius."
+  }
+ ],
+ "ai_3_agents-L12": [
+  {
+   "id": "cmEJ-5zYKHA",
+   "kind": "video",
+   "title": "Why AI Agents Need A Human in the Loop Now",
+   "channel": "IBM Technology",
+   "minutes": 7.5,
+   "why": "Explains when and why agent actions need a human approval step."
+  }
+ ],
+ "ai_3_agents-L13": [
+  {
+   "id": "B0oDptfLqKc",
+   "kind": "video",
+   "title": "Which Sandbox Can Actually Hold an AI Agent? (Docker, gVisor, Firecracker)",
+   "channel": "Cloud Codes",
+   "minutes": 12.7,
+   "why": "Compares Docker containers, gVisor and Firecracker microVMs as sandboxes for agent-run code."
+  }
+ ],
+ "ai_3_agents-L14": [
+  {
+   "id": "D37Ijn2o5U0",
+   "kind": "video",
+   "title": "Why Agentic AI Fails: Infinite Loops, Planning Errors, and More",
+   "channel": "IBM Technology",
+   "minutes": 12.8,
+   "why": "Covers agent failure patterns such as infinite loops and planning errors, and how to stop them."
+  }
+ ],
+ "ai_3_agents-L15": [
+  {
+   "id": "pTneXS_m1rk",
+   "kind": "video",
+   "title": "Langfuse Intro - Observability & Tracing Deep Dive",
+   "channel": "Langfuse",
+   "minutes": 11.2,
+   "why": "Walkthrough of tracing an LLM application: traces, spans, costs and latency in a real UI."
+  }
+ ],
+ "ai_3_agents-L16": [
+  {
+   "id": "vuBvf7ZRKTA",
+   "kind": "video",
+   "title": "How to evaluate agents in practice",
+   "channel": "Google Cloud Tech",
+   "minutes": 10.9,
+   "why": "Google Cloud's practical guide to evaluating agents, including trajectories as well as final answers."
+  }
+ ],
+ "ai_3_agents-L17": [
+  {
+   "id": "6bs5b4FltCU",
+   "kind": "video",
+   "title": "How Claude Code Works",
+   "channel": "Claude",
+   "minutes": 2.8,
+   "why": "Anthropic's short explainer of how Claude Code runs its gather-context, act, verify loop."
+  }
+ ],
+ "ai_3_agents-L19": [
+  {
+   "id": "FgxwCaL6UTA",
+   "kind": "video",
+   "title": "Prompt Injection, explained",
+   "channel": "Simon Willison",
+   "minutes": 12.3,
+   "why": "Simon Willison, who named prompt injection, explains the attack and why it is so hard to fix."
+  },
+  {
+   "id": "abw_m-DRi1k",
+   "kind": "video",
+   "title": "The Lethal Trifecta Is Already on Your Laptops  -  Michael Patterson, Coder",
+   "channel": "AI Engineer",
+   "minutes": 20.7,
+   "why": "Conference talk demonstrating the lethal trifecta (private data, untrusted content, exfiltration) on real agents."
+  }
+ ]
+}

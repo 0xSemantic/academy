@@ -3,9 +3,9 @@
   {
    "id": "p3A8sy9ij7Q",
    "kind": "video",
-   "title": "",
-   "channel": "",
-   "minutes": 0,
+   "title": "The 1990 Experiment That Proved We Suffer From \"The Curse of Knowledge\"",
+   "channel": "TheThoughtfulDoodle",
+   "minutes": 3.5,
    "why": "An animated retelling of the 1990 tapping study, the experiment behind the curse of knowledge."
   }
  ],
@@ -13,17 +13,17 @@
   {
    "id": "TQ7pnFeyyT4",
    "kind": "video",
-   "title": "",
-   "channel": "",
-   "minutes": 0,
+   "title": "How to communicate technical knowledge to diverse audiences (without coming across as a know-it-all)",
+   "channel": "MIT Sloan Executive Education",
+   "minutes": 9.4,
    "why": "MIT Sloan on adjusting technical explanations to each audience without talking down to them."
   },
   {
    "id": "pGK2EuLXL7A",
    "kind": "video",
-   "title": "",
-   "channel": "",
-   "minutes": 0,
+   "title": "Explaining Technical Information to Non-Technical People",
+   "channel": "Engineer Man",
+   "minutes": 6.1,
    "why": "An engineer's practical tips for explaining technical work to non-technical people, with analogies."
   }
  ],
@@ -31,17 +31,17 @@
   {
    "id": "elMPIxLYtoc",
    "kind": "video",
-   "title": "",
-   "channel": "",
-   "minutes": 0,
+   "title": "Consultant Explains the Pyramid Principle",
+   "channel": "Analyst Academy",
+   "minutes": 5.6,
    "why": "A former consultant shows the Pyramid Principle: lead with the answer, then the supporting points."
   },
   {
    "id": "0JVV1H_uD_M",
    "kind": "video",
-   "title": "",
-   "channel": "",
-   "minutes": 0,
+   "title": "SCQA: Situation, Complication, Question, Answer - A Consulting Problem Solving Framework",
+   "channel": "StrategyU",
+   "minutes": 5.0,
    "why": "A short walkthrough of SCQA (situation, complication, question, answer) for opening a talk."
   }
  ],
@@ -49,9 +49,9 @@
   {
    "id": "d812a7qG9Kw",
    "kind": "video",
-   "title": "",
-   "channel": "",
-   "minutes": 0,
+   "title": "How to Practice a Speech or Presentation",
+   "channel": "Alexander Lyon Communication Coach",
+   "minutes": 7.3,
    "why": "A communication coach's step-by-step method for rehearsing a talk, matching the lesson's rehearsal plan."
   }
  ],
@@ -59,9 +59,9 @@
   {
    "id": "xNW84FUe0ZA",
    "kind": "video",
-   "title": "",
-   "channel": "",
-   "minutes": 0,
+   "title": "The Assertion-Evidence Structure for PowerPoint Slide Design",
+   "channel": "Robert Yale",
+   "minutes": 22.3,
    "why": "Shows how to turn topic-title slides into assertion headlines backed by visual evidence."
   }
  ],
@@ -69,9 +69,9 @@
   {
    "id": "7o_PgOQWqdY",
    "kind": "video",
-   "title": "",
-   "channel": "",
-   "minutes": 0,
+   "title": "What is the C4 model?",
+   "channel": "IcePanel",
+   "minutes": 4.1,
    "why": "A four-minute visual tour of the C4 model's context, container, component and code levels."
   }
  ],
@@ -79,17 +79,17 @@
   {
    "id": "OXcLwlZOE1s",
    "kind": "video",
-   "title": "",
-   "channel": "",
-   "minutes": 0,
+   "title": "Demand to Understand: How Plain Language Makes Life Simpler | Deborah Bosley | TEDxCharlotte",
+   "channel": "TEDx Talks",
+   "minutes": 19.1,
    "why": "A plain language expert's TEDx talk on why clear writing gets read and acted on."
   },
   {
    "id": "3XXXr0eLnIk",
    "kind": "video",
-   "title": "",
-   "channel": "",
-   "minutes": 0,
+   "title": "Bottom Line Up Front: Adopt This Technique from The Military (How to Write)",
+   "channel": "ScaleMath",
+   "minutes": 9.8,
    "why": "Explains bottom line up front (BLUF) with before and after examples of real messages."
   }
  ],
@@ -97,17 +97,17 @@
   {
    "id": "qC1OYK5oqDo",
    "kind": "video",
-   "title": "",
-   "channel": "",
-   "minutes": 0,
+   "title": "DjangoCon 2020 | What You Need to Know About Your Documentation - Daniele Procida",
+   "channel": "DjangoCon Europe",
+   "minutes": 21.8,
    "why": "Daniele Procida, creator of Diataxis, explains the four kinds of documentation in a conference talk."
   },
   {
    "id": "E6NO0rgFub4",
    "kind": "video",
-   "title": "",
-   "channel": "",
-   "minutes": 0,
+   "title": "How To Write a USEFUL README On Github",
+   "channel": "Learn Fast Make Things",
+   "minutes": 8.4,
    "why": "A walkthrough of the sections a useful GitHub README needs, from description to quickstart."
   }
  ],
@@ -115,9 +115,9 @@
   {
    "id": "Cxl_3ANnE0A",
    "kind": "video",
-   "title": "",
-   "channel": "",
-   "minutes": 0,
+   "title": "Stephen Lead - how to give a kick-ass demo",
+   "channel": "Ignite Sydney",
+   "minutes": 5.3,
    "why": "A five-minute Ignite talk on running a demo that works, including what to prepare in case it breaks."
   }
  ],
@@ -125,17 +125,17 @@
   {
    "id": "3AUg3fwAleg",
    "kind": "video",
-   "title": "",
-   "channel": "",
-   "minutes": 0,
+   "title": "How To Record Voice Overs - Full Start to Finish Process",
+   "channel": "Philip Lemoine",
+   "minutes": 11.4,
    "why": "The full voice recording process from room and mic placement to editing, on modest gear."
   },
   {
    "id": "xoe9ZOzlfnQ",
    "kind": "video",
-   "title": "",
-   "channel": "",
-   "minutes": 0,
+   "title": "How to Use OBS Studio to Record Screen (Beginner Tutorial)",
+   "channel": "Kevin Stratvert",
+   "minutes": 11.7,
    "why": "Kevin Stratvert's beginner walkthrough of screen recording with OBS Studio."
   }
  ],
@@ -143,9 +143,9 @@
   {
    "id": "_okcPC9YucA",
    "kind": "video",
-   "title": "",
-   "channel": "",
-   "minutes": 0,
+   "title": "Bias Towards Async Communication - Handbook Learning Session",
+   "channel": "GitLab Unfiltered",
+   "minutes": 19.2,
    "why": "GitLab, an all-remote company, explains its bias towards async communication from its own handbook."
   }
  ],
@@ -153,17 +153,17 @@
   {
    "id": "hSeAGSPDG4w",
    "kind": "video",
-   "title": "",
-   "channel": "",
-   "minutes": 0,
+   "title": "Answering Tough Questions",
+   "channel": "Stanford Graduate School of Business",
+   "minutes": 11.0,
    "why": "Stanford GSB session on answering tough questions calmly: listen, rephrase, answer, bridge."
   },
   {
    "id": "K93fMnFKwfI",
    "kind": "video",
-   "title": "",
-   "channel": "",
-   "minutes": 0,
+   "title": "The science of stage fright (and how to overcome it) - Mikael Cho",
+   "channel": "TED-Ed",
+   "minutes": 4.1,
    "why": "TED-Ed explains the science of stage fright and practical ways to manage nerves."
   }
  ],
@@ -171,17 +171,17 @@
   {
    "id": "bgHL41e7vgI",
    "kind": "video",
-   "title": "",
-   "channel": "",
-   "minutes": 0,
+   "title": "What Is A Design Doc In Software Engineering? (full example)",
+   "channel": "Clément Mihailescu",
+   "minutes": 16.1,
    "why": "A full design doc example walked through section by section by a former Google engineer."
   },
   {
    "id": "6H6zfCNeqek",
    "kind": "video",
-   "title": "",
-   "channel": "",
-   "minutes": 0,
+   "title": "Architecture Decision Records (ADR) as a LOG that answers \"WHY?\"",
+   "channel": "CodeOpinion",
+   "minutes": 10.3,
    "why": "Explains architecture decision records as a log that answers why a choice was made."
   }
  ],
@@ -189,17 +189,17 @@
   {
    "id": "Fv0nwb1Qn6A",
    "kind": "video",
-   "title": "",
-   "channel": "",
-   "minutes": 0,
+   "title": "Blameless Postmortem Culture In Software Engineering",
+   "channel": "Clément Mihailescu",
+   "minutes": 9.4,
    "why": "Explains blameless postmortem culture and what a good incident write-up contains."
   },
   {
    "id": "qgHWzQ2zcqQ",
    "kind": "video",
-   "title": "",
-   "channel": "",
-   "minutes": 0,
+   "title": "Postmortem Culture at Google | Ramon Medrano Llamas | Conf42 SRE 2022",
+   "channel": "Conf42",
+   "minutes": 23.2,
    "why": "A Google SRE describes how Google writes and learns from postmortems."
   }
  ],
@@ -207,9 +207,9 @@
   {
    "id": "YODPgBadj80",
    "kind": "video",
-   "title": "",
-   "channel": "",
-   "minutes": 0,
+   "title": "How to write technical blog posts - talk by Quincy Larson",
+   "channel": "freeCodeCamp Talks",
+   "minutes": 16.0,
    "why": "freeCodeCamp founder Quincy Larson on writing technical blog posts people read and share."
   }
  ],
@@ -217,9 +217,9 @@
   {
    "id": "Fzi4T94QCjw",
    "kind": "video",
-   "title": "",
-   "channel": "",
-   "minutes": 0,
+   "title": "5 Rules for Communicating Effectively with Executives",
+   "channel": "Dr. Grace Lee",
+   "minutes": 10.4,
    "why": "Five rules for communicating with executives: lead with the point, be brief, bring a clear ask."
   }
  ],
@@ -227,17 +227,17 @@
   {
    "id": "N0g3QoCuqH4",
    "kind": "video",
-   "title": "",
-   "channel": "",
-   "minutes": 0,
+   "title": "How to Write a Successful Conference Abstract",
+   "channel": "Confluent, an IBM Company",
+   "minutes": 7.7,
    "why": "Confluent's guide to writing a conference abstract that program committees accept."
   },
   {
    "id": "6OcwnDd8UfE",
    "kind": "video",
-   "title": "",
-   "channel": "",
-   "minutes": 0,
+   "title": "A lightning talk about giving a lightning talk",
+   "channel": "Alison de Kruiff",
+   "minutes": 3.3,
    "why": "A lightning talk about giving lightning talks: the short-format structure shown in practice."
   }
  ],
@@ -245,17 +245,17 @@
   {
    "id": "KYFZOg_L7Z0",
    "kind": "video",
-   "title": "",
-   "channel": "",
-   "minutes": 0,
+   "title": "How to Use UTM Parameters to Track Your Marketing: A Beginner’s Guide",
+   "channel": "Social Media Examiner",
+   "minutes": 9.3,
    "why": "A beginner's guide to UTM parameters for tracking which talk, post or link drove each visit."
   },
   {
    "id": "URub9JhR0Ak",
    "kind": "video",
-   "title": "",
-   "channel": "",
-   "minutes": 0,
+   "title": "What Is Net Promoter Score (NPS)?",
+   "channel": "TemkinGroup",
+   "minutes": 3.8,
    "why": "A short explainer of Net Promoter Score and how it is calculated."
   }
  ]

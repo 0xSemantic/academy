@@ -1,0 +1,258 @@
+{
+ "ai_2_llm_apps-L01": [
+  {
+   "id": "H7LZb20-fUY",
+   "kind": "video",
+   "title": "Claude API Crash Course #1 - Introduction & Setup",
+   "channel": "Net Ninja",
+   "minutes": 9.2,
+   "why": "Short setup walkthrough: getting an API key, installing the SDK and making a first call to a hosted model."
+  }
+ ],
+ "ai_2_llm_apps-L02": [
+  {
+   "id": "ba_vrnfalYE",
+   "kind": "video",
+   "title": "Claude API Crash Course #2 - Sending a Message",
+   "channel": "Net Ninja",
+   "minutes": 9.7,
+   "why": "Live demo of sending messages through the Anthropic SDK and reading the response object."
+  }
+ ],
+ "ai_2_llm_apps-L03": [
+  {
+   "id": "2YCaBqP8muw",
+   "kind": "video",
+   "title": "Lesson 7: Effective prompting techniques (Deep Dive) | AI Fluency: Framework & Foundations Course",
+   "channel": "Anthropic",
+   "minutes": 11.9,
+   "why": "Anthropic's own deep dive on practical prompting techniques: context, examples, structure and iteration."
+  },
+  {
+   "id": "ysPbXH0LpIE",
+   "kind": "video",
+   "title": "Prompting 101 | Code w/ Claude",
+   "channel": "Anthropic",
+   "minutes": 24.9,
+   "why": "Anthropic engineers improve a real prompt step by step, showing how role, context and examples change output."
+  }
+ ],
+ "ai_2_llm_apps-L04": [
+  {
+   "id": "nKSk_TiR8YA",
+   "kind": "video",
+   "title": "Most devs don't understand how LLM tokens work",
+   "channel": "Matt Pocock",
+   "minutes": 10.9,
+   "why": "Shows how text really splits into tokens and why that drives context limits and cost."
+  }
+ ],
+ "ai_2_llm_apps-L05": [
+  {
+   "id": "xpvFinvqRCA",
+   "kind": "video",
+   "title": "Structured Output from LLMs: Grammars, Regex, and State Machines",
+   "channel": "Efficient NLP",
+   "minutes": 17.3,
+   "why": "Explains how structured output is enforced under the hood with grammars and constrained decoding."
+  }
+ ],
+ "ai_2_llm_apps-L06": [
+  {
+   "id": "h8gMhXYAv1k",
+   "kind": "video",
+   "title": "What is Tool Calling? Connecting LLMs to Your Data",
+   "channel": "IBM Technology",
+   "minutes": 4.9,
+   "why": "Five-minute whiteboard of the tool-calling loop: the model asks, your code runs the tool, the result goes back."
+  }
+ ],
+ "ai_2_llm_apps-L07": [
+  {
+   "id": "X_DdIXrmWOo",
+   "kind": "video",
+   "title": "Server-Sent Events vs WebSockets | System Design",
+   "channel": "System Design School",
+   "minutes": 5.7,
+   "why": "Compares server-sent events with WebSockets and shows why SSE fits one-way token streaming."
+  }
+ ],
+ "ai_2_llm_apps-L08": [
+  {
+   "id": "T-D1OfcDW1M",
+   "kind": "video",
+   "title": "What is Retrieval-Augmented Generation (RAG)?",
+   "channel": "IBM Technology",
+   "minutes": 6.6,
+   "why": "The widely used 6-minute explainer of why retrieval-augmented generation grounds answers in fresh data."
+  },
+  {
+   "id": "ZTOtxiWb2bE",
+   "kind": "video",
+   "title": "Chunking Strategies Explained",
+   "channel": "Redis",
+   "minutes": 8.4,
+   "why": "Walks through fixed, recursive and semantic chunking and the trade-offs of chunk size and overlap."
+  }
+ ],
+ "ai_2_llm_apps-L09": [
+  {
+   "id": "OATCgQtNX2o",
+   "kind": "video",
+   "title": "Text embeddings & semantic search",
+   "channel": "Hugging Face",
+   "minutes": 3.5,
+   "why": "Hugging Face's short demo of turning text into embeddings and ranking documents by similarity."
+  }
+ ],
+ "ai_2_llm_apps-L10": [
+  {
+   "id": "gl1r1XV0SLw",
+   "kind": "video",
+   "title": "What is a Vector Database? Powering Semantic Search & AI Applications",
+   "channel": "IBM Technology",
+   "minutes": 9.8,
+   "why": "Explains what a vector database stores and how it serves similarity search for AI apps."
+  },
+  {
+   "id": "77QH0Y2PYKg",
+   "kind": "video",
+   "title": "Vector Database Search - Hierarchical Navigable Small Worlds (HNSW) Explained",
+   "channel": "DataMListic",
+   "minutes": 8.0,
+   "why": "Animated explanation of the HNSW graph index that pgvector and FAISS use for fast approximate search."
+  }
+ ],
+ "ai_2_llm_apps-L11": [
+  {
+   "id": "r0Dciuq0knU",
+   "kind": "video",
+   "title": "Top 3 RAG Retrieval Strategies: Sparse, Dense, & Hybrid Explained",
+   "channel": "IBM Technology",
+   "minutes": 8.5,
+   "why": "Compares sparse (BM25), dense and hybrid retrieval and when each wins."
+  },
+  {
+   "id": "lD3_VF5bmWg",
+   "kind": "video",
+   "title": "BM25 Algorithm and Hybrid Search: AI Explained",
+   "channel": "Tejas Kumar",
+   "minutes": 9.8,
+   "why": "Breaks down the BM25 scoring formula and how it combines with vector search in hybrid retrieval."
+  }
+ ],
+ "ai_2_llm_apps-L12": [
+  {
+   "id": "R5MPqm0V6aQ",
+   "kind": "video",
+   "title": "RAG Reranking Explained: How To Improve RAG Results",
+   "channel": "pixegami",
+   "minutes": 14.4,
+   "why": "Shows a reranking stage added to a RAG pipeline and the quality difference it makes."
+  }
+ ],
+ "ai_2_llm_apps-L13": [
+  {
+   "id": "BBPQYtR7oUk",
+   "kind": "video",
+   "title": "Context engineering explained: What every AI developer should know",
+   "channel": "Google Cloud Tech",
+   "minutes": 10.1,
+   "why": "Google Cloud's overview of context engineering: deciding what goes into the window for each call."
+  },
+  {
+   "id": "vD0E3EUb8-8",
+   "kind": "video",
+   "title": "Context Engineering vs. Prompt Engineering: Smarter AI with RAG & Agents",
+   "channel": "IBM Technology",
+   "minutes": 7.9,
+   "why": "Contrasts prompt engineering with context engineering across RAG and agents."
+  }
+ ],
+ "ai_2_llm_apps-L14": [
+  {
+   "id": "u57EnkQaUTY",
+   "kind": "video",
+   "title": "What is Prompt Caching? Optimize LLM Latency with AI Transformers",
+   "channel": "IBM Technology",
+   "minutes": 9.1,
+   "why": "Explains how prompt caching reuses a repeated prefix to cut latency and cost."
+  },
+  {
+   "id": "AtVTT_s8AGc",
+   "kind": "video",
+   "title": "What is a semantic cache?",
+   "channel": "Redis",
+   "minutes": 2.7,
+   "why": "Under-three-minute explanation of a semantic cache that matches similar, not identical, questions."
+  }
+ ],
+ "ai_2_llm_apps-L15": [
+  {
+   "id": "YXkOdWBwqaA",
+   "kind": "video",
+   "title": "Rate Limiter System Design: Token Bucket, Leaky Bucket, Scaling",
+   "channel": "ByteByteGo",
+   "minutes": 7.8,
+   "why": "Animated token bucket and leaky bucket rate limiters, the server side of the 429s your client must back off from."
+  }
+ ],
+ "ai_2_llm_apps-L16": [
+  {
+   "id": "cfqtFvWOfg0",
+   "kind": "video",
+   "title": "Why Large Language Models Hallucinate",
+   "channel": "IBM Technology",
+   "minutes": 9.6,
+   "why": "Covers the causes of hallucination and practical mitigations such as grounding and verification."
+  }
+ ],
+ "ai_2_llm_apps-L17": [
+  {
+   "id": "J51oZYcNvP8",
+   "kind": "video",
+   "title": "What is Multimodal AI? How LLMs Process Text, Images, and More",
+   "channel": "IBM Technology",
+   "minutes": 9.2,
+   "why": "Explains how multimodal LLMs take images, documents and audio as input alongside text."
+  }
+ ],
+ "ai_2_llm_apps-L18": [
+  {
+   "id": "e8k6TynqGFs",
+   "kind": "video",
+   "title": "Multi-tenant Architecture for SaaS",
+   "channel": "CodeOpinion",
+   "minutes": 11.1,
+   "why": "Clear walkthrough of multi-tenant SaaS design: tenant isolation, shared versus separate data stores."
+  }
+ ],
+ "ai_2_llm_apps-L19": [
+  {
+   "id": "oYJD_fE8a1U",
+   "kind": "video",
+   "title": "Everything You Need to Know About LLMs and Data Privacy in 6 Minutes",
+   "channel": "Johannes Jolkkonen",
+   "minutes": 6.0,
+   "why": "A six-minute overview of what happens to data sent to LLM APIs and how to handle privacy and PII."
+  }
+ ],
+ "ai_2_llm_apps-L20": [
+  {
+   "id": "trfUBIDeI1Y",
+   "kind": "video",
+   "title": "LLM as a Judge: Scaling AI Evaluation Strategies",
+   "channel": "IBM Technology",
+   "minutes": 6.1,
+   "why": "Explains LLM-as-a-judge evaluation, its strengths and its pitfalls."
+  },
+  {
+   "id": "2E8iTvGo9Hs",
+   "kind": "video",
+   "title": "10 min Walkthrough of Langfuse - Open Source LLM Observability, Evaluation, and Prompt Management",
+   "channel": "Langfuse",
+   "minutes": 10.2,
+   "why": "Ten-minute walkthrough of an open-source tracing and evaluation tool on a real LLM app."
+  }
+ ]
+}

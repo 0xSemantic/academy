@@ -1,0 +1,220 @@
+{
+ "career_strategy-L02": [
+  {
+   "id": "NmBW49OBeBU",
+   "kind": "video",
+   "title": "AI Engineer vs. Machine Learning Engineer: What’s the Real Difference? Pay, Job Market, Skills",
+   "channel": "Marina Wyss - AI & Machine Learning",
+   "minutes": 8.7,
+   "why": "Compares AI engineer and ML engineer roles on daily work, skills and job market, to help choose a direction."
+  }
+ ],
+ "career_strategy-L03": [
+  {
+   "id": "cVf38y07cfk",
+   "kind": "video",
+   "title": "Spaced repetition in learning theory",
+   "channel": "Osmosis from Elsevier",
+   "minutes": 4.5,
+   "why": "A short, animated explanation of why spaced practice beats cramming, the learning rule behind the roadmap."
+  }
+ ],
+ "career_strategy-L04": [
+  {
+   "id": "tr4saJGic4o",
+   "kind": "video",
+   "title": "How to Get Hired as a Software Engineer in 2026 (The ONE project rule)",
+   "channel": "Phillip Choi",
+   "minutes": 7.2,
+   "why": "Argues for one deep, finished project over many tutorials, matching the lesson's portfolio advice."
+  }
+ ],
+ "career_strategy-L05": [
+  {
+   "id": "DksA_vF84JA",
+   "kind": "video",
+   "title": "A Guide to Applicant Tracking Systems | Resume Tips | Indeed Career Tips",
+   "channel": "Indeed",
+   "minutes": 6.6,
+   "why": "Indeed explains what applicant tracking systems do with a resume and how to format for them."
+  },
+  {
+   "id": "nUlomY7RsIg",
+   "kind": "video",
+   "title": "\"Beat the ATS\"? They Lied | Ex-Google Recruiter Reveals the Resume Truth",
+   "channel": "Farah Sharghi",
+   "minutes": 22.9,
+   "why": "An ex-Google recruiter separates ATS myths from how recruiters actually search and read resumes."
+  }
+ ],
+ "career_strategy-L06": [
+  {
+   "id": "BYUy1yvjHxE",
+   "kind": "video",
+   "title": "Create Your Resume for Google: Tips and Advice",
+   "channel": "Life at Google",
+   "minutes": 8.8,
+   "why": "Google's own recruiters on resumes, including the accomplished X, measured by Y, by doing Z bullet format."
+  }
+ ],
+ "career_strategy-L08": [
+  {
+   "id": "Tlwk9VdZdmc",
+   "kind": "video",
+   "title": "Contagious Interview: Inside North Korea’s Fake Job Scam and Malware Campaign",
+   "channel": "APTverse",
+   "minutes": 11.9,
+   "why": "A breakdown of the Contagious Interview campaign, where fake job interviews deliver malware to developers."
+  },
+  {
+   "id": "X_bzzYflscA",
+   "kind": "video",
+   "title": "How a ‘recruiter' used a fake job interview to rip off an applicant | NBC4 Washington",
+   "channel": "NBC4 Washington",
+   "minutes": 4.9,
+   "why": "A news report on how a fake recruiter used a fake interview to steal from an applicant."
+  }
+ ],
+ "career_strategy-L10": [
+  {
+   "id": "rW-Ui6j60AM",
+   "kind": "video",
+   "title": "Tom Friel: How to Network",
+   "channel": "Stanford Graduate School of Business",
+   "minutes": 4.5,
+   "why": "Stanford GSB's short talk on networking as genuine relationship building rather than asking for favours."
+  }
+ ],
+ "career_strategy-L11": [
+  {
+   "id": "niOj6Ag_x1U",
+   "kind": "video",
+   "title": "How to ACE your Tech Recruiter Phone Screen Interview (What is a phone screen?)",
+   "channel": "Mika Kim",
+   "minutes": 14.9,
+   "why": "What a tech recruiter phone screen covers and how to prepare for it."
+  },
+  {
+   "id": "XNAIDss2Slc",
+   "kind": "video",
+   "title": "Ex-Google Recruiter Explains: How to Answer “Tell Me About Yourself” (Step-by-Step)",
+   "channel": "Farah Sharghi",
+   "minutes": 8.9,
+   "why": "An ex-Google recruiter builds a 'tell me about yourself' answer step by step, the core of your pitch."
+  }
+ ],
+ "career_strategy-L12": [
+  {
+   "id": "UQrTMxouDUY",
+   "kind": "video",
+   "title": "STAR Method - How to Ace Your Amazon Interview",
+   "channel": "Inside Amazon",
+   "minutes": 6.0,
+   "why": "Amazon's own recruiters explain the STAR method they expect in behavioural interviews."
+  }
+ ],
+ "career_strategy-L13": [
+  {
+   "id": "Q4C3ZRJLnac",
+   "kind": "video",
+   "title": "How to Solve ANY Coding Interview Question in 6 Steps",
+   "channel": "Anthony D. Mays",
+   "minutes": 12.6,
+   "why": "A six-step method for coding interviews: clarify, brute force, optimise, code, test, while thinking aloud."
+  },
+  {
+   "id": "1t1_a1BZ04o",
+   "kind": "video",
+   "title": "How to NOT Fail a Technical Interview",
+   "channel": "Fireship",
+   "minutes": 8.4,
+   "why": "Fireship's fast overview of what interviewers look for in a technical interview."
+  }
+ ],
+ "career_strategy-L14": [
+  {
+   "id": "i7twT3x5yv8",
+   "kind": "video",
+   "title": "System Design Interview: A Step-By-Step Guide",
+   "channel": "ByteByteGo",
+   "minutes": 9.9,
+   "why": "ByteByteGo's step-by-step framework for a system design interview."
+  },
+  {
+   "id": "UC5xf8FbdJc",
+   "kind": "video",
+   "title": "Back-Of-The-Envelope Estimation / Capacity Planning",
+   "channel": "ByteByteGo",
+   "minutes": 8.5,
+   "why": "ByteByteGo walks through back-of-the-envelope estimation for QPS and storage."
+  }
+ ],
+ "career_strategy-L15": [
+  {
+   "id": "YrrW-pVMDEU",
+   "kind": "video",
+   "title": "How to Prepare for a Product/Technical Take Home Interview",
+   "channel": "Aced (formerly Exponent)",
+   "minutes": 4.5,
+   "why": "Exponent's short guide to scoping and presenting a take-home assignment."
+  }
+ ],
+ "career_strategy-L16": [
+  {
+   "id": "B8mQvdYodS8",
+   "kind": "video",
+   "title": "How to Follow Up After a Job Interview",
+   "channel": "Harvard Business Review",
+   "minutes": 6.9,
+   "why": "Harvard Business Review on how and when to follow up after an interview."
+  }
+ ],
+ "career_strategy-L17": [
+  {
+   "id": "u9BoG1n1948",
+   "kind": "video",
+   "title": "Tips for negotiating your salary (from an ex-FAANG recruiter)",
+   "channel": "mayuko",
+   "minutes": 12.2,
+   "why": "Salary negotiation tips from an ex-FAANG recruiter, covering base, equity and how to respond to an offer."
+  },
+  {
+   "id": "FSyABLfStXE",
+   "kind": "video",
+   "title": "Alternatives and BATNA in Interest Based Negotiation - Noam Ebner",
+   "channel": "Noam Ebner: Negotiation, Conflict Resolution & ADR",
+   "minutes": 5.8,
+   "why": "A negotiation lecturer explains BATNA, your best alternative and walk-away point."
+  }
+ ],
+ "career_strategy-L18": [
+  {
+   "id": "j4nZR7p4_ZE",
+   "kind": "video",
+   "title": "Employer of Record: What Are They? Why Do You Need One?",
+   "channel": "Running Remote",
+   "minutes": 16.1,
+   "why": "Explains what an employer of record is and how it lets a company employ you in another country."
+  }
+ ],
+ "career_strategy-L19": [
+  {
+   "id": "KcTI98JWLwE",
+   "kind": "video",
+   "title": "Starting a New Job? Here's a 90-Day Plan from Harvard",
+   "channel": "Jeff Su",
+   "minutes": 8.0,
+   "why": "Jeff Su's 90-day plan for a new job based on Harvard's The First 90 Days."
+  }
+ ],
+ "career_strategy-L20": [
+  {
+   "id": "mea5HZHekpw",
+   "kind": "video",
+   "title": "The Software Engineering Ladder Explained",
+   "channel": "Namanh Kapur",
+   "minutes": 10.7,
+   "why": "Explains the software engineering career ladder and what changes from senior to staff."
+  }
+ ]
+}

@@ -1,18 +1,210 @@
 {
-"pm_5_web3_niche-L02": [{"id":"k9HYC0EJU6E","kind":"video","title":"What is DEFI? Decentralized Finance Explained","channel":"Finematics","minutes":12.4,"why":"A clear animated map of the DeFi landscape, the terrain you would be securing if you choose the Web3 security lane."}],
-"pm_5_web3_niche-L03": [{"id":"mQQFgWbSXyg","kind":"video","title":"Ethernaut CTF Walkthrough with Foundry 2025 | Level 1: Fallback Solution","channel":"JohnnyTime","minutes":12.1,"why":"Shows a full Ethernaut level solved with Foundry, the kind of practice proof the lesson describes."},{"id":"6a_erix_tb0","kind":"video","title":"What is Learn in Public ? [ EXPLAINED ]","channel":"Neeraj Walia","minutes":4.3,"why":"A quick explainer of the learn-in-public habit of sharing notes and progress as you study."}],
-"pm_5_web3_niche-L04": [{"id":"WldXhauP024","kind":"video","title":"Getting started with open source contributions for beginners","channel":"GitHub","minutes":5.5,"why":"GitHub's own guide to finding a project, reading CONTRIBUTING.md and picking a first issue."},{"id":"nCKdihvneS0","kind":"video","title":"How to create a pull request in 4 min | GitHub for Beginners","channel":"GitHub","minutes":3.7,"why":"A screen demo of the fork, branch and pull request flow for that first merged PR."}],
-"pm_5_web3_niche-L05": [{"id":"LY8_35a_DEA","kind":"video","title":"XZ Exploit - Computerphile","channel":"Computerphile","minutes":14.7,"why":"Explains how the xz utils backdoor exploited maintainer trust, the cautionary case in the lesson."}],
-"pm_5_web3_niche-L06": [{"id":"YODPgBadj80","kind":"video","title":"How to write technical blog posts - talk by Quincy Larson","channel":"freeCodeCamp Talks","minutes":16.0,"why":"freeCodeCamp's founder on structuring technical write-ups that readers trust and share."}],
-"pm_5_web3_niche-L07": [{"id":"Fv0nwb1Qn6A","kind":"video","title":"Blameless Postmortem Culture In Software Engineering","channel":"Clément Mihailescu","minutes":9.4,"why":"Explains why blameless post-mortems focus on systems and root causes rather than people."}],
-"pm_5_web3_niche-L08": [{"id":"vMWjol6xHJ0","kind":"video","title":"Farcaster: Introduction","channel":"Farcaster","minutes":5.0,"why":"The official introduction to Farcaster and its channels, one of the platforms covered in the lesson."}],
-"pm_5_web3_niche-L09": [{"id":"Y4zG8dmWe7M","kind":"video","title":"Complete Audit Competitions Guide & Strategies: Cantina, Code4rena, Sherlock & More","channel":"JohnnyTime","minutes":15.0,"why":"Compares the main contest platforms and how judging, duplicates and severity work in practice."}],
-"pm_5_web3_niche-L11": [{"id":"_jdYmZ_25IQ","kind":"video","title":"How to Read a Hugging Face Model Card in 5 Minutes","channel":"Ryan Builds","minutes":5.0,"why":"Walks through the sections of a real model card on the Hub."},{"id":"kDY4TodQwbg","kind":"video","title":"What are Large Language Model (LLM) Benchmarks?","channel":"IBM Technology","minutes":6.4,"why":"A whiteboard view of how benchmarks work and their limits, background for reproducible evals."}],
-"pm_5_web3_niche-L12": [{"id":"hEHv-dE4xl8","kind":"video","title":"How Can $1 Turn Into $27? QUADRATIC FUNDING Explained","channel":"Finematics","minutes":10.5,"why":"Animated walkthrough of the quadratic funding maths and why Sybil resistance matters."},{"id":"0ohJHgWNC2Q","kind":"video","title":"3. Retroactive Public Goods Funding: 2 Years In","channel":"Funding the Commons","minutes":16.8,"why":"A conference talk on what retro funding rounds have learned in practice."}],
-"pm_5_web3_niche-L13": [{"id":"KHm0uUPqmVE","kind":"video","title":"What is a DAO in Crypto? (Decentralized Autonomous Organization)","channel":"Whiteboard Crypto","minutes":8.4,"why":"A visual primer on how DAOs, proposals and token voting work before you join a forum."}],
-"pm_5_web3_niche-L14": [{"id":"N0g3QoCuqH4","kind":"video","title":"How to Write a Successful Conference Abstract","channel":"Confluent","minutes":7.7,"why":"Practical advice from a conference organiser on writing a CFP abstract that gets accepted."},{"id":"DizrlqWIEWs","kind":"video","title":"How to win a hackathon (tips from a 7x winner & organizer!)","channel":"Sophia Sharif","minutes":8.2,"why":"Concrete tips on scoping, demoing and presenting at a hackathon."}],
-"pm_5_web3_niche-L15": [{"id":"YFaqng3YESE","kind":"video","title":"What is a Rug Pull in Crypto? (Meaning + 3 Examples)","channel":"Whiteboard Crypto","minutes":8.1,"why":"Explains rug pull types with real examples so you can recognise them."}],
-"pm_5_web3_niche-L16": [{"id":"oQhn2MkCyK4","kind":"video","title":"FTC Disclosures 101 for Social Media Influencers & Creators","channel":"Justin Moore","minutes":4.9,"why":"A short summary of the FTC's clear and conspicuous disclosure rules for paid posts."}],
-"pm_5_web3_niche-L19": [{"id":"aOqhQvWhUG0","kind":"video","title":"What is a smart contract audit? How to prepare for a smart contract audit?","channel":"Cyfrin Audits","minutes":6.3,"why":"An audit firm explains what a private audit covers and what clients must prepare, useful for scoping."},{"id":"RAbSvx_WkXo","kind":"video","title":"How To Price a Solo Smart Contract Audit /w Pashov","channel":"JohnnyTime","minutes":3.9,"why":"A well-known solo auditor explains how he prices private audits by code size and complexity."}],
-"pm_5_web3_niche-L20": [{"id":"smjGAcyqDnk","kind":"video","title":"How to Avoid Burnout | Dr. Cal Newport & Dr. Andrew Huberman","channel":"Huberman Lab Clips","minutes":11.5,"why":"Cal Newport on sustainable cadence and avoiding burnout, the risk the lesson's 12-month system guards against."}]
+ "pm_5_web3_niche-L02": [
+  {
+   "id": "k9HYC0EJU6E",
+   "kind": "video",
+   "title": "What is DEFI? Decentralized Finance Explained (Ethereum, MakerDAO, Compound, Uniswap, Kyber)",
+   "channel": "Finematics",
+   "minutes": 12.4,
+   "why": "A clear animated map of the DeFi landscape, the terrain you would be securing if you choose the Web3 security lane."
+  }
+ ],
+ "pm_5_web3_niche-L03": [
+  {
+   "id": "mQQFgWbSXyg",
+   "kind": "video",
+   "title": "Ethernaut CTF Walkthrough with Foundry 2025 | Level 1: Fallback Solution",
+   "channel": "JohnnyTime",
+   "minutes": 12.1,
+   "why": "Shows a full Ethernaut level solved with Foundry, the kind of practice proof the lesson describes."
+  },
+  {
+   "id": "6a_erix_tb0",
+   "kind": "video",
+   "title": "What is Learn in Public ?  [ EXPLAINED ]",
+   "channel": "Neeraj Walia",
+   "minutes": 4.3,
+   "why": "A quick explainer of the learn-in-public habit of sharing notes and progress as you study."
+  }
+ ],
+ "pm_5_web3_niche-L04": [
+  {
+   "id": "WldXhauP024",
+   "kind": "video",
+   "title": "Getting started with open source contributions for beginners",
+   "channel": "GitHub",
+   "minutes": 5.5,
+   "why": "GitHub's own guide to finding a project, reading CONTRIBUTING.md and picking a first issue."
+  },
+  {
+   "id": "nCKdihvneS0",
+   "kind": "video",
+   "title": "How to create a pull request in 4 min | GitHub for Beginners",
+   "channel": "GitHub",
+   "minutes": 3.7,
+   "why": "A screen demo of the fork, branch and pull request flow for that first merged PR."
+  }
+ ],
+ "pm_5_web3_niche-L05": [
+  {
+   "id": "LY8_35a_DEA",
+   "kind": "video",
+   "title": "XZ Exploit - Computerphile",
+   "channel": "Computerphile",
+   "minutes": 14.7,
+   "why": "Explains how the xz utils backdoor exploited maintainer trust, the cautionary case in the lesson."
+  }
+ ],
+ "pm_5_web3_niche-L06": [
+  {
+   "id": "YODPgBadj80",
+   "kind": "video",
+   "title": "How to write technical blog posts - talk by Quincy Larson",
+   "channel": "freeCodeCamp Talks",
+   "minutes": 16.0,
+   "why": "freeCodeCamp's founder on structuring technical write-ups that readers trust and share."
+  }
+ ],
+ "pm_5_web3_niche-L07": [
+  {
+   "id": "Fv0nwb1Qn6A",
+   "kind": "video",
+   "title": "Blameless Postmortem Culture In Software Engineering",
+   "channel": "Clément Mihailescu",
+   "minutes": 9.4,
+   "why": "Explains why blameless post-mortems focus on systems and root causes rather than people."
+  }
+ ],
+ "pm_5_web3_niche-L08": [
+  {
+   "id": "vMWjol6xHJ0",
+   "kind": "video",
+   "title": "Farcaster:  Introduction",
+   "channel": "Farcaster",
+   "minutes": 5.0,
+   "why": "The official introduction to Farcaster and its channels, one of the platforms covered in the lesson."
+  }
+ ],
+ "pm_5_web3_niche-L09": [
+  {
+   "id": "Y4zG8dmWe7M",
+   "kind": "video",
+   "title": "Complete Audit Competitions Guide & Strategies: Cantina, Code4rena, Sherlock & More",
+   "channel": "JohnnyTime",
+   "minutes": 14.9,
+   "why": "Compares the main contest platforms and how judging, duplicates and severity work in practice."
+  }
+ ],
+ "pm_5_web3_niche-L11": [
+  {
+   "id": "_jdYmZ_25IQ",
+   "kind": "video",
+   "title": "How to Read a Hugging Face Model Card in 5 Minutes",
+   "channel": "Ryan Builds",
+   "minutes": 5.0,
+   "why": "Walks through the sections of a real model card on the Hub."
+  },
+  {
+   "id": "kDY4TodQwbg",
+   "kind": "video",
+   "title": "What are Large Language Model (LLM) Benchmarks?",
+   "channel": "IBM Technology",
+   "minutes": 6.3,
+   "why": "A whiteboard view of how benchmarks work and their limits, background for reproducible evals."
+  }
+ ],
+ "pm_5_web3_niche-L12": [
+  {
+   "id": "hEHv-dE4xl8",
+   "kind": "video",
+   "title": "How Can $1 Turn Into $27? QUADRATIC FUNDING Explained",
+   "channel": "Finematics",
+   "minutes": 10.5,
+   "why": "Animated walkthrough of the quadratic funding maths and why Sybil resistance matters."
+  },
+  {
+   "id": "0ohJHgWNC2Q",
+   "kind": "video",
+   "title": "3. Retroactive Public Goods Funding: 2 Years In",
+   "channel": "Funding the Commons",
+   "minutes": 16.8,
+   "why": "A conference talk on what retro funding rounds have learned in practice."
+  }
+ ],
+ "pm_5_web3_niche-L13": [
+  {
+   "id": "KHm0uUPqmVE",
+   "kind": "video",
+   "title": "What is a DAO in Crypto? (Decentralized Autonomous Organization)",
+   "channel": "Whiteboard Crypto",
+   "minutes": 8.3,
+   "why": "A visual primer on how DAOs, proposals and token voting work before you join a forum."
+  }
+ ],
+ "pm_5_web3_niche-L14": [
+  {
+   "id": "N0g3QoCuqH4",
+   "kind": "video",
+   "title": "How to Write a Successful Conference Abstract",
+   "channel": "Confluent, an IBM Company",
+   "minutes": 7.7,
+   "why": "Practical advice from a conference organiser on writing a CFP abstract that gets accepted."
+  },
+  {
+   "id": "DizrlqWIEWs",
+   "kind": "video",
+   "title": "How to win a hackathon (tips from a 7x winner & organizer!)",
+   "channel": "Sophia Sharif",
+   "minutes": 8.2,
+   "why": "Concrete tips on scoping, demoing and presenting at a hackathon."
+  }
+ ],
+ "pm_5_web3_niche-L15": [
+  {
+   "id": "YFaqng3YESE",
+   "kind": "video",
+   "title": "What is a Rug Pull in Crypto? (Meaning + 3 Examples)",
+   "channel": "Whiteboard Crypto",
+   "minutes": 8.1,
+   "why": "Explains rug pull types with real examples so you can recognise them."
+  }
+ ],
+ "pm_5_web3_niche-L16": [
+  {
+   "id": "oQhn2MkCyK4",
+   "kind": "video",
+   "title": "FTC Disclosures 101 for Social Media Influencers & Creators",
+   "channel": "Justin Moore",
+   "minutes": 4.9,
+   "why": "A short summary of the FTC's clear and conspicuous disclosure rules for paid posts."
+  }
+ ],
+ "pm_5_web3_niche-L19": [
+  {
+   "id": "aOqhQvWhUG0",
+   "kind": "video",
+   "title": "What is a smart contract audit? How to prepare for a smart contract audit?",
+   "channel": "Cyfrin Audits",
+   "minutes": 6.3,
+   "why": "An audit firm explains what a private audit covers and what clients must prepare, useful for scoping."
+  },
+  {
+   "id": "RAbSvx_WkXo",
+   "kind": "video",
+   "title": "How To Price a Solo Smart Contract Audit /w Pashov",
+   "channel": "JohnnyTime",
+   "minutes": 3.9,
+   "why": "A well-known solo auditor explains how he prices private audits by code size and complexity."
+  }
+ ],
+ "pm_5_web3_niche-L20": [
+  {
+   "id": "smjGAcyqDnk",
+   "kind": "video",
+   "title": "How to Avoid Burnout | Dr. Cal Newport & Dr. Andrew Huberman",
+   "channel": "Huberman Lab Clips",
+   "minutes": 11.4,
+   "why": "Cal Newport on sustainable cadence and avoiding burnout, the risk the lesson's 12-month system guards against."
+  }
+ ]
 }

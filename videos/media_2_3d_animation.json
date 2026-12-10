@@ -3,9 +3,9 @@
   {
    "id": "ru0tQRJ4qKs",
    "kind": "video",
-   "title": "",
-   "channel": "",
-   "minutes": null,
+   "title": "CGI Dreamworks Animation Studio Pipeline | CGMeetup",
+   "channel": "CGMeetup",
+   "minutes": 15.7,
    "why": "A real studio (DreamWorks) walks through its pipeline stages, showing how each department hands work to the next."
   }
  ],
@@ -13,9 +13,9 @@
   {
    "id": "i8wO5PEDO1c",
    "kind": "video",
-   "title": "",
-   "channel": "",
-   "minutes": null,
+   "title": "Intro to 3D Navigation in Blender - BLENDER 4.5 BASICS (part 1)",
+   "channel": "CG Cookie - Learn Blender",
+   "minutes": 9.0,
    "why": "A Blender 4.5 walkthrough of viewport navigation and the main editors, so you can follow along on screen."
   }
  ],
@@ -23,9 +23,9 @@
   {
    "id": "cn5BC3Vzcsc",
    "kind": "video",
-   "title": "",
-   "channel": "",
-   "minutes": null,
+   "title": "Understanding Normals in Blender",
+   "channel": "Ryan King Art",
+   "minutes": 4.7,
    "why": "Shows normals on a live mesh, how flipped normals break shading, and how to recalculate them."
   }
  ],
@@ -33,9 +33,9 @@
   {
    "id": "HUjpeqpd53A",
    "kind": "video",
-   "title": "",
-   "channel": "",
-   "minutes": null,
+   "title": "Absolute Beginner’s Guide to Topology in Blender +10 Easy Tips",
+   "channel": "SouthernShotty",
+   "minutes": 9.4,
    "why": "Visual examples of good and bad topology, edge loops and how they behave under subdivision."
   }
  ],
@@ -43,9 +43,9 @@
   {
    "id": "JiQuGealRrs",
    "kind": "video",
-   "title": "",
-   "channel": "",
-   "minutes": null,
+   "title": "Modifiers in Blender - BLENDER 4.5 BASICS (part 14)",
+   "channel": "CG Cookie - Learn Blender",
+   "minutes": 11.1,
    "why": "Demonstrates the Blender 4.5 modifier stack live, including how order changes the result."
   }
  ],
@@ -53,17 +53,17 @@
   {
    "id": "vlR6qAbIlR0",
    "kind": "video",
-   "title": "",
-   "channel": "",
-   "minutes": null,
+   "title": "Orientations and Parenting in Blender - BLENDER 4.5 BASICS (part 5)",
+   "channel": "CG Cookie - Learn Blender",
+   "minutes": 12.6,
    "why": "Shows transform orientations and parent-child relationships in Blender 4.5 on screen."
   },
   {
    "id": "zc8b2Jo7mno",
    "kind": "video",
-   "title": "",
-   "channel": "",
-   "minutes": null,
+   "title": "Euler (gimbal lock) Explained",
+   "channel": "GuerrillaCG",
+   "minutes": 8.1,
    "why": "A classic visual explanation of Euler rotation order and gimbal lock with a physical gimbal model."
   }
  ],
@@ -71,9 +71,9 @@
   {
    "id": "DvbzqSQ28qs",
    "kind": "video",
-   "title": "",
-   "channel": "",
-   "minutes": null,
+   "title": "Blender 4.5 PBR Materials: How to Use Texture Maps for Realistic Renders",
+   "channel": "MK Graphics",
+   "minutes": 15.3,
    "why": "Builds a PBR material in Blender 4.5 from texture maps, wiring base colour, roughness and normal in the node editor."
   }
  ],
@@ -81,9 +81,9 @@
   {
    "id": "XleO7DBm1Us",
    "kind": "video",
-   "title": "",
-   "channel": "",
-   "minutes": null,
+   "title": "Blender 4.0: How to UV Unwrap Anything",
+   "channel": "On Mars 3D",
+   "minutes": 7.6,
    "why": "Blender 4.0 demonstration of seams, unwrapping and checking stretch on several object types."
   }
  ],
@@ -91,17 +91,17 @@
   {
    "id": "JE2Zmy088zc",
    "kind": "video",
-   "title": "",
-   "channel": "",
-   "minutes": null,
+   "title": "How To Easily Bake Textures in Blender (and why)",
+   "channel": "Kenan Proffitt",
+   "minutes": 7.9,
    "why": "Explains why and how to bake textures, with a live bake from procedural material to image."
   },
   {
    "id": "b83ElHqmFO0",
    "kind": "video",
-   "title": "",
-   "channel": "",
-   "minutes": null,
+   "title": "AgX vs Filmic - More Realistic Renders in Blender 4.0 | Bouncing Rays",
+   "channel": "Bouncing Rays",
+   "minutes": 5.7,
    "why": "Side-by-side renders comparing AgX and Filmic view transforms in Blender 4.0, making colour management visible."
   }
  ],
@@ -109,17 +109,17 @@
   {
    "id": "RDbrOpnIY7Q",
    "kind": "video",
-   "title": "",
-   "channel": "",
-   "minutes": null,
+   "title": "Three Point Lighting - Blender 2.80 Fundamentals",
+   "channel": "Blender",
+   "minutes": 6.7,
    "why": "Official Blender Fundamentals video building key, fill and rim lights step by step."
   },
   {
    "id": "QNr7lwhW0h4",
    "kind": "video",
-   "title": "",
-   "channel": "",
-   "minutes": null,
+   "title": "How to Light your Scenes with HDRIs in Blender",
+   "channel": "Ryan King Art",
+   "minutes": 4.0,
    "why": "A short demo of lighting a scene with an HDRI world texture."
   }
  ],
@@ -127,9 +127,9 @@
   {
    "id": "aY04h4ujrlY",
    "kind": "video",
-   "title": "",
-   "channel": "",
-   "minutes": null,
+   "title": "How to Use the Camera in Blender (Tutorial)",
+   "channel": "Ryan King Art",
+   "minutes": 16.5,
    "why": "Covers camera focal length, depth of field and framing in Blender, with live examples."
   }
  ],
@@ -137,9 +137,9 @@
   {
    "id": "uDqjIdI4bF4",
    "kind": "video",
-   "title": "",
-   "channel": "",
-   "minutes": null,
+   "title": "12 Principles of Animation (Official Full Series)",
+   "channel": "AlanBeckerTutorials",
+   "minutes": 24.1,
    "why": "The well-known animated series showing each of the 12 principles in motion."
   }
  ],
@@ -147,9 +147,9 @@
   {
    "id": "sc64wS-gukU",
    "kind": "video",
-   "title": "",
-   "channel": "",
-   "minutes": null,
+   "title": "How to Use the Graph Editor for Beginners (Blender Tutorial)",
+   "channel": "Ryan King Art",
+   "minutes": 18.2,
    "why": "Hands-on tour of the Graph Editor: F-curves, handles, interpolation and easing."
   }
  ],
@@ -157,9 +157,9 @@
   {
    "id": "aVwxzDHniEw",
    "kind": "video",
-   "title": "",
-   "channel": "",
-   "minutes": null,
+   "title": "The Beauty of Bézier Curves",
+   "channel": "Freya Holmér",
+   "minutes": 24.4,
    "why": "Beautifully animated maths of Bezier curves: De Casteljau, control points and derivatives."
   }
  ],
@@ -167,17 +167,17 @@
   {
    "id": "DDeB4tDVCGY",
    "kind": "video",
-   "title": "",
-   "channel": "",
-   "minutes": null,
+   "title": "Rigging for impatient people - Blender Tutorial",
+   "channel": "Joey Carlino",
+   "minutes": 10.0,
    "why": "A fast, clear demo of armatures, bones, parenting with automatic weights and basic constraints."
   },
   {
    "id": "tNW8uCs77MQ",
    "kind": "video",
-   "title": "",
-   "channel": "",
-   "minutes": null,
+   "title": "RIGGING L1-3 :  Solid Weight Painting Workflow",
+   "channel": "CGDive (Blender Rigging Tuts)",
+   "minutes": 13.8,
    "why": "A focused weight painting workflow from a rigging specialist, showing how vertex weights drive deformation."
   }
  ],
@@ -185,17 +185,17 @@
   {
    "id": "SLh3hUIxv1s",
    "kind": "video",
-   "title": "",
-   "channel": "",
-   "minutes": null,
+   "title": "Create a Walk Cycle animation in Blender",
+   "channel": "Pierrick Picaut",
+   "minutes": 19.1,
    "why": "Builds a walk cycle in Blender from contact and passing poses through to a looping cycle."
   },
   {
    "id": "KSRZg7PwgyU",
    "kind": "video",
-   "title": "",
-   "channel": "",
-   "minutes": null,
+   "title": "Why Your Stepped Animation Sucks in Spline",
+   "channel": "Sir Wade Neistadt",
+   "minutes": 9.0,
    "why": "A professional animator explains why stepped blocking breaks in spline and how to plan breakdowns."
   }
  ],
@@ -203,17 +203,17 @@
   {
    "id": "UcYdWmUIssA",
    "kind": "video",
-   "title": "",
-   "channel": "",
-   "minutes": null,
+   "title": "Blender 5.2 Cloth Physics: Complete Beginner Guide",
+   "channel": "Grant Abbitt (Gabbitt)",
+   "minutes": 10.5,
    "why": "Recent beginner guide to cloth physics: pinning, collision and settings."
   },
   {
    "id": "e3mhJXuveFo",
    "kind": "video",
-   "title": "",
-   "channel": "",
-   "minutes": null,
+   "title": "Learn Blender's NEW Water Physics in 6 minutes! (Blender 2.9+)",
+   "channel": "3D Tinkerer",
+   "minutes": 6.3,
    "why": "A short demo of Mantaflow liquid simulation: domain, flow, resolution and baking."
   }
  ],
@@ -221,17 +221,17 @@
   {
    "id": "Enggo_nqDHs",
    "kind": "video",
-   "title": "",
-   "channel": "",
-   "minutes": null,
+   "title": "Eevee Vs Eevee NEXT Vs Cycles: An In-Depth Comparison",
+   "channel": "The Blenderender",
+   "minutes": 3.7,
    "why": "Quick side-by-side comparison of Eevee, Eevee Next and Cycles on the same scenes."
   },
   {
    "id": "kIW648Cfo18",
    "kind": "video",
-   "title": "",
-   "channel": "",
-   "minutes": null,
+   "title": "10 Easy Ways to Render Faster in Blender",
+   "channel": "Blender Guru",
+   "minutes": 9.0,
    "why": "Practical settings that cut Cycles render time: samples, denoising, bounces and more."
   }
  ],
@@ -239,9 +239,9 @@
   {
    "id": "xwSxy0OY9bk",
    "kind": "video",
-   "title": "",
-   "channel": "",
-   "minutes": null,
+   "title": "Full Guide to Multi-Pass Compositing in Blender 5.0",
+   "channel": "Jacob Zirkle",
+   "minutes": 18.3,
    "why": "Multi-pass compositing walkthrough: render passes, view layers and recombining in the compositor."
   }
  ],
@@ -249,9 +249,9 @@
   {
    "id": "aGsbOGK9Ia8",
    "kind": "video",
-   "title": "",
-   "channel": "",
-   "minutes": null,
+   "title": "Here's Everything You Need To Get Started With Blender Scripting!",
+   "channel": "Mina Pêcheux",
+   "minutes": 8.5,
    "why": "A concise start to the Blender Python console, the bpy API and running scripts."
   }
  ],
@@ -259,9 +259,9 @@
   {
    "id": "xU2c0FVVeQM",
    "kind": "video",
-   "title": "",
-   "channel": "",
-   "minutes": null,
+   "title": "How to Use Blender's Asset Browser (Tutorial)",
+   "channel": "Ryan King Art",
+   "minutes": 15.3,
    "why": "Shows how to mark, organise and reuse assets with Blender's Asset Browser."
   }
  ],
@@ -269,17 +269,17 @@
   {
    "id": "yedsKSMD_k8",
    "kind": "video",
-   "title": "",
-   "channel": "",
-   "minutes": null,
+   "title": "20 Tips For An Amazing Showreel | Motion Graphics & Animation",
+   "channel": "Ben Marriott",
+   "minutes": 10.0,
    "why": "Concrete showreel tips (length, order, music, contact details) from a respected motion designer."
   },
   {
    "id": "ynVANlM9ZXQ",
    "kind": "video",
-   "title": "",
-   "channel": "",
-   "minutes": null,
+   "title": "25 Tips to Create an Animation Demo Reel",
+   "channel": "Sir Wade Neistadt",
+   "minutes": 24.4,
    "why": "An animator's checklist of what recruiters look for in a demo reel."
   }
  ]

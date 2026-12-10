@@ -1,0 +1,238 @@
+{
+ "ai_4_infra-L01": [
+  {
+   "id": "615-yWyS1n0",
+   "kind": "video",
+   "title": "What Is LLM Inference? How AI Models Generate Responses",
+   "channel": "IBM Technology",
+   "minutes": 7.8,
+   "why": "Explains what happens on the server during inference, from tokenising the prompt to generating tokens."
+  },
+  {
+   "id": "HRKFa8LIAQg",
+   "kind": "video",
+   "title": "LLM Inference Explained: Prefill vs Decode and Why Latency Matters",
+   "channel": "Ready Tensor",
+   "minutes": 14.5,
+   "why": "Focused explanation of the prefill and decode phases and why each one sets a different latency."
+  }
+ ],
+ "ai_4_infra-L02": [
+  {
+   "id": "IrkNZG8MJ64",
+   "kind": "video",
+   "title": "A very short intro to the Roofline model",
+   "channel": "NHR@FAU",
+   "minutes": 18.6,
+   "why": "A compact lecture on the roofline model: arithmetic intensity, memory bandwidth and compute ceilings."
+  }
+ ],
+ "ai_4_infra-L03": [
+  {
+   "id": "hByzGf0TAeM",
+   "kind": "video",
+   "title": "How Much GPU Memory is Needed for LLM Inference?",
+   "channel": "AppliedAI",
+   "minutes": 5.5,
+   "why": "Works through the formula for GPU memory needed to serve a model at a given precision."
+  }
+ ],
+ "ai_4_infra-L04": [
+  {
+   "id": "80bIUggRJf4",
+   "kind": "video",
+   "title": "The KV Cache: Memory Usage in Transformers",
+   "channel": "Efficient NLP",
+   "minutes": 8.6,
+   "why": "Shows what the KV cache stores per layer and head and how its memory grows with context length."
+  },
+  {
+   "id": "o0gkdZBtwEg",
+   "kind": "video",
+   "title": "How KV Cache Speeds Up LLMs for Faster AI Models on GPUs",
+   "channel": "IBM Technology",
+   "minutes": 11.2,
+   "why": "IBM and Red Hat explain how the KV cache avoids recomputation and why it dominates GPU memory."
+  }
+ ],
+ "ai_4_infra-L05": [
+  {
+   "id": "DW-mo65DJ-Q",
+   "kind": "video",
+   "title": "LLM Inference Performance: Latency and Throughput Metrics",
+   "channel": "Ready Tensor",
+   "minutes": 15.5,
+   "why": "Defines TTFT, per-token latency and throughput for LLM serving and how they trade off."
+  }
+ ],
+ "ai_4_infra-L06": [
+  {
+   "id": "3JdQOExKtUY",
+   "kind": "video",
+   "title": "Percentile Tail Latency Explained (95%, 99%) Monitor Backend performance with this metric",
+   "channel": "Hussein Nasser",
+   "minutes": 6.2,
+   "why": "Hussein Nasser explains tail latency and why p95 and p99 matter more than the average."
+  }
+ ],
+ "ai_4_infra-L07": [
+  {
+   "id": "yjvMtJNecec",
+   "kind": "video",
+   "title": "Gentle Introduction to Static, Dynamic, and Continuous Batching for LLM Inference",
+   "channel": "neuralkian",
+   "minutes": 7.5,
+   "why": "Gentle side-by-side of static, dynamic and continuous batching for LLM inference."
+  }
+ ],
+ "ai_4_infra-L08": [
+  {
+   "id": "6uPnLkCiy5g",
+   "kind": "video",
+   "title": "PagedAttention: Behind vLLM's Insane Speed",
+   "channel": "Tales Of Tensors",
+   "minutes": 6.9,
+   "why": "Visual explanation of PagedAttention's block tables and how they remove KV cache fragmentation."
+  },
+  {
+   "id": "McLdlg5Gc9s",
+   "kind": "video",
+   "title": "What is vLLM? Efficient AI Inference for Large Language Models",
+   "channel": "IBM Technology",
+   "minutes": 5.0,
+   "why": "IBM's short overview of vLLM and the memory techniques that make it efficient."
+  }
+ ],
+ "ai_4_infra-L09": [
+  {
+   "id": "mNE_d-C82lI",
+   "kind": "video",
+   "title": "Which Quantization Method is Right for You? (GPTQ vs. GGUF vs. AWQ)",
+   "channel": "Maarten Grootendorst",
+   "minutes": 15.8,
+   "why": "Compares GPTQ, GGUF and AWQ quantisation and when to choose each."
+  }
+ ],
+ "ai_4_infra-L10": [
+  {
+   "id": "VkWlLSTdHs8",
+   "kind": "video",
+   "title": "Faster LLMs: Accelerate Inference with Speculative Decoding",
+   "channel": "IBM Technology",
+   "minutes": 9.7,
+   "why": "Explains the draft-then-verify idea behind speculative decoding with diagrams."
+  },
+  {
+   "id": "S-8yr_RibJ4",
+   "kind": "video",
+   "title": "Speculative Decoding: When Two LLMs are Faster than One",
+   "channel": "Efficient NLP",
+   "minutes": 12.8,
+   "why": "Walks through acceptance and rejection of drafted tokens and why output quality is unchanged."
+  }
+ ],
+ "ai_4_infra-L11": [
+  {
+   "id": "qdPkA5mxLhg",
+   "kind": "video",
+   "title": "Understanding vLLM with a Hands On Demo",
+   "channel": "KodeKloud",
+   "minutes": 15.3,
+   "why": "Hands-on demo of serving a model with vLLM and calling its OpenAI-compatible API."
+  },
+  {
+   "id": "P8m5eHAyrFM",
+   "kind": "video",
+   "title": "What Is Llama.cpp? The LLM Inference Engine for Local AI",
+   "channel": "IBM Technology",
+   "minutes": 9.2,
+   "why": "Explains what llama.cpp is and how it runs quantised GGUF models efficiently."
+  }
+ ],
+ "ai_4_infra-L12": [
+  {
+   "id": "5RIOQuHOihY",
+   "kind": "video",
+   "title": "What is Ollama? Running Local LLMs Made Simple",
+   "channel": "IBM Technology",
+   "minutes": 7.2,
+   "why": "Explains how Ollama packages and runs local models, with a quick demo."
+  },
+  {
+   "id": "M4o4YRVba4o",
+   "kind": "video",
+   "title": "What is ONNX Runtime (ORT)?",
+   "channel": "ONNX Runtime",
+   "minutes": 2.0,
+   "why": "The ONNX Runtime team's two-minute summary of what ORT and execution providers do."
+  }
+ ],
+ "ai_4_infra-L13": [
+  {
+   "id": "4i76hmmnJEo",
+   "kind": "video",
+   "title": "How LLMs use multiple GPUs",
+   "channel": "Simon Oz",
+   "minutes": 12.0,
+   "why": "Visual explanation of how LLMs are split across multiple GPUs with tensor and pipeline parallelism."
+  }
+ ],
+ "ai_4_infra-L14": [
+  {
+   "id": "2r3gElTiLik",
+   "kind": "video",
+   "title": "Tired of waiting in line? An expert explains why queues are so tricky",
+   "channel": "The Pudding",
+   "minutes": 8.7,
+   "why": "Animated explanation of why queues blow up as utilisation approaches 100 percent."
+  },
+  {
+   "id": "hsJ2qtwoWZw",
+   "kind": "video",
+   "title": "Kubernetes Autoscaling: HPA vs. VPA vs. Keda vs. CA vs. Karpenter vs. Fargate",
+   "channel": "Anton Putra",
+   "minutes": 14.6,
+   "why": "Compares Kubernetes autoscalers (HPA, VPA, KEDA, cluster autoscaler) and when each fits."
+  }
+ ],
+ "ai_4_infra-L15": [
+  {
+   "id": "YXkOdWBwqaA",
+   "kind": "video",
+   "title": "Rate Limiter System Design: Token Bucket, Leaky Bucket, Scaling",
+   "channel": "ByteByteGo",
+   "minutes": 7.8,
+   "why": "Animated token bucket and leaky bucket rate limiters and how to scale them."
+  }
+ ],
+ "ai_4_infra-L16": [
+  {
+   "id": "NXS3N9JY9dY",
+   "kind": "video",
+   "title": "What is an LLM Gateway? (And Why You Need One for Production AI)",
+   "channel": "SH AI Academy",
+   "minutes": 12.9,
+   "why": "Explains what an LLM gateway does in production: routing, keys, caching, fallbacks and cost tracking."
+  }
+ ],
+ "ai_4_infra-L17": [
+  {
+   "id": "dJI2saoM5_k",
+   "kind": "video",
+   "title": "Circuit Breaker Pattern in Microservices",
+   "channel": "ByteMonk",
+   "minutes": 9.9,
+   "why": "Clear diagrams of the circuit breaker states (closed, open, half-open) and how it stops cascading failures."
+  }
+ ],
+ "ai_4_infra-L19": [
+  {
+   "id": "EMuBqcO048E",
+   "kind": "video",
+   "title": "The HARD Truth About Hosting Your Own LLMs",
+   "channel": "Cole Medin",
+   "minutes": 14.7,
+   "why": "A practitioner's honest look at the costs and operational burden of hosting your own LLMs versus using APIs."
+  }
+ ]
+}

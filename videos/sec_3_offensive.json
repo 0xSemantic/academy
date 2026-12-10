@@ -1,0 +1,244 @@
+{
+ "sec_3_offensive-L02": [
+  {
+   "id": "pqMFm4o0BN4",
+   "kind": "video",
+   "title": "What You Need to Know and Do about Vulnerability Disclosure - Anne Bertucio, Google",
+   "channel": "The Linux Foundation",
+   "minutes": 17.6,
+   "why": "A Google security lead explains coordinated disclosure and what a good policy contains."
+  }
+ ],
+ "sec_3_offensive-L03": [
+  {
+   "id": "Yxv1suJYMI8",
+   "kind": "video",
+   "title": "MITRE ATT&CK® Framework",
+   "channel": "mitrecorp (The MITRE Corporation)",
+   "minutes": 3.7,
+   "why": "MITRE's own short intro to tactics and techniques."
+  },
+  {
+   "id": "II91fiUax2g",
+   "kind": "video",
+   "title": "Cyber Kill Chain Explained: Breaking the Kill Chain",
+   "channel": "The CISO Perspective",
+   "minutes": 13.3,
+   "why": "Walks each kill chain stage with where defenders can break it."
+  }
+ ],
+ "sec_3_offensive-L04": [
+  {
+   "id": "mvsiuLzpx2E",
+   "kind": "video",
+   "title": "how to build a HACKING lab (to become a hacker)",
+   "channel": "NetworkChuck",
+   "minutes": 16.5,
+   "why": "Sets up an isolated practice lab so you only test what you own."
+  }
+ ],
+ "sec_3_offensive-L05": [
+  {
+   "id": "GxvFqgCBW-8",
+   "kind": "video",
+   "title": "How to use Burp Suite for Beginners",
+   "channel": "Elevate Cyber",
+   "minutes": 18.9,
+   "why": "Live tour of Proxy, Repeater and Intruder in Burp Community."
+  }
+ ],
+ "sec_3_offensive-L06": [
+  {
+   "id": "siELBLVW5cU",
+   "kind": "video",
+   "title": "Finding Domains Using Certificate Transparency",
+   "channel": "NahamSec",
+   "minutes": 10.8,
+   "why": "Shows passive subdomain discovery from CT logs."
+  }
+ ],
+ "sec_3_offensive-L07": [
+  {
+   "id": "BDsRy9EzBVg",
+   "kind": "video",
+   "title": "Fingerprint Web Apps & Servers for Better Recon [Tutorial]",
+   "channel": "Null Byte",
+   "minutes": 13.6,
+   "why": "Demonstrates tech fingerprinting tools on a target in scope."
+  },
+  {
+   "id": "Sa5LbKqCmFI",
+   "kind": "video",
+   "title": "OSINT Introduction: What is Open Source Intelligence?",
+   "channel": "OSINT Dojo",
+   "minutes": 7.5,
+   "why": "Frames what OSINT is and how to use it responsibly."
+  }
+ ],
+ "sec_3_offensive-L09": [
+  {
+   "id": "GIq3naOLrTg",
+   "kind": "video",
+   "title": "Introduction to JWT Attacks",
+   "channel": "Intigriti",
+   "minutes": 16.6,
+   "why": "Bug bounty platform walkthrough of common JWT flaws in a lab."
+  },
+  {
+   "id": "GtTk78pyLPI",
+   "kind": "video",
+   "title": "Authentication Vulnerabilities - Lab #3 Password reset broken logic | Short Version",
+   "channel": "Rana Khalil",
+   "minutes": 4.0,
+   "why": "Solves a PortSwigger Academy password reset lab step by step."
+  }
+ ],
+ "sec_3_offensive-L10": [
+  {
+   "id": "rloqMGcPMkI",
+   "kind": "video",
+   "title": "Insecure Direct Object Reference (IDOR) Explained",
+   "channel": "PwnFunction",
+   "minutes": 8.2,
+   "why": "Animated explanation of IDOR and the missing ownership check."
+  },
+  {
+   "id": "bCUqio4gNu4",
+   "kind": "video",
+   "title": "Insecure Direct Object Reference  / IDOR Explained  // How to Bug Bounty",
+   "channel": "NahamSec",
+   "minutes": 13.4,
+   "why": "A hunter's practical way of testing IDOR with two accounts."
+  }
+ ],
+ "sec_3_offensive-L11": [
+  {
+   "id": "Qpf5l-pMMr4",
+   "kind": "video",
+   "title": "Business Logic Vulnerabilities - Lab #5 Low Level Logic Flaw | Short Video",
+   "channel": "Rana Khalil",
+   "minutes": 13.9,
+   "why": "Works through a PortSwigger Academy logic-flaw lab and the reasoning behind it."
+  }
+ ],
+ "sec_3_offensive-L12": [
+  {
+   "id": "wX6tszfgYp4",
+   "kind": "video",
+   "title": "What is SQL injection? - Web Security Academy",
+   "channel": "PortSwigger",
+   "minutes": 10.3,
+   "why": "PortSwigger's own explainer of SQL injection and defences."
+  },
+  {
+   "id": "_jKylhJtPmI",
+   "kind": "video",
+   "title": "Hacking Websites with SQL Injection - Computerphile",
+   "channel": "Computerphile",
+   "minutes": 9.0,
+   "why": "Shows on a test site why string-built queries break."
+  }
+ ],
+ "sec_3_offensive-L13": [
+  {
+   "id": "2zIQSzf7hQk",
+   "kind": "video",
+   "title": "CertMike Explains CVSS",
+   "channel": "Mike Chapple",
+   "minutes": 4.8,
+   "why": "Short clear tour of the CVSS base metrics."
+  },
+  {
+   "id": "AlYtTB2aJPE",
+   "kind": "video",
+   "title": "You're (Probably) Using CVSS Wrong",
+   "channel": "Tib3rius",
+   "minutes": 24.6,
+   "why": "Common scoring mistakes, which is exactly what scoring honestly means."
+  }
+ ],
+ "sec_3_offensive-L14": [
+  {
+   "id": "h9h_lRmwGDc",
+   "kind": "video",
+   "title": "Penetration Testing Process Explained Step-by-Step (Consulting Company POV)",
+   "channel": "InfoSec Pat",
+   "minutes": 15.0,
+   "why": "How a consulting pentest runs from scoping to report."
+  }
+ ],
+ "sec_3_offensive-L15": [
+  {
+   "id": "es72y2xJj40",
+   "kind": "video",
+   "title": "Privilege Escalation Explained: How to Detect & Prevent It",
+   "channel": "Heimdal®",
+   "minutes": 4.9,
+   "why": "Concept-level overview of escalation paths and how defenders stop them."
+  }
+ ],
+ "sec_3_offensive-L17": [
+  {
+   "id": "OfXJlmuoc20",
+   "kind": "video",
+   "title": "Active Directory Explained in 5 minutes",
+   "channel": "Connected Cookie",
+   "minutes": 5.7,
+   "why": "Quick map of domains, users, groups and domain controllers."
+  },
+  {
+   "id": "qW361k3-BtU",
+   "kind": "video",
+   "title": "Taming Kerberos - Computerphile",
+   "channel": "Computerphile",
+   "minutes": 16.1,
+   "why": "Explains Kerberos tickets, the protocol behind AD authentication."
+  }
+ ],
+ "sec_3_offensive-L19": [
+  {
+   "id": "vbXpRHcKIr0",
+   "kind": "video",
+   "title": "How To Pick Your Targets // How To Bug Bounty",
+   "channel": "NahamSec",
+   "minutes": 10.3,
+   "why": "An experienced hunter on choosing programs and assets."
+  },
+  {
+   "id": "WqP2WTmWGnE",
+   "kind": "video",
+   "title": "Stop Submitting Duplicate Bug Reports in 2025 (Bug Bounty) 🎯",
+   "channel": "NahamSec",
+   "minutes": 7.9,
+   "why": "Practical ways to avoid duplicates."
+  }
+ ],
+ "sec_3_offensive-L20": [
+  {
+   "id": "z60CFFFyZWE",
+   "kind": "video",
+   "title": "Hacker101- Writing Good Reports",
+   "channel": "HackerOne",
+   "minutes": 5.9,
+   "why": "The platform's own guidance on reports triagers can act on."
+  },
+  {
+   "id": "qR_OQsRFd7g",
+   "kind": "video",
+   "title": "How to Write Great Bug Bounty & Pentest Report (Proof of Concepts)",
+   "channel": "NahamSec",
+   "minutes": 19.4,
+   "why": "Walks through structure and proof of concept of a real report."
+  }
+ ],
+ "sec_3_offensive-L21": [
+  {
+   "id": "8ev9ZX9J45A",
+   "kind": "video",
+   "title": "What is CTF? An introduction to security Capture The Flag competitions",
+   "channel": "LiveOverflow",
+   "minutes": 6.8,
+   "why": "Explains CTF formats and why they build skill."
+  }
+ ]
+}

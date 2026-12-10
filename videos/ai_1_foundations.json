@@ -3,9 +3,9 @@
   {
    "id": "qYNweeDHiyU",
    "kind": "video",
-   "title": "",
-   "channel": "",
-   "minutes": null,
+   "title": "AI, Machine Learning, Deep Learning and Generative AI Explained",
+   "channel": "IBM Technology",
+   "minutes": 10.0,
    "why": "A 10-minute whiteboard map of how AI, machine learning, deep learning and generative AI nest inside each other."
   }
  ],
@@ -13,17 +13,17 @@
   {
    "id": "fNk_zzaMoSs",
    "kind": "video",
-   "title": "",
-   "channel": "",
-   "minutes": null,
+   "title": "Vectors | Chapter 1, Essence of linear algebra",
+   "channel": "3Blue1Brown",
+   "minutes": 9.8,
    "why": "Animated geometric picture of vectors as arrows and lists of numbers, the view the lesson builds on."
   },
   {
    "id": "LyGKycYT2v0",
    "kind": "video",
-   "title": "",
-   "channel": "",
-   "minutes": null,
+   "title": "Dot products and duality | Chapter 9, Essence of linear algebra",
+   "channel": "3Blue1Brown",
+   "minutes": 14.2,
    "why": "Shows visually why the dot product measures alignment between two vectors, the idea behind cosine similarity."
   }
  ],
@@ -31,17 +31,17 @@
   {
    "id": "KpKog-L9veg",
    "kind": "video",
-   "title": "",
-   "channel": "",
-   "minutes": null,
+   "title": "Neural Networks Part 5: ArgMax and SoftMax",
+   "channel": "StatQuest with Josh Starmer",
+   "minutes": 14.1,
    "why": "Step-by-step worked example of turning raw output scores into probabilities with softmax, and how argmax differs."
   },
   {
    "id": "ARfXDSkQf1Y",
    "kind": "video",
-   "title": "",
-   "channel": "",
-   "minutes": null,
+   "title": "Odds and Log(Odds), Clearly Explained!!!",
+   "channel": "StatQuest with Josh Starmer",
+   "minutes": 11.5,
    "why": "Clear visual explanation of why logs are used for probabilities and odds, with worked numbers."
   }
  ],
@@ -49,9 +49,9 @@
   {
    "id": "Zi-0rlM4RDs",
    "kind": "video",
-   "title": "",
-   "channel": "",
-   "minutes": null,
+   "title": "Train, Test, & Validation Sets explained",
+   "channel": "deeplizard",
+   "minutes": 7.0,
    "why": "Short explanation of what train, validation and test sets are each for and why they must stay separate."
   }
  ],
@@ -59,9 +59,9 @@
   {
    "id": "PaFPbb66DxQ",
    "kind": "video",
-   "title": "",
-   "channel": "",
-   "minutes": null,
+   "title": "The Main Ideas of Fitting a Line to Data (The Main Ideas of Least Squares and Linear Regression.)",
+   "channel": "StatQuest with Josh Starmer",
+   "minutes": 9.3,
    "why": "Visual walkthrough of fitting a line by minimising squared residuals, exactly the least-squares idea in the lesson."
   }
  ],
@@ -69,17 +69,17 @@
   {
    "id": "IHZwWFHWa-w",
    "kind": "video",
-   "title": "",
-   "channel": "",
-   "minutes": null,
+   "title": "Gradient descent, how neural networks learn | Deep Learning Chapter 2",
+   "channel": "3Blue1Brown",
+   "minutes": 20.6,
    "why": "Animated loss landscape and the ball-rolling-downhill picture of gradient descent on a real network."
   },
   {
    "id": "vMh0zPT0tLI",
    "kind": "video",
-   "title": "",
-   "channel": "",
-   "minutes": null,
+   "title": "Stochastic Gradient Descent, Clearly Explained!!!",
+   "channel": "StatQuest with Josh Starmer",
+   "minutes": 10.9,
    "why": "Explains stochastic and mini-batch gradient descent and why they make training on big data practical."
   }
  ],
@@ -87,9 +87,9 @@
   {
    "id": "yIYKR4sgzI8",
    "kind": "video",
-   "title": "",
-   "channel": "",
-   "minutes": null,
+   "title": "StatQuest: Logistic Regression",
+   "channel": "StatQuest with Josh Starmer",
+   "minutes": 8.8,
    "why": "Compact visual introduction to logistic regression: the S-shaped curve, probabilities and classification."
   }
  ],
@@ -97,17 +97,17 @@
   {
    "id": "Kdsp6soqA7o",
    "kind": "video",
-   "title": "",
-   "channel": "",
-   "minutes": null,
+   "title": "Machine Learning Fundamentals: The Confusion Matrix",
+   "channel": "StatQuest with Josh Starmer",
+   "minutes": 7.2,
    "why": "Builds the confusion matrix from scratch, the base for every metric in the lesson."
   },
   {
    "id": "4jRBRDbJemM",
    "kind": "video",
-   "title": "",
-   "channel": "",
-   "minutes": null,
+   "title": "ROC and AUC, Clearly Explained!",
+   "channel": "StatQuest with Josh Starmer",
+   "minutes": 16.3,
    "why": "Shows how moving the threshold traces out the ROC curve and what AUC summarises."
   }
  ],
@@ -115,9 +115,9 @@
   {
    "id": "EuBBz3bI-aA",
    "kind": "video",
-   "title": "",
-   "channel": "",
-   "minutes": null,
+   "title": "Machine Learning Fundamentals: Bias and Variance",
+   "channel": "StatQuest with Josh Starmer",
+   "minutes": 6.6,
    "why": "Six-minute visual of bias versus variance and why an overfit model fails on new data."
   }
  ],
@@ -125,9 +125,9 @@
   {
    "id": "aircAruvnKk",
    "kind": "video",
-   "title": "",
-   "channel": "",
-   "minutes": null,
+   "title": "But what is a neural network? | Deep learning chapter 1",
+   "channel": "3Blue1Brown",
+   "minutes": 18.7,
    "why": "The classic animated introduction to neurons, layers, weights and biases on a digit-recognition network."
   }
  ],
@@ -135,17 +135,17 @@
   {
    "id": "Ilg3gGewQ5U",
    "kind": "video",
-   "title": "",
-   "channel": "",
-   "minutes": null,
+   "title": "Backpropagation, intuitively | Deep Learning Chapter 3",
+   "channel": "3Blue1Brown",
+   "minutes": 12.8,
    "why": "Intuitive animated walkthrough of what backpropagation does to each weight, without heavy formulas."
   },
   {
    "id": "IN2XmBhILt4",
    "kind": "video",
-   "title": "",
-   "channel": "",
-   "minutes": null,
+   "title": "Neural Networks Pt. 2: Backpropagation Main Ideas",
+   "channel": "StatQuest with Josh Starmer",
+   "minutes": 17.6,
    "why": "Works through backpropagation with actual numbers and the chain rule on a tiny network."
   }
  ],
@@ -153,9 +153,9 @@
   {
    "id": "viZrOnJclY0",
    "kind": "video",
-   "title": "",
-   "channel": "",
-   "minutes": null,
+   "title": "Word Embedding and Word2Vec, Clearly Explained!!!",
+   "channel": "StatQuest with Josh Starmer",
+   "minutes": 16.2,
    "why": "Shows how words become vectors and how word2vec learns them from context, with clear diagrams."
   }
  ],
@@ -163,9 +163,9 @@
   {
    "id": "HEikzVL-lZU",
    "kind": "video",
-   "title": "",
-   "channel": "",
-   "minutes": null,
+   "title": "Byte Pair Encoding Tokenization",
+   "channel": "Hugging Face",
+   "minutes": 5.4,
    "why": "Hugging Face's own short walkthrough of how byte pair encoding learns merges and tokenizes text."
   }
  ],
@@ -173,9 +173,9 @@
   {
    "id": "LPZh9BOjkQs",
    "kind": "video",
-   "title": "",
-   "channel": "",
-   "minutes": null,
+   "title": "Large Language Models explained briefly",
+   "channel": "3Blue1Brown",
+   "minutes": 8.0,
    "why": "Eight-minute animated overview of how an LLM predicts the next token and is trained on huge text corpora."
   }
  ],
@@ -183,9 +183,9 @@
   {
    "id": "avjX3QrYkls",
    "kind": "video",
-   "title": "",
-   "channel": "",
-   "minutes": null,
+   "title": "Transformers Step-by-Step Explained (Attention Is All You Need)",
+   "channel": "ByteByteGo",
+   "minutes": 10.1,
    "why": "A 10-minute step-by-step tour of the transformer block: self-attention with Q, K, V, multi-head attention and the feed-forward layer."
   }
  ],
@@ -193,9 +193,9 @@
   {
    "id": "-BBulGM6xF0",
    "kind": "video",
-   "title": "",
-   "channel": "",
-   "minutes": null,
+   "title": "LLM Prompt Engineering with Random Sampling: Temperature, Top-k, Top-p",
+   "channel": "DataMListic",
+   "minutes": 8.2,
    "why": "Demonstrates how temperature, top-k and top-p reshape the next-token distribution before sampling."
   }
  ],
@@ -203,17 +203,17 @@
   {
    "id": "qPN_XZcJf_s",
    "kind": "video",
-   "title": "",
-   "channel": "",
-   "minutes": null,
+   "title": "Reinforcement Learning with Human Feedback (RLHF), Clearly Explained!!!",
+   "channel": "StatQuest with Josh Starmer",
+   "minutes": 18.0,
    "why": "Walks through the reward model and preference training stages of RLHF that follow pretraining and SFT."
   },
   {
    "id": "ezdIOLbUSWg",
    "kind": "video",
-   "title": "",
-   "channel": "",
-   "minutes": null,
+   "title": "Fine Tuning LLM Explained Simply",
+   "channel": "codebasics",
+   "minutes": 6.8,
    "why": "Plain-language explanation of what fine-tuning a pretrained LLM means and when to use it."
   }
  ],
@@ -221,17 +221,17 @@
   {
    "id": "-QVoIxEpFkM",
    "kind": "video",
-   "title": "",
-   "channel": "",
-   "minutes": null,
+   "title": "What is a Context Window? Unlocking LLM Secrets",
+   "channel": "IBM Technology",
+   "minutes": 11.5,
    "why": "Explains what a context window is, how tokens fill it and what happens when it overflows."
   },
   {
    "id": "005JLRt3gXI",
    "kind": "video",
-   "title": "",
-   "channel": "",
-   "minutes": null,
+   "title": "Why do AI models hallucinate?",
+   "channel": "Claude",
+   "minutes": 5.2,
    "why": "Anthropic's own short explanation of why language models hallucinate."
   }
  ],
@@ -239,9 +239,9 @@
   {
    "id": "pYax2rupKEY",
    "kind": "video",
-   "title": "",
-   "channel": "",
-   "minutes": null,
+   "title": "How to Choose Large Language Models: A Developer’s Guide to LLMs",
+   "channel": "IBM Technology",
+   "minutes": 6.9,
    "why": "A developer-focused checklist for choosing an LLM: open versus API, size, cost, latency and evaluation."
   }
  ],
@@ -249,9 +249,9 @@
   {
    "id": "NmBW49OBeBU",
    "kind": "video",
-   "title": "",
-   "channel": "",
-   "minutes": null,
+   "title": "AI Engineer vs. Machine Learning Engineer: What’s the Real Difference? Pay, Job Market, Skills",
+   "channel": "Marina Wyss - AI & Machine Learning",
+   "minutes": 8.7,
    "why": "Compares AI engineer and ML engineer roles: day-to-day work, skills and job market."
   }
  ]

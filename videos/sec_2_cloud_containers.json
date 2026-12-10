@@ -5,7 +5,7 @@
    "kind": "video",
    "title": "AWS Shared Responsibility Model",
    "channel": "Digital Cloud Training",
-   "minutes": 0,
+   "minutes": 8.9,
    "why": "A diagram of who secures what across IaaS, PaaS and SaaS."
   }
  ],
@@ -15,7 +15,7 @@
    "kind": "video",
    "title": "AWS IAM Core Concepts You NEED to Know",
    "channel": "Be A Better Dev",
-   "minutes": 0,
+   "minutes": 21.7,
    "why": "Walks through users, roles and policies in the real AWS console."
   }
  ],
@@ -23,9 +23,9 @@
   {
    "id": "PC6a-5VzrRw",
    "kind": "video",
-   "title": "IAM Policy Evaluation Logic",
+   "title": "IAM Policy Evaluation Logic | AWS IAM",
    "channel": "Digital Cloud Training",
-   "minutes": 0,
+   "minutes": 7.5,
    "why": "Steps through the explicit deny, allow, implicit deny flowchart."
   }
  ],
@@ -35,15 +35,15 @@
    "kind": "video",
    "title": "Amazon S3 Access Control - IAM Policies, Bucket Policies and ACLs",
    "channel": "Digital Cloud Training",
-   "minutes": 0,
+   "minutes": 19.7,
    "why": "Compares bucket policies, ACLs and IAM policies side by side."
   },
   {
    "id": "QQOOIVyCcHg",
    "kind": "video",
-   "title": "AWS re:Inforce 2024 - Amazon S3 presigned URL security",
+   "title": "AWS re:Inforce 2024 - Amazon S3 presigned URL security (IAM321)",
    "channel": "AWS Events",
-   "minutes": 0,
+   "minutes": 20.4,
    "why": "AWS's own talk on how presigned URLs work and how to limit them."
   }
  ],
@@ -53,7 +53,7 @@
    "kind": "video",
    "title": "Capital One's $200M Cloud Data Breach",
    "channel": "Kevin Fang",
-   "minutes": 0,
+   "minutes": 11.4,
    "why": "A clear retelling of the SSRF to metadata to S3 breach chain."
   }
  ],
@@ -63,15 +63,15 @@
    "kind": "video",
    "title": "HashiCorp Vault Explained in 180 seconds",
    "channel": "Cybr",
-   "minutes": 0,
+   "minutes": 3.6,
    "why": "Quick picture of what a secrets vault does."
   },
   {
    "id": "OPCzAwY3Wj4",
    "kind": "video",
-   "title": "AWS Envelope Encryption Explained",
+   "title": "AWS Envelope Encryption Explained | Data Encryption Keys (DEK) & KMS",
    "channel": "CloudWolf AWS",
-   "minutes": 0,
+   "minutes": 4.6,
    "why": "Diagram of data keys wrapped by a KMS key."
   }
  ],
@@ -79,17 +79,17 @@
   {
    "id": "CC1ELCIoJjE",
    "kind": "video",
-   "title": "AWS Security Groups vs NACLs",
+   "title": "AWS Security Groups vs NACLs: The Clear Networking Breakdown",
    "channel": "Cloud Explainers",
-   "minutes": 0,
+   "minutes": 6.5,
    "why": "Stateful versus stateless filtering, shown on a VPC diagram."
   },
   {
    "id": "bNUdCifl1sQ",
    "kind": "video",
-   "title": "VPC Endpoints and AWS PrivateLink",
+   "title": "VPC Endpoints and AWS PrivateLink - AWS SCS-C03",
    "channel": "Cybr",
-   "minutes": 0,
+   "minutes": 6.6,
    "why": "Shows how private endpoints keep traffic off the internet."
   }
  ],
@@ -99,7 +99,7 @@
    "kind": "video",
    "title": "AWS CloudTrail - API Auditing, Events, and Monitoring",
    "channel": "Digital Cloud Training",
-   "minutes": 0,
+   "minutes": 10.8,
    "why": "Tour of audit log events and where they go."
   },
   {
@@ -107,7 +107,7 @@
    "kind": "video",
    "title": "Amazon GuardDuty Deep Dive",
    "channel": "Stephane Maarek",
-   "minutes": 0,
+   "minutes": 7.5,
    "why": "What managed threat detection reads and what findings look like."
   }
  ],
@@ -115,9 +115,9 @@
   {
    "id": "Utf-A4rODH8",
    "kind": "video",
-   "title": "Building a container from scratch in Go",
+   "title": "Building a container from scratch in Go - Liz Rice (Microscaling Systems)",
    "channel": "Container Camp",
-   "minutes": 0,
+   "minutes": 19.1,
    "why": "Liz Rice builds a container live from namespaces and chroot, proving it is just a process."
   }
  ],
@@ -127,15 +127,15 @@
    "kind": "video",
    "title": "Best practices for building secure Docker images",
    "channel": "Docker",
-   "minutes": 0,
+   "minutes": 8.4,
    "why": "Official advice on minimal bases and smaller attack surface."
   },
   {
    "id": "-IH5inFyEqU",
    "kind": "video",
-   "title": "Container Image Scanning with Trivy",
+   "title": "Container Image Scanning with Trivy -- Ep. 1 Trivy Overview",
    "channel": "Aqua Security Open Source",
-   "minutes": 0,
+   "minutes": 6.0,
    "why": "Shows an image scan and how to read results."
   },
   {
@@ -143,7 +143,7 @@
    "kind": "video",
    "title": "Signing and Verifying Container Images With Sigstore Cosign and Kyverno",
    "channel": "DevOps & AI Toolkit",
-   "minutes": 0,
+   "minutes": 14.2,
    "why": "Live demo of signing an image and enforcing signatures."
   }
  ],
@@ -151,9 +151,9 @@
   {
    "id": "gV9nSU54BOk",
    "kind": "video",
-   "title": "How to secure Docker Containers",
+   "title": "How to secure Docker Containers - Container Security Best Practices",
    "channel": "Sysdig",
-   "minutes": 0,
+   "minutes": 3.8,
    "why": "Short checklist of runtime hardening flags."
   }
  ],
@@ -163,7 +163,7 @@
    "kind": "video",
    "title": "Kubernetes RBAC Explained",
    "channel": "Anton Putra",
-   "minutes": 0,
+   "minutes": 23.3,
    "why": "Roles, bindings and service accounts with a live cluster."
   }
  ],
@@ -173,7 +173,7 @@
    "kind": "video",
    "title": "Kubernetes Network Policy Deep Dive",
    "channel": "Kubesimplify",
-   "minutes": 0,
+   "minutes": 17.8,
    "why": "Demonstrates default-deny and allow rules between pods."
   }
  ],
@@ -181,17 +181,17 @@
   {
    "id": "K_G10zywoTs",
    "kind": "video",
-   "title": "What Is SLSA?",
+   "title": "What Is SLSA? Supply Chain Levels for Software Artifacts Explained (4 Levels) | Harness",
    "channel": "Harness",
-   "minutes": 0,
+   "minutes": 5.4,
    "why": "Explains the SLSA levels and provenance."
   },
   {
    "id": "B-y4lXinVLU",
    "kind": "video",
-   "title": "Software Bill of Materials (SBOM) Explained",
+   "title": "Software Bill of Materials (SBOM) Explained: What It Is and Why It Matters for Security",
    "channel": "Harness",
-   "minutes": 0,
+   "minutes": 4.8,
    "why": "Short explainer of what an SBOM contains and why."
   }
  ],
@@ -199,9 +199,9 @@
   {
    "id": "Ivl7HMEeCiQ",
    "kind": "video",
-   "title": "Checkov IaC Security Scan",
+   "title": "Checkov IaC Security Scan: Best TFSec & Terrascan Alternative",
    "channel": "DevOps - Free Tutorials",
-   "minutes": 0,
+   "minutes": 11.5,
    "why": "Runs Checkov against Terraform and reads the findings."
   }
  ],
@@ -209,17 +209,17 @@
   {
    "id": "z68feG_L4yE",
    "kind": "video",
-   "title": "Securing Your GitHub Actions",
+   "title": "Securing Your GitHub Actions - Jaroslav Lobacevski, GitHub",
    "channel": "OpenSSF",
-   "minutes": 0,
+   "minutes": 17.0,
    "why": "GitHub Security Lab engineer on workflow injection and pull_request_target risks."
   },
   {
    "id": "Sdzd4N6L5Hg",
    "kind": "video",
-   "title": "Authenticate GitHub Actions with AWS Using OIDC",
+   "title": "Authenticate GitHub Actions with AWS Using OIDC  -  No Secrets Needed",
    "channel": "Integrations Ninjas",
-   "minutes": 0,
+   "minutes": 17.5,
    "why": "Sets up OIDC federation so CI needs no long-lived keys."
   }
  ],
@@ -229,7 +229,7 @@
    "kind": "video",
    "title": "intro to AWS PENTESTING (with Pacu)",
    "channel": "Cybr",
-   "minutes": 0,
+   "minutes": 11.1,
    "why": "Enumeration and IAM escalation checks in a lab account you own."
   }
  ],
@@ -239,15 +239,15 @@
    "kind": "video",
    "title": "Hacking a Kubernetes Cluster: A Practical Example!",
    "channel": "KodeKloud",
-   "minutes": 0,
+   "minutes": 11.8,
    "why": "A lab walkthrough of container and cluster attack surface and how it is fixed."
   },
   {
    "id": "oSyEGkX6sX0",
    "kind": "video",
-   "title": "CVE and CVSS explained",
+   "title": "CVE and CVSS explained | Security Detail",
    "channel": "Red Hat",
-   "minutes": 0,
+   "minutes": 3.7,
    "why": "Short explanation of how CVSS scores are built."
   }
  ],
@@ -255,9 +255,9 @@
   {
    "id": "ihfKRaAHX7g",
    "kind": "video",
-   "title": "Automated Incident Response in AWS",
+   "title": "Automated Incident Response in AWS - SCS-C03",
    "channel": "Cybr",
-   "minutes": 0,
+   "minutes": 5.9,
    "why": "Shows containment steps for a compromised resource in AWS."
   }
  ],
@@ -265,17 +265,17 @@
   {
    "id": "V4wmb5KVmKM",
    "kind": "video",
-   "title": "What is CSPM?",
+   "title": "What is CSPM (Cloud Security Posture Management)?",
    "channel": "IBM Technology",
-   "minutes": 0,
+   "minutes": 4.9,
    "why": "Whiteboard view of posture management."
   },
   {
    "id": "mpxaZIUSOmc",
    "kind": "video",
-   "title": "SOC 2 Compliance: Everything You Need to Know",
+   "title": "SOC 2 Compliance: Everything You Need to Know | Secureframe",
    "channel": "Secureframe",
-   "minutes": 0,
+   "minutes": 12.2,
    "why": "Plain overview of SOC 2 types and trust criteria."
   }
  ]

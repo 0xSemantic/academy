@@ -1,0 +1,296 @@
+{
+ "se_9_distributed-L01": [
+  {
+   "id": "UZxLYv5RFyI",
+   "kind": "video",
+   "title": "Lesson 18 - The Fallacies of Distributed Computing",
+   "channel": "Software Architecture Monday",
+   "minutes": 6.7,
+   "why": "Mark Richards walks through each of the eight fallacies with the architecture consequences of believing it."
+  }
+ ],
+ "se_9_distributed-L02": [
+  {
+   "id": "y8f7ZG_UnGI",
+   "kind": "video",
+   "title": "Distributed Systems 2.3: System models",
+   "channel": "Martin Kleppmann",
+   "minutes": 20.7,
+   "why": "Cambridge lecture defining network, node and timing failure models: the formal version of the lesson's failure taxonomy."
+  },
+  {
+   "id": "MDuWnzVnfpI",
+   "kind": "video",
+   "title": "Distributed Systems 2.1: The two generals problem",
+   "channel": "Martin Kleppmann",
+   "minutes": 11.6,
+   "why": "Shows why you cannot tell a slow node from a dead one, the root of partial failure."
+  }
+ ],
+ "se_9_distributed-L03": [
+  {
+   "id": "FQ_2N3AQu0M",
+   "kind": "video",
+   "title": "Distributed Systems 3.1: Physical time",
+   "channel": "Martin Kleppmann",
+   "minutes": 20.8,
+   "why": "Explains clock drift, NTP and why wall-clock timestamps cannot order events safely."
+  },
+  {
+   "id": "x-D8iFU1d-o",
+   "kind": "video",
+   "title": "Distributed Systems 4.1: Logical time",
+   "channel": "Martin Kleppmann",
+   "minutes": 24.0,
+   "why": "Step by step Lamport clock algorithm with worked diagrams, then a preview of vector clocks."
+  }
+ ],
+ "se_9_distributed-L04": [
+  {
+   "id": "OKHIdpOAxto",
+   "kind": "video",
+   "title": "Distributed Systems 3.3: Causality and happens-before",
+   "channel": "Martin Kleppmann",
+   "minutes": 16.4,
+   "why": "Defines happens-before and concurrency precisely, the relation vector clocks are built to detect."
+  },
+  {
+   "id": "b2Tud5Kkue8",
+   "kind": "video",
+   "title": "Vector Clocks for Ordering of Events in Distributed Systems",
+   "channel": "Dr Nitin Naik - Aston University, UK",
+   "minutes": 9.6,
+   "why": "Worked example of updating and comparing vector clocks across three processes."
+  }
+ ],
+ "se_9_distributed-L05": [
+  {
+   "id": "bI8Ry6GhMSE",
+   "kind": "video",
+   "title": "Database Replication Explained (in 5 Minutes)",
+   "channel": "Aced (formerly Exponent)",
+   "minutes": 5.0,
+   "why": "Quick visual of leader-follower replication, sync versus async and replication lag."
+  },
+  {
+   "id": "mlWOQuO55PE",
+   "kind": "video",
+   "title": "Distributed Systems 5.3: State machine replication",
+   "channel": "Martin Kleppmann",
+   "minutes": 10.2,
+   "why": "Shows why a single leader ordering all writes keeps replicas identical, and what breaks on failover."
+  }
+ ],
+ "se_9_distributed-L06": [
+  {
+   "id": "uNxl3BFcKSA",
+   "kind": "video",
+   "title": "Distributed Systems 5.2: Quorums",
+   "channel": "Martin Kleppmann",
+   "minutes": 9.6,
+   "why": "Derives the w + r > n rule with read repair, exactly the leaderless quorum mechanics of the lesson."
+  }
+ ],
+ "se_9_distributed-L08": [
+  {
+   "id": "iRhDCIzhm4A",
+   "kind": "video",
+   "title": "How Kafka Actually Achieves Exactly-Once Semantics",
+   "channel": "Arpit Bhayani",
+   "minutes": 18.0,
+   "why": "Unpacks what exactly-once really means in Kafka (idempotent producers plus transactions) and its limits."
+  },
+  {
+   "id": "GsZ_ZtlRCBg",
+   "kind": "video",
+   "title": "Fix Duplicate Messages with the Idempotent Consumer Pattern",
+   "channel": "Milan Jovanović",
+   "minutes": 14.3,
+   "why": "Code walkthrough of deduplicating on the consumer side with a processed-messages table."
+  }
+ ],
+ "se_9_distributed-L09": [
+  {
+   "id": "GboiMJm6WlA",
+   "kind": "video",
+   "title": "What is service discovery really all about?  - Microservices Basics Tutorial",
+   "channel": "Java Brains",
+   "minutes": 8.0,
+   "why": "Explains client-side versus server-side discovery and the registry with clear diagrams."
+  },
+  {
+   "id": "6ULyxuHKxg8",
+   "kind": "video",
+   "title": "What is API Gateway?",
+   "channel": "ByteByteGo",
+   "minutes": 3.4,
+   "why": "Short animation of what a gateway does: routing, auth, rate limiting and aggregation."
+  }
+ ],
+ "se_9_distributed-L10": [
+  {
+   "id": "rN6ma561tak",
+   "kind": "video",
+   "title": "Distributed Systems 6.1: Consensus",
+   "channel": "Martin Kleppmann",
+   "minutes": 18.2,
+   "why": "Why consensus is needed for leader election and total order, setting up Raft's design."
+  },
+  {
+   "id": "IujMVjKvWP4",
+   "kind": "video",
+   "title": "Understand RAFT without breaking your brain",
+   "channel": "ankush",
+   "minutes": 8.8,
+   "why": "Visual run-through of Raft terms, elections and log replication."
+  }
+ ],
+ "se_9_distributed-L11": [
+  {
+   "id": "DOFflggE_0Q",
+   "kind": "video",
+   "title": "Distributed Transactions Explained: 2 Phase Commit vs Saga Pattern",
+   "channel": "Hello Interview",
+   "minutes": 14.8,
+   "why": "Compares 2PC with sagas and compensating actions in a practical system design setting."
+  },
+  {
+   "id": "-_rdWB9hN1c",
+   "kind": "video",
+   "title": "Distributed Systems 7.1: Two-phase commit",
+   "channel": "Martin Kleppmann",
+   "minutes": 18.7,
+   "why": "Precise protocol walkthrough of 2PC including the coordinator-failure blocking problem."
+  }
+ ],
+ "se_9_distributed-L12": [
+  {
+   "id": "5YLpjPmsPCA",
+   "kind": "video",
+   "title": "What is the Transactional Outbox Pattern? | Designing Event-Driven Microservices",
+   "channel": "Confluent, an IBM Company",
+   "minutes": 5.5,
+   "why": "Explains the dual-write problem and how an outbox table solves it."
+  },
+  {
+   "id": "5KN_feUhtTM",
+   "kind": "video",
+   "title": "Change Data Capture (CDC) Explained (with examples)",
+   "channel": "Irtiza Hafiz",
+   "minutes": 8.3,
+   "why": "Shows how CDC tails the database log to publish changes, the relay half of the outbox pattern."
+  }
+ ],
+ "se_9_distributed-L13": [
+  {
+   "id": "y9BStKvVzSs",
+   "kind": "video",
+   "title": "Apache Kafka 101: Partitioning (2023)",
+   "channel": "Confluent, an IBM Company",
+   "minutes": 4.4,
+   "why": "Official explanation of partitions, keys and per-partition ordering."
+  },
+  {
+   "id": "lAdG16KaHLs",
+   "kind": "video",
+   "title": "Kafka Consumer and Consumer Groups Explained",
+   "channel": "Stephane Maarek",
+   "minutes": 5.0,
+   "why": "Shows how partitions are split across consumers in a group and what happens with too many consumers."
+  }
+ ],
+ "se_9_distributed-L14": [
+  {
+   "id": "dJI2saoM5_k",
+   "kind": "video",
+   "title": "Circuit Breaker Pattern in Microservices",
+   "channel": "ByteMonk",
+   "minutes": 9.9,
+   "why": "Animated closed, open and half-open states of a circuit breaker with a cascading failure example."
+  },
+  {
+   "id": "3DTSIlj72Qs",
+   "kind": "video",
+   "title": "Backpressure in Software Development simply explained",
+   "channel": "Software Developer Diaries",
+   "minutes": 8.6,
+   "why": "Explains backpressure strategies (buffer, drop, slow the producer) in software terms."
+  }
+ ],
+ "se_9_distributed-L15": [
+  {
+   "id": "gnchfOojMk4",
+   "kind": "video",
+   "title": "What is RPC? gRPC Introduction.",
+   "channel": "ByteByteGo",
+   "minutes": 6.2,
+   "why": "How gRPC uses protobuf and HTTP/2, and where it fits between services."
+  }
+ ],
+ "se_9_distributed-L16": [
+  {
+   "id": "i2eVTk2Fb40",
+   "kind": "video",
+   "title": "What is Event Sourcing and CQRS? (EDA - part 3)",
+   "channel": "A Dev' Story",
+   "minutes": 8.2,
+   "why": "Visual explanation of storing events as the source of truth and building separate read models."
+  }
+ ],
+ "se_9_distributed-L18": [
+  {
+   "id": "XYvQHjWJJTE",
+   "kind": "video",
+   "title": "Distributed Tracing in Microservices | System Design",
+   "channel": "ByteMonk",
+   "minutes": 7.0,
+   "why": "Shows trace and span IDs propagating across services and how a trace view is assembled."
+  }
+ ],
+ "se_9_distributed-L19": [
+  {
+   "id": "hubE-wqGSzU",
+   "kind": "video",
+   "title": "What is Chaos Monkey?",
+   "channel": "Reliability Engineering",
+   "minutes": 5.5,
+   "why": "Origin and idea of Netflix's Chaos Monkey, the classic example of resilience testing in production."
+  }
+ ],
+ "se_9_distributed-L21": [
+  {
+   "id": "2HjnQlnA5eY",
+   "kind": "video",
+   "title": "Temporal in 7 Minutes - the TL;DR Intro",
+   "channel": "Temporal",
+   "minutes": 7.1,
+   "why": "Official intro to workflows, activities and durable replay."
+  },
+  {
+   "id": "0yZAqIsyskA",
+   "kind": "video",
+   "title": "Simplifying distributed systems development with Temporal's durable execution",
+   "channel": "Stripe Developers",
+   "minutes": 22.6,
+   "why": "Talk showing a real multi-step workflow made reliable by durable execution instead of hand-built retries and state."
+  }
+ ],
+ "se_9_distributed-L22": [
+  {
+   "id": "dsHyUgGMht0",
+   "kind": "video",
+   "title": "How GitHub's Database Self-Destructed in 43 Seconds",
+   "channel": "Kevin Fang",
+   "minutes": 12.1,
+   "why": "Retells GitHub's public 2018 postmortem: a 43-second network partition, a cross-region database failover and the recovery, tying together multi-region and failover lessons."
+  },
+  {
+   "id": "VjR8OJtGQLM",
+   "kind": "video",
+   "title": "How Roblox Went Down For 73 Hours",
+   "channel": "Kevin Fang",
+   "minutes": 16.4,
+   "why": "Walks through Roblox's published postmortem of a Consul outage, showing how a shared dependency became a single point of failure."
+  }
+ ]
+}

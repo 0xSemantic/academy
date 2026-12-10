@@ -1,0 +1,186 @@
+{
+ "media_5_ip_business-L01": [
+  {
+   "id": "RQOJgEA5e1k",
+   "kind": "video",
+   "title": "Introduction to IP: Crash Course Intellectual Property #1",
+   "channel": "CrashCourse",
+   "minutes": 10.2,
+   "why": "Crash Course introduces the main IP rights and why they exist, with animated examples."
+  }
+ ],
+ "media_5_ip_business-L02": [
+  {
+   "id": "Tamoj84j64I",
+   "kind": "video",
+   "title": "Copyright Basics: Crash Course Intellectual Property #2",
+   "channel": "CrashCourse",
+   "minutes": 12.3,
+   "why": "Crash Course covers how copyright arises automatically, what it protects and the exclusive rights it gives."
+  }
+ ],
+ "media_5_ip_business-L03": [
+  {
+   "id": "mM5fs2TCMKs",
+   "kind": "video",
+   "title": "Copyright Registration",
+   "channel": "U.S. Copyright Office",
+   "minutes": 6.3,
+   "why": "The US Copyright Office itself explains what registration is and what it adds beyond automatic copyright."
+  }
+ ],
+ "media_5_ip_business-L04": [
+  {
+   "id": "roGGUBeIN10",
+   "kind": "video",
+   "title": "How Copyright Works (Part 2): The \"Idea-Expression Dichotomy\" || What Is Law Even",
+   "channel": "What Is Law Even",
+   "minutes": 3.4,
+   "why": "Short, plain explanation of the idea-expression line: why a concept is free but your telling of it is protected."
+  }
+ ],
+ "media_5_ip_business-L05": [
+  {
+   "id": "G3hDdlMsFh8",
+   "kind": "video",
+   "title": "Works Made for Hire",
+   "channel": "U.S. Copyright Office",
+   "minutes": 4.1,
+   "why": "The US Copyright Office explains the two routes to a work made for hire and who becomes the author."
+  }
+ ],
+ "media_5_ip_business-L06": [
+  {
+   "id": "9q2LGOAykpk",
+   "kind": "video",
+   "title": "How Do Producer and Songwriter Splits Work?",
+   "channel": "Ari's Take",
+   "minutes": 8.2,
+   "why": "Ari Herstand explains how songwriter and producer splits are agreed and why they must be settled early."
+  },
+  {
+   "id": "IgWegU6uR1w",
+   "kind": "video",
+   "title": "How Split Sheets Work & Why Every Artist And Producer Needs Them",
+   "channel": "Top Music Attorney",
+   "minutes": 9.4,
+   "why": "A music attorney walks through what a split sheet contains and the disputes it prevents."
+  }
+ ],
+ "media_5_ip_business-L07": [
+  {
+   "id": "lVFYoVaNnrs",
+   "kind": "video",
+   "title": "Exclusive vs Non Exclusive License l What’s the difference?",
+   "channel": "Ayers Law TV ~ Andrew M. Ayers, Esq.",
+   "minutes": 5.9,
+   "why": "An attorney explains the practical difference between exclusive and non-exclusive licences."
+  }
+ ],
+ "media_5_ip_business-L08": [
+  {
+   "id": "4ZvJGV6YF6Y",
+   "kind": "video",
+   "title": "Creative Commons licences explained",
+   "channel": "Process Arts (Process Arts)",
+   "minutes": 5.5,
+   "why": "Animated walkthrough of each Creative Commons element (BY, SA, NC, ND) and how they combine."
+  }
+ ],
+ "media_5_ip_business-L09": [
+  {
+   "id": "UMIG4KnM8xw",
+   "kind": "video",
+   "title": "Free and Open Source software licenses explained",
+   "channel": "The Linux Experiment",
+   "minutes": 15.4,
+   "why": "Compares permissive and copyleft open source licences (MIT, GPL, LGPL and more) and their obligations."
+  }
+ ],
+ "media_5_ip_business-L10": [
+  {
+   "id": "3gWaAJR5L18",
+   "kind": "video",
+   "title": "Trademarks and Avoiding Consumer Confusion: Crash Course Intellectual Property #5",
+   "channel": "CrashCourse",
+   "minutes": 11.3,
+   "why": "Crash Course explains trademarks, distinctiveness and the likelihood-of-confusion test."
+  }
+ ],
+ "media_5_ip_business-L11": [
+  {
+   "id": "RrN7IxvAJto",
+   "kind": "video",
+   "title": "Patents, Novelty, and Trolls: Crash Course Intellectual Property #4",
+   "channel": "CrashCourse",
+   "minutes": 9.8,
+   "why": "Crash Course explains how patents work, the novelty requirement and patent trolls."
+  },
+  {
+   "id": "4EPhPyuTWyY",
+   "kind": "video",
+   "title": "Lecture 34: Trade Secrets and Protection",
+   "channel": "The Michelson 20MM Foundation",
+   "minutes": 5.0,
+   "why": "A short law lecture on what qualifies as a trade secret and the reasonable steps needed to keep one."
+  }
+ ],
+ "media_5_ip_business-L12": [
+  {
+   "id": "SvV8hZg9-XI",
+   "kind": "video",
+   "title": "AI Art: Copyright, Ownership and Infringement (oh my!)",
+   "channel": "Extra Credits",
+   "minutes": 9.2,
+   "why": "Extra Credits explains authorship, ownership and infringement questions around AI-generated art."
+  }
+ ],
+ "media_5_ip_business-L13": [
+  {
+   "id": "Q_9O8J9skL0",
+   "kind": "video",
+   "title": "Copyright, Exceptions, and Fair Use: Crash Course Intellectual Property #3",
+   "channel": "CrashCourse",
+   "minutes": 11.6,
+   "why": "Crash Course explains copyright exceptions and the four fair use factors with examples."
+  },
+  {
+   "id": "9g2U12SsRns",
+   "kind": "video",
+   "title": "YouTube Content ID",
+   "channel": "YouTube Creators",
+   "minutes": 3.2,
+   "why": "YouTube's own explanation of how Content ID matches uploads and what rights holders can do."
+  }
+ ],
+ "media_5_ip_business-L14": [
+  {
+   "id": "0sQXtKOqQH0",
+   "kind": "video",
+   "title": "YouTube Monetization Explained - How To Make Money From YouTube!",
+   "channel": "Justin Brown - Primal Video",
+   "minutes": 7.5,
+   "why": "Overview of the main ways a YouTube channel earns money, one slice of the wider monetisation map in this lesson."
+  }
+ ],
+ "media_5_ip_business-L15": [
+  {
+   "id": "SJD4gpirr0k",
+   "kind": "video",
+   "title": "Pricing Products for Print on Demand: 6 Pricing Strategies for Online Retailers",
+   "channel": "Printify",
+   "minutes": 12.8,
+   "why": "Printify, a print-on-demand provider, explains six ways to price POD products so the margin covers base cost."
+  }
+ ],
+ "media_5_ip_business-L18": [
+  {
+   "id": "ylj74jPHafE",
+   "kind": "video",
+   "title": "7-1 | Introduction to Transmedia Storytelling - Robert Pratten",
+   "channel": "The Future of Storytelling StoryMOOC",
+   "minutes": 7.9,
+   "why": "Robert Pratten introduces transmedia storytelling: how one story world spreads across media."
+  }
+ ]
+}

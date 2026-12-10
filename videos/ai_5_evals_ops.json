@@ -1,0 +1,184 @@
+{
+ "ai_5_evals_ops-L01": [
+  {
+   "id": "3rlYBCDK0K4",
+   "kind": "video",
+   "title": "AI Eval Concepts Explained in 15 Minutes",
+   "channel": "Hamel Husain",
+   "minutes": 14.4,
+   "why": "A leading eval practitioner explains why evals, not vibe checks, drive AI product quality."
+  },
+  {
+   "id": "YEaKXjHENyQ",
+   "kind": "video",
+   "title": "Evals in Action: From Frontier Research to Production Applications",
+   "channel": "OpenAI",
+   "minutes": 21.6,
+   "why": "OpenAI's own view of how evals are used from model research to shipped features."
+  }
+ ],
+ "ai_5_evals_ops-L02": [
+  {
+   "id": "e2i6JbU2R-s",
+   "kind": "video",
+   "title": "Error Analysis: The Highest ROI Technique In AI Engineering",
+   "channel": "Hamel Husain",
+   "minutes": 12.1,
+   "why": "Shows how reading real failures turns into categorised eval cases, the practical way to grow a golden set."
+  }
+ ],
+ "ai_5_evals_ops-L03": [
+  {
+   "id": "AyzLIRBuUN8",
+   "kind": "video",
+   "title": "What Exactly are AI Evals? And How to Build Your First One... Correctly!",
+   "channel": "Prompt Engineering",
+   "minutes": 19.2,
+   "why": "Builds a first eval harness step by step: cases, scorer, aggregate score."
+  }
+ ],
+ "ai_5_evals_ops-L04": [
+  {
+   "id": "M05L1DhFqcw",
+   "kind": "video",
+   "title": "What is the BLEU metric?",
+   "channel": "Hugging Face",
+   "minutes": 4.7,
+   "why": "Hugging Face's own explanation of n-gram overlap metrics and why they miss meaning, motivating semantic similarity."
+  }
+ ],
+ "ai_5_evals_ops-L05": [
+  {
+   "id": "7_LTU0LA374",
+   "kind": "video",
+   "title": "RAG Evaluation: Precision, Recall, Faithfulness, RAGAS Explained Clearly",
+   "channel": "Logical Lenses",
+   "minutes": 12.3,
+   "why": "Clear walkthrough of faithfulness and context metrics for RAG, the groundedness half of the lesson."
+  }
+ ],
+ "ai_5_evals_ops-L06": [
+  {
+   "id": "trfUBIDeI1Y",
+   "kind": "video",
+   "title": "LLM as a Judge: Scaling AI Evaluation Strategies",
+   "channel": "IBM Technology",
+   "minutes": 6.1,
+   "why": "Whiteboard overview of pairwise versus direct scoring judges, rubrics and known judge biases."
+  }
+ ],
+ "ai_5_evals_ops-L07": [
+  {
+   "id": "z4CiQPV0Mgw",
+   "kind": "video",
+   "title": "Cohen's Kappa (Inter-Rater-Reliability)",
+   "channel": "numiqo",
+   "minutes": 11.1,
+   "why": "Worked calculation of Cohen's kappa, the agreement statistic used to check a judge against humans."
+  }
+ ],
+ "ai_5_evals_ops-L08": [
+  {
+   "id": "vemZtEM63GY",
+   "kind": "video",
+   "title": "p-values: What they are and how to interpret them",
+   "channel": "StatQuest with Josh Starmer",
+   "minutes": 11.3,
+   "why": "Intuitive explanation of p-values for deciding whether a score change is real."
+  },
+  {
+   "id": "TqOeMYtOc1w",
+   "kind": "video",
+   "title": "Confidence Intervals, Clearly Explained!!!",
+   "channel": "StatQuest with Josh Starmer",
+   "minutes": 6.7,
+   "why": "Bootstrap-based picture of confidence intervals, the way to report an eval score with its uncertainty."
+  }
+ ],
+ "ai_5_evals_ops-L11": [
+  {
+   "id": "pTneXS_m1rk",
+   "kind": "video",
+   "title": "Langfuse Intro - Observability & Tracing Deep Dive",
+   "channel": "Langfuse",
+   "minutes": 11.2,
+   "why": "Live demo of LLM traces, spans, token counts and cost in an open-source observability tool."
+  }
+ ],
+ "ai_5_evals_ops-L12": [
+  {
+   "id": "a2eqVTTrDDw",
+   "kind": "video",
+   "title": "PII Exposed in Your Logs? Fix It Fast With Observability Pipelines",
+   "channel": "Datadog",
+   "minutes": 3.5,
+   "why": "Short demo of redacting PII in the log pipeline before storage."
+  }
+ ],
+ "ai_5_evals_ops-L13": [
+  {
+   "id": "uOG685WFO00",
+   "kind": "video",
+   "title": "ML Drift: Identifying Issues Before You Have a Problem",
+   "channel": "Fiddler AI",
+   "minutes": 15.4,
+   "why": "Explains data drift versus concept drift and how drift is measured and alerted on in production."
+  }
+ ],
+ "ai_5_evals_ops-L14": [
+  {
+   "id": "c1xPkDi-038",
+   "kind": "video",
+   "title": "Harnessing User Feedback at ChatGPT Scale | OpenAI | Arize Observe 2026",
+   "channel": "Arize AI",
+   "minutes": 20.9,
+   "why": "Conference talk on how OpenAI turns user feedback signals into product improvements at scale."
+  }
+ ],
+ "ai_5_evals_ops-L17": [
+  {
+   "id": "DhRoTONcyZE",
+   "kind": "video",
+   "title": "What is Low-Rank Adaptation (LoRA) | explained by the inventor",
+   "channel": "Edward Hu",
+   "minutes": 7.5,
+   "why": "The author of LoRA explains low-rank adapters and why they make fine-tuning cheap."
+  },
+  {
+   "id": "zYGDpG-pTho",
+   "kind": "video",
+   "title": "RAG vs Fine-Tuning vs Prompt Engineering: Optimizing AI Models",
+   "channel": "IBM Technology",
+   "minutes": 13.2,
+   "why": "Compares the three options, the when-to-fine-tune decision at the start of the lesson."
+  }
+ ],
+ "ai_5_evals_ops-L18": [
+  {
+   "id": "5HcDJ8e9NwY",
+   "kind": "video",
+   "title": "Data Quality Explained",
+   "channel": "IBM Technology",
+   "minutes": 3.9,
+   "why": "Short overview of data quality dimensions such as accuracy, completeness and consistency."
+  },
+  {
+   "id": "kGT4PcTEPP8",
+   "kind": "video",
+   "title": "What is Data Pipeline? | Why Is It So Popular?",
+   "channel": "ByteByteGo",
+   "minutes": 5.4,
+   "why": "Animated tour of collect, ingest, store, compute and consume stages of a data pipeline."
+  }
+ ],
+ "ai_5_evals_ops-L20": [
+  {
+   "id": "cvPEiPt7HXo",
+   "kind": "video",
+   "title": "Large Language Model Operations (LLMOps) Explained",
+   "channel": "IBM Technology",
+   "minutes": 6.9,
+   "why": "Overview of the LLMOps lifecycle that ties together evals, monitoring and deployment."
+  }
+ ]
+}

@@ -3,9 +3,9 @@
   {
    "id": "oswC6HiqHjM",
    "kind": "video",
-   "title": "",
-   "channel": "",
-   "minutes": null,
+   "title": "Audio Basics: Amplitude, Frequency & Wavelength",
+   "channel": "Audio University",
+   "minutes": 5.0,
    "why": "Short animated explanation of amplitude, frequency and wavelength from an audio-engineering educator."
   }
  ],
@@ -13,17 +13,17 @@
   {
    "id": "xJKypZXc3B4",
    "kind": "video",
-   "title": "",
-   "channel": "",
-   "minutes": null,
+   "title": "Audio Bit Depth and Sample Rate Explained",
+   "channel": "iZotope, Inc.",
+   "minutes": 6.2,
    "why": "iZotope explains sample rate and bit depth with waveform visuals and what each setting changes."
   },
   {
    "id": "IZJQXlbm2dU",
    "kind": "video",
-   "title": "",
-   "channel": "",
-   "minutes": null,
+   "title": "What is aliasing and the Nyquist theorem?",
+   "channel": "AwesomeAcoustics in English",
+   "minutes": 3.5,
    "why": "Shows aliasing happening on screen and why the Nyquist limit is half the sample rate."
   }
  ],
@@ -31,9 +31,9 @@
   {
    "id": "dM5AgwWimEE",
    "kind": "video",
-   "title": "",
-   "channel": "",
-   "minutes": null,
+   "title": "Dynamic vs Condenser Microphones | What's The Difference?",
+   "channel": "Audio University",
+   "minutes": 7.2,
    "why": "Compares dynamic and condenser microphones side by side, with audio examples of each."
   }
  ],
@@ -41,9 +41,9 @@
   {
    "id": "_XzGhc9mPVk",
    "kind": "video",
-   "title": "",
-   "channel": "",
-   "minutes": null,
+   "title": "Video Frame Rate, Bitrate, & Resolution MADE SIMPLE",
+   "channel": "Adventures in Video",
+   "minutes": 11.1,
    "why": "Clear walkthrough of frame rate, resolution and bitrate with visual examples."
   }
  ],
@@ -51,9 +51,9 @@
   {
    "id": "E0gvT2RHMXk",
    "kind": "video",
-   "title": "",
-   "channel": "",
-   "minutes": null,
+   "title": "What Is Gain Staging?",
+   "channel": "Sweetwater",
+   "minutes": 5.2,
    "why": "Sweetwater explains gain staging through a signal chain, showing headroom and clipping."
   }
  ],
@@ -61,9 +61,9 @@
   {
    "id": "aahLI1bIe-c",
    "kind": "video",
-   "title": "",
-   "channel": "",
-   "minutes": null,
+   "title": "Better audio EDITING using Room Tone",
+   "channel": "Randy Rektor",
+   "minutes": 5.5,
    "why": "Demonstrates why cuts in voice edits need room tone and how to lay it under gaps."
   }
  ],
@@ -71,17 +71,17 @@
   {
    "id": "bPAqLdnA7-0",
    "kind": "video",
-   "title": "",
-   "channel": "",
-   "minutes": null,
+   "title": "Frequency and EQ Explained - Audio Basics",
+   "channel": "Sweetwater",
+   "minutes": 8.5,
    "why": "Sweetwater walks through the frequency spectrum and EQ filter types with audible examples."
   },
   {
    "id": "Nnk7qp2TI3I",
    "kind": "video",
-   "title": "",
-   "channel": "",
-   "minutes": null,
+   "title": "How to Remove Background Noise EASILY - Audacity Tutorial For Beginners",
+   "channel": "Mike Russell",
+   "minutes": 3.4,
    "why": "A quick live demo of profile-based noise reduction in Audacity, the free tool most creators start with."
   }
  ],
@@ -89,27 +89,27 @@
   {
    "id": "eyH-a964kAs",
    "kind": "video",
-   "title": "",
-   "channel": "",
-   "minutes": null,
+   "title": "SFX Secrets: The J Cut & The L Cut",
+   "channel": "Fandor",
+   "minutes": 4.8,
    "why": "Shows J and L cuts in real film scenes so you can hear audio leading or trailing the picture."
   },
   {
    "id": "FVR8zz8ci2k",
    "kind": "video",
-   "title": "",
-   "channel": "",
-   "minutes": null,
-   "why": "StudioBinder breaks down editing techniques (cutting on action, match cuts, cross-cutting) with film clips."
+   "title": "6 Ways to Edit Any Scene  -  Essential Film & Video Editing Techniques Explained [Shot List Ep. 10]",
+   "channel": "StudioBinder",
+   "minutes": 18.8,
+   "why": "StudioBinder breaks down six common ways to cut a scene, using real film clips."
   }
  ],
  "media_3_audio_motion-L09": [
   {
    "id": "lgCYjek5_JY",
    "kind": "video",
-   "title": "",
-   "channel": "",
-   "minutes": null,
+   "title": "How To Use A Compressor | Threshold, Ratio, Attack, Release & More",
+   "channel": "Audio University",
+   "minutes": 7.0,
    "why": "Explains threshold, ratio, attack and release with gain-reduction meters and before and after audio."
   }
  ],
@@ -117,9 +117,9 @@
   {
    "id": "nOzZKEWJ5wk",
    "kind": "video",
-   "title": "",
-   "channel": "",
-   "minutes": null,
+   "title": "Volume vs Loudness - LUFS & LKFS for Measuring Loudness for Video",
+   "channel": "Curtis Judd",
+   "minutes": 10.1,
    "why": "Curtis Judd explains loudness vs volume and LUFS/LKFS targets for video, with metering on screen."
   }
  ],
@@ -127,17 +127,17 @@
   {
    "id": "U_tqB4IZvMk",
    "kind": "video",
-   "title": "",
-   "channel": "",
-   "minutes": null,
+   "title": "Foley Artists: How Movie Sound Effects Are Made",
+   "channel": "The Academy",
+   "minutes": 7.2,
    "why": "The Academy (Oscars) visits foley artists and shows how everyday props become film sound."
   },
   {
    "id": "_Jznye0iqYE",
    "kind": "video",
-   "title": "",
-   "channel": "",
-   "minutes": null,
+   "title": "Introduction to Foley and Sound Effects for Film",
+   "channel": "Filmmaker IQ",
+   "minutes": 15.7,
    "why": "Filmmaker IQ covers the history and craft of foley and sound effects layering."
   }
  ],
@@ -145,17 +145,17 @@
   {
    "id": "PG_u4NDJtwU",
    "kind": "video",
-   "title": "",
-   "channel": "",
-   "minutes": null,
+   "title": "Music Scales Explained in 6 Minutes",
+   "channel": "LANDR",
+   "minutes": 6.3,
    "why": "LANDR explains major and minor scales, intervals and keys on a keyboard in six minutes."
   },
   {
    "id": "__VtlxQZhXs",
    "kind": "video",
-   "title": "",
-   "channel": "",
-   "minutes": null,
+   "title": "Building Chords, Easy Music Theory",
+   "channel": "Sean Daniel",
+   "minutes": 5.7,
    "why": "Builds triads and simple chords step by step on a piano, the next step after scales."
   }
  ],
@@ -163,17 +163,17 @@
   {
    "id": "pAh83khT1no",
    "kind": "video",
-   "title": "",
-   "channel": "",
-   "minutes": null,
+   "title": "Color Grading 101 - Everything You Need to Know",
+   "channel": "Film Riot",
+   "minutes": 17.7,
    "why": "Film Riot covers correction vs grading, scopes and building a look."
   },
   {
    "id": "APLq7aPlDhk",
    "kind": "video",
-   "title": "",
-   "channel": "",
-   "minutes": null,
+   "title": "Color Temperature Explained  -  The Cinematographer's Guide to White Balance & Color Temp Fundamentals",
+   "channel": "StudioBinder",
+   "minutes": 10.8,
    "why": "StudioBinder explains colour temperature in kelvin and white balance with on-set examples."
   }
  ],
@@ -181,17 +181,17 @@
   {
    "id": "fvUn8l30VLc",
    "kind": "video",
-   "title": "",
-   "channel": "",
-   "minutes": null,
+   "title": "How To Mix Dialogue with Music for Film and Video",
+   "channel": "Curtis Judd",
+   "minutes": 5.2,
    "why": "Curtis Judd shows how to sit music under dialogue, with levels and ducking you can hear."
   },
   {
    "id": "aanmGbqd6j4",
    "kind": "video",
-   "title": "",
-   "channel": "",
-   "minutes": null,
+   "title": "How To Score Films - The Dark Art of Spotting",
+   "channel": "Guy Michelmore",
+   "minutes": 15.8,
    "why": "A working film composer explains spotting: choosing where cues start, stop and hit."
   }
  ],
@@ -199,17 +199,17 @@
   {
    "id": "AlXEzbhfZJM",
    "kind": "video",
-   "title": "",
-   "channel": "",
-   "minutes": null,
+   "title": "After Effects Tutorial - Easing (Motion Design Techniques)",
+   "channel": "MediaWorkbench",
+   "minutes": 4.9,
    "why": "Shows linear vs eased keyframes and the graph editor in After Effects, side by side."
   },
   {
    "id": "0N0NHlvMEWs",
    "kind": "video",
-   "title": "",
-   "channel": "",
-   "minutes": null,
+   "title": "The Principles of Motion Design",
+   "channel": "Envato",
+   "minutes": 10.4,
    "why": "Animated tour of motion design principles: easing, offset, overshoot and more."
   }
  ],
@@ -217,17 +217,17 @@
   {
    "id": "UahA-6QYfC0",
    "kind": "video",
-   "title": "",
-   "channel": "",
-   "minutes": null,
+   "title": "Typography Motion Graphics Animation in After Effects - After Effects Tutorial | Kinetic Typography",
+   "channel": "Motion Nations",
+   "minutes": 14.0,
    "why": "Builds a kinetic typography sequence in After Effects, showing staggered text animation."
   },
   {
    "id": "yG4IK-f3eHA",
    "kind": "video",
-   "title": "",
-   "channel": "",
-   "minutes": null,
+   "title": "Easy Lower Third Graphics in Fusion Page - DaVinci Resolve  Motion Graphics Tutorial for Beginners",
+   "channel": "Casey Faris",
+   "minutes": 13.6,
    "why": "Casey Faris builds an animated lower third in DaVinci Resolve Fusion, step by step."
   }
  ],
@@ -235,9 +235,9 @@
   {
    "id": "o5kUS8ZwR8g",
    "kind": "video",
-   "title": "",
-   "channel": "",
-   "minutes": null,
+   "title": "What Is Sync Licensing?",
+   "channel": "Spotify for Artists",
+   "minutes": 3.9,
    "why": "Spotify for Artists explains what a sync licence covers and how it relates to the master."
   }
  ],
@@ -245,9 +245,9 @@
   {
    "id": "vHuPWQz9AlI",
    "kind": "video",
-   "title": "",
-   "channel": "",
-   "minutes": null,
+   "title": "The dark side of AI voice cloning",
+   "channel": "Jeff Geerling",
+   "minutes": 13.1,
    "why": "Jeff Geerling shows how easily a voice can be cloned and argues why consent and disclosure matter."
   }
  ],
@@ -255,17 +255,17 @@
   {
    "id": "2p_Ks1ErH78",
    "kind": "video",
-   "title": "",
-   "channel": "",
-   "minutes": null,
+   "title": "The basics of FFMPEG | DenshiHelp",
+   "channel": "DenshiVideo",
+   "minutes": 10.6,
    "why": "Terminal walkthrough of ffmpeg basics: inputs, codecs, stream copy and common conversions."
   },
   {
    "id": "6uB65PdasQI",
    "kind": "video",
-   "title": "",
-   "channel": "",
-   "minutes": null,
+   "title": "you need to learn FFmpeg RIGHT NOW!!",
+   "channel": "DevOps Toolbox",
+   "minutes": 12.7,
    "why": "Fast demo of practical ffmpeg commands (convert, trim, extract audio, compress) on a real terminal."
   }
  ],
@@ -273,17 +273,17 @@
   {
    "id": "-4NXxY4maYc",
    "kind": "video",
-   "title": "",
-   "channel": "",
-   "minutes": null,
+   "title": "Explaining Digital Video: Formats, Codecs & Containers",
+   "channel": "ExplainingComputers",
+   "minutes": 14.7,
    "why": "ExplainingComputers separates containers from codecs and compares common formats."
   },
   {
    "id": "QoZ8pccsYo4",
    "kind": "video",
-   "title": "",
-   "channel": "",
-   "minutes": null,
+   "title": "How Video Compression Works",
+   "channel": "Leo Isikdogan",
+   "minutes": 4.7,
    "why": "Visual explanation of how video compression uses I, P and B frames and motion prediction."
   }
  ],
@@ -291,9 +291,9 @@
   {
    "id": "Gm_j5KRm1Ng",
    "kind": "video",
-   "title": "",
-   "channel": "",
-   "minutes": null,
+   "title": "Everything About Proxies",
+   "channel": "Casey Faris",
+   "minutes": 7.8,
    "why": "Casey Faris explains proxy workflows: when to use them, and how to relink for final delivery."
   }
  ]

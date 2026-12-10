@@ -1,0 +1,224 @@
+{
+ "media_4_pipelines-L01": [
+  {
+   "id": "qKPHNWEV5_o",
+   "kind": "video",
+   "title": "Post-Production Explained  -  Each Step of the Post-Production Process [Stages of Filmmaking, Ep 4]",
+   "channel": "StudioBinder",
+   "minutes": 21.8,
+   "why": "StudioBinder walks through each post-production stage in order, the human version of the pipeline this lesson automates."
+  }
+ ],
+ "media_4_pipelines-L02": [
+  {
+   "id": "pjnSE99-cz0",
+   "kind": "video",
+   "title": "Naming Files and Directories the Right Way",
+   "channel": "Skill Foundry",
+   "minutes": 7.4,
+   "why": "Concrete file and folder naming rules (no spaces, dates first, zero padding) shown on real examples."
+  },
+  {
+   "id": "Dj51kSjMe74",
+   "kind": "video",
+   "title": "How to Organize Your Video Assets | Folder Structure for Video Editors",
+   "channel": "Alexander Behne",
+   "minutes": 19.5,
+   "why": "A working editor's folder template for video projects, showing how structure keeps assets findable."
+  }
+ ],
+ "media_4_pipelines-L03": [
+  {
+   "id": "b4b8ktEV4Bg",
+   "kind": "video",
+   "title": "Hashing Algorithms and Security - Computerphile",
+   "channel": "Computerphile",
+   "minutes": 8.2,
+   "why": "Computerphile explains what a hash function is and why a checksum changes when a single bit changes."
+  }
+ ],
+ "media_4_pipelines-L04": [
+  {
+   "id": "3GJUM6pCpew",
+   "kind": "video",
+   "title": "Why is TV 29.97 frames per second?",
+   "channel": "Stand-up Maths",
+   "minutes": 14.4,
+   "why": "Stand-up Maths explains why NTSC runs at 29.97 fps, the root of rational frame rates."
+  },
+  {
+   "id": "ykjyNeuQROU",
+   "kind": "video",
+   "title": "Time Code: Drop Frame vs. Non-Drop Frame",
+   "channel": "Dana Lee",
+   "minutes": 3.9,
+   "why": "A short, clear explanation of drop-frame vs non-drop-frame timecode and when each is used."
+  }
+ ],
+ "media_4_pipelines-L05": [
+  {
+   "id": "2Fp1N6dof0Y",
+   "kind": "video",
+   "title": "Python Tutorial: Calling External Commands Using the Subprocess Module",
+   "channel": "Corey Schafer",
+   "minutes": 19.0,
+   "why": "Corey Schafer demos subprocess.run with argument lists, capturing output and checking return codes."
+  }
+ ],
+ "media_4_pipelines-L06": [
+  {
+   "id": "rSsEqO0dZU0",
+   "kind": "video",
+   "title": "Combine Multiple Videos Together with FFmpeg Without Re-Encoding",
+   "channel": "Nick Janetakis",
+   "minutes": 12.5,
+   "why": "Terminal demo of joining clips with ffmpeg's concat demuxer and stream copy, without re-encoding."
+  }
+ ],
+ "media_4_pipelines-L07": [
+  {
+   "id": "34E1om2Hk5M",
+   "kind": "video",
+   "title": "How to burn subtitles into a video with FFmpeg",
+   "channel": "Geoffrey Angapa",
+   "minutes": 4.7,
+   "why": "Short terminal demo of burning an SRT file into a video with ffmpeg's subtitles filter."
+  }
+ ],
+ "media_4_pipelines-L08": [
+  {
+   "id": "UcKkmwaRbsQ",
+   "kind": "video",
+   "title": "A Deep Dive Into Pathlib And The Magic Behind It",
+   "channel": "ArjanCodes",
+   "minutes": 16.9,
+   "why": "ArjanCodes tours pathlib (Path objects, joining, globbing, stem and suffix) with live code."
+  }
+ ],
+ "media_4_pipelines-L09": [
+  {
+   "id": "oUJbuFMyBDk",
+   "kind": "video",
+   "title": "What is a MESSAGE QUEUE and Where is it used?",
+   "channel": "Gaurav Sen",
+   "minutes": 10.0,
+   "why": "Gaurav Sen explains what a message queue is and why producers hand work to workers through one."
+  },
+  {
+   "id": "yGO4Igb45V0",
+   "kind": "video",
+   "title": "Every engineer should know this (retries with jitter)",
+   "channel": "Software Developer Diaries",
+   "minutes": 9.3,
+   "why": "Explains why retries need exponential backoff plus jitter, with a simulation of retry storms."
+  }
+ ],
+ "media_4_pipelines-L10": [
+  {
+   "id": "XAccGbtl3Z8",
+   "kind": "video",
+   "title": "Idempotency - What it is and How to Implement it",
+   "channel": "Alex Hyett",
+   "minutes": 8.1,
+   "why": "Alex Hyett explains idempotency and idempotency keys, with examples of safe retries."
+  }
+ ],
+ "media_4_pipelines-L11": [
+  {
+   "id": "I2mWnh66Bkg",
+   "kind": "video",
+   "title": "12 Logging BEST Practices in 12 minutes",
+   "channel": "Better Stack",
+   "minutes": 12.0,
+   "why": "Twelve practical logging rules, including structured logs and log levels, in twelve minutes."
+  }
+ ],
+ "media_4_pipelines-L12": [
+  {
+   "id": "yvNQoD32Qqo",
+   "kind": "video",
+   "title": "OTP Learning Series 05: Subtitle length and reading speed",
+   "channel": "TED Translators",
+   "minutes": 8.2,
+   "why": "TED Translators explain subtitle line length and reading speed (characters per second) rules."
+  }
+ ],
+ "media_4_pipelines-L13": [
+  {
+   "id": "HbY51mVKrcE",
+   "kind": "video",
+   "title": "OpenAI Whisper Demo: Convert Speech to Text in Python",
+   "channel": "Rob Mulla",
+   "minutes": 5.0,
+   "why": "Rob Mulla runs OpenAI Whisper from Python on a real audio file and shows the timestamped output."
+  }
+ ],
+ "media_4_pipelines-L14": [
+  {
+   "id": "S2A8DIPhz7k",
+   "kind": "video",
+   "title": "Blender - How To Use Command Line Rendering",
+   "channel": "Blender Rookie",
+   "minutes": 5.4,
+   "why": "Shows how to render a Blender file from the command line in background mode."
+  },
+  {
+   "id": "6y4PSQOsJck",
+   "kind": "video",
+   "title": "I Used a Render Farm and This Is What I Learned (Cloud Rendering for Blender)",
+   "channel": "Brandon 3D",
+   "minutes": 9.5,
+   "why": "Brandon 3D tries a cloud render farm for a Blender project and reports what he learned about cost and speed."
+  }
+ ],
+ "media_4_pipelines-L15": [
+  {
+   "id": "wMnVHeXPb6c",
+   "kind": "video",
+   "title": "What is C2PA? C2PA and Digital Authenticity",
+   "channel": "Eye on Tech",
+   "minutes": 3.1,
+   "why": "Short explainer of C2PA content credentials and how provenance metadata travels with a file."
+  }
+ ],
+ "media_4_pipelines-L16": [
+  {
+   "id": "zHOQ7p0AH0A",
+   "kind": "video",
+   "title": "Helping Creators Disclose Altered or Synthetic Content",
+   "channel": "YouTube Insider",
+   "minutes": 8.4,
+   "why": "YouTube's own team explains when and how creators must disclose altered or synthetic content."
+  }
+ ],
+ "media_4_pipelines-L18": [
+  {
+   "id": "aFwZgth790Q",
+   "kind": "video",
+   "title": "How to Upload Videos with the YouTube API (using Python)",
+   "channel": "Tony Teaches Tech",
+   "minutes": 23.0,
+   "why": "Walkthrough of uploading a video with the YouTube Data API from Python, including OAuth setup."
+  }
+ ],
+ "media_4_pipelines-L19": [
+  {
+   "id": "WdRiZEwBhsM",
+   "kind": "video",
+   "title": "Understanding Parallel Computing: Amdahl's Law",
+   "channel": "LinuxMagazine",
+   "minutes": 5.7,
+   "why": "Explains Amdahl's law with diagrams: why the serial part of a job caps parallel speed-up."
+  }
+ ],
+ "media_4_pipelines-L20": [
+  {
+   "id": "cIBFEhD77b4",
+   "kind": "video",
+   "title": "Topological Sort | Kahn's Algorithm | Graph Theory",
+   "channel": "WilliamFiset",
+   "minutes": 13.5,
+   "why": "WilliamFiset animates Kahn's algorithm (in-degrees and a queue) for topological ordering of a DAG."
+  }
+ ]
+}

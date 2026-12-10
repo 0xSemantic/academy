@@ -1,0 +1,228 @@
+{
+ "sec_4_blockchain-L01": [
+  {
+   "id": "JyxRH18YlpA",
+   "kind": "video",
+   "title": "How Bitcoin Works - Computerphile",
+   "channel": "Computerphile",
+   "minutes": 7.5,
+   "why": "Shows how hashing links blocks into a tamper-evident chain."
+  },
+  {
+   "id": "qHMLy5JjbjQ",
+   "kind": "video",
+   "title": "Merkle Tree with real world examples",
+   "channel": "Gaurav Sen",
+   "minutes": 14.9,
+   "why": "Builds a Merkle tree and proof step by step."
+  }
+ ],
+ "sec_4_blockchain-L02": [
+  {
+   "id": "e3ugVpBBlhc",
+   "kind": "video",
+   "title": "ECDSA Signatures | How does ECDSA work and what are Elliptic Curves?",
+   "channel": "Ciara Nightingale",
+   "minutes": 10.2,
+   "why": "Visual explanation of the signature scheme behind Ethereum accounts."
+  }
+ ],
+ "sec_4_blockchain-L03": [
+  {
+   "id": "M3EFi_POhps",
+   "kind": "video",
+   "title": "Proof-of-Stake (vs proof-of-work)",
+   "channel": "Simply Explained",
+   "minutes": 8.0,
+   "why": "Clear animation of how consensus differs between PoW and PoS."
+  }
+ ],
+ "sec_4_blockchain-L04": [
+  {
+   "id": "RQzuQb0dfBM",
+   "kind": "video",
+   "title": "Learn Solidity in 20 Minutes!",
+   "channel": "Dapp University",
+   "minutes": 17.8,
+   "why": "Fast tour of the language features the lesson reads for security."
+  }
+ ],
+ "sec_4_blockchain-L06": [
+  {
+   "id": "4Mm3BCyHtDY",
+   "kind": "video",
+   "title": "Reentrancy | Hack Solidity (0.6)",
+   "channel": "Smart Contract Programmer",
+   "minutes": 15.5,
+   "why": "Runs a reentrancy attack and the fix in Remix on test contracts."
+  }
+ ],
+ "sec_4_blockchain-L07": [
+  {
+   "id": "zqHb-ipbmIo",
+   "kind": "video",
+   "title": "Arithmetic Overflow and Underflow | Hack Solidity (0.6)",
+   "channel": "Smart Contract Programmer",
+   "minutes": 11.6,
+   "why": "Demonstrates wraparound before 0.8 on a test contract."
+  },
+  {
+   "id": "Nb_OCGYM0cA",
+   "kind": "video",
+   "title": "Integer Overflow in Solidity 0.8.0?",
+   "channel": "Elevate Cyber",
+   "minutes": 7.7,
+   "why": "Shows what 0.8 checks and where unchecked and casting still bite."
+  }
+ ],
+ "sec_4_blockchain-L08": [
+  {
+   "id": "p9Duw4jjZL8",
+   "kind": "video",
+   "title": "Tx.Origin Authentication - Solidity Smart Contract Vulns",
+   "channel": "Elevate Cyber",
+   "minutes": 8.1,
+   "why": "Shows why tx.origin auth fails when called through another contract."
+  }
+ ],
+ "sec_4_blockchain-L09": [
+  {
+   "id": "DgqCPV-fMs0",
+   "kind": "video",
+   "title": "Proxy Patterns: Implementation and Practices  -  Forge College",
+   "channel": "Forge College",
+   "minutes": 9.4,
+   "why": "Explains proxy layouts and how storage slots must line up."
+  },
+  {
+   "id": "MirRjFlR5Vw",
+   "kind": "video",
+   "title": "DelegateCall - part 1 - Smart Contract Exploit",
+   "channel": "Elevate Cyber",
+   "minutes": 11.8,
+   "why": "Shows how delegatecall runs code in the caller's storage."
+  }
+ ],
+ "sec_4_blockchain-L10": [
+  {
+   "id": "jq1b-ZDRVDc",
+   "kind": "video",
+   "title": "Signature Replay | Hack Solidity (0.6)",
+   "channel": "Smart Contract Programmer",
+   "minutes": 10.9,
+   "why": "Replays a signature on a test contract and adds nonces to fix it."
+  },
+  {
+   "id": "X-HVI9dFv94",
+   "kind": "video",
+   "title": "What are YOU signing on your hardware wallet?? (EIP-712 signing and calldata)",
+   "channel": "Patrick Collins",
+   "minutes": 8.0,
+   "why": "Shows what typed EIP-712 data looks like when you sign."
+  }
+ ],
+ "sec_4_blockchain-L11": [
+  {
+   "id": "cizLhxSKrAc",
+   "kind": "video",
+   "title": "How do LIQUIDITY POOLS work? (Uniswap, Curve, Balancer) | DEFI Explained",
+   "channel": "Finematics",
+   "minutes": 10.5,
+   "why": "Animated explanation of pools and the constant product curve."
+  },
+  {
+   "id": "bppm8CjW3_o",
+   "kind": "video",
+   "title": "Constant Product AMM Spot Price Examples | DeFi",
+   "channel": "Smart Contract Programmer",
+   "minutes": 4.7,
+   "why": "Works numeric examples of price and price impact."
+  }
+ ],
+ "sec_4_blockchain-L12": [
+  {
+   "id": "8yifD9y_Eo8",
+   "kind": "video",
+   "title": "What is MEV? Front-running, Sandwich Attacks, and Slippage Explained",
+   "channel": "Whiteboard Crypto",
+   "minutes": 9.4,
+   "why": "Animated sandwich attack and why slippage limits help."
+  }
+ ],
+ "sec_4_blockchain-L13": [
+  {
+   "id": "mCJUhnXQ76s",
+   "kind": "video",
+   "title": "Borrow Millions In DEFI With NO COLLATERAL? FLASH LOANS Explained (Aave, dYdX)",
+   "channel": "Finematics",
+   "minutes": 12.2,
+   "why": "Explains how flash loans work in one transaction and how they amplify oracle bugs."
+  }
+ ],
+ "sec_4_blockchain-L14": [
+  {
+   "id": "aTp9er6S73M",
+   "kind": "video",
+   "title": "Lending And Borrowing In DEFI Explained - Aave, Compound",
+   "channel": "Finematics",
+   "minutes": 13.5,
+   "why": "Collateral, health factor and liquidations, animated."
+  }
+ ],
+ "sec_4_blockchain-L16": [
+  {
+   "id": "nT26cIz8HjI",
+   "kind": "video",
+   "title": "What is a Crypto Bridge? (Examples + Purpose for Blockchains)",
+   "channel": "Whiteboard Crypto",
+   "minutes": 9.0,
+   "why": "Animated lock-and-mint model so the proof-verification risks make sense."
+  }
+ ],
+ "sec_4_blockchain-L17": [
+  {
+   "id": "aOqhQvWhUG0",
+   "kind": "video",
+   "title": "What is a smart contract audit? How to prepare for a smart contract audit?",
+   "channel": "Cyfrin Audits",
+   "minutes": 6.3,
+   "why": "An audit firm on scope, process and preparation."
+  },
+  {
+   "id": "TmZ8gH-toX0",
+   "kind": "video",
+   "title": "How to Audit a Smart Contract | Can you find the Solidity Security Vulnerabilities?",
+   "channel": "Patrick Collins",
+   "minutes": 23.7,
+   "why": "A manual review walkthrough on a deliberately vulnerable contract."
+  }
+ ],
+ "sec_4_blockchain-L18": [
+  {
+   "id": "juyY-CTolac",
+   "kind": "video",
+   "title": "Fuzz & Invariant Tests | The secret to finding CRITICAL vulnerabilities faster",
+   "channel": "Patrick Collins",
+   "minutes": 9.5,
+   "why": "Foundry fuzz and invariant tests shown in code."
+  },
+  {
+   "id": "YNZ-3l4S4M0",
+   "kind": "video",
+   "title": "How To Find Smart Contract Vulnerabilities Automatically: Slither Complete Tutorial",
+   "channel": "JohnnyTime",
+   "minutes": 14.4,
+   "why": "Runs Slither and triages its findings."
+  }
+ ],
+ "sec_4_blockchain-L19": [
+  {
+   "id": "b6zEWJwMcGc",
+   "kind": "video",
+   "title": "Secereum - Audit Findings 101 and 201 (Ethereum Smart Contract Security)",
+   "channel": "Dylan Davis",
+   "minutes": 23.8,
+   "why": "How findings are classified and written up in audit reports."
+  }
+ ]
+}
