@@ -1,10 +1,11 @@
 # Semantic Academy backend: setup (about 10 minutes)
 
-Everything lives in ONE Google account of your choice (the one whose Gmail sends sign-in codes):
-a Google Sheet (learners), a Drive folder (saved progress) and a Google Form (certificate claims).
+Everything lives in ONE Google account: the account that owns the certificate Form
+(https://docs.google.com/forms/d/1732oOMwsMm8cZeIj77Xi4jqjF1fmJswAnyj4a_68waI/edit). Its Gmail sends the sign-in codes.
+The script reuses that Form, reopens it for responses and links its answers to the new Sheet.
 
 ## 1. Create the Sheet and paste the script
-1. Sign in to the Google account you want to use. Open https://sheets.new and name it `Semantic Academy`.
+1. Sign in to the Google account that owns the Form above (open the link: you should see the editor, not the closed page). Open https://sheets.new and name it `Semantic Academy`.
 2. In the Sheet: **Extensions → Apps Script**. Delete the sample code.
 3. Paste the whole of `backend/Code.gs` and click **Save**.
 

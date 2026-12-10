@@ -13,6 +13,8 @@
  */
 
 const SITE = "https://0xsemantic.github.io/academy/";
+// The existing certificate Form (owned by the account that runs this script). Empty = create a new Form.
+const EXISTING_FORM_ID = "1732oOMwsMm8cZeIj77Xi4jqjF1fmJswAnyj4a_68waI";
 const USERS = "Users";
 const USER_HEADERS = ["id", "email", "name", "created", "last_seen", "sign_ins", "lessons_studied", "questions_answered", "xp", "courses_enrolled", "newsletter"];
 const CODE_TTL_S = 15 * 60;          // a sign-in code lives 15 minutes
@@ -30,7 +32,13 @@ function setup() {
   if (!P.getProperty("FOLDER_ID")) P.setProperty("FOLDER_ID", DriveApp.createFolder("Semantic Academy progress").getId());
 
   let form;
-  if (P.getProperty("FORM_ID")) form = FormApp.openById(P.getProperty("FORM_ID"));
+  if (!P.getProperty("FORM_ID") && EXISTING_FORM_ID) {
+    form = FormApp.openById(EXISTING_FORM_ID); // fails clearly if this account cannot edit the Form
+    const titles = form.getItems().map((it) => it.getTitle().trim().toLowerCase());
+    ["name", "email", "optin", "course", "payload"].forEach((t) => { if (titles.indexOf(t) < 0) throw new Error("The Form is missing the question titled '" + t + "'."); });
+    P.setProperty("FORM_ID", form.getId());
+  }
+  if (P.getProperty("FORM_ID")) form = form || FormApp.openById(P.getProperty("FORM_ID"));
   else {
     form = FormApp.create("Semantic Academy certificate claims");
     form.setDescription("Submitted automatically by the Semantic Academy website when a learner claims a certificate.");
@@ -45,6 +53,12 @@ function setup() {
     form.setDestination(FormApp.DestinationType.SPREADSHEET, SpreadsheetApp.getActiveSpreadsheet().getId());
     P.setProperty("FORM_ID", form.getId());
   }
+  // make sure it accepts responses and sends them to THIS spreadsheet
+  form.setAcceptingResponses(true);
+  if (form.getDestinationId() !== SpreadsheetApp.getActiveSpreadsheet().getId()) {
+    try { form.removeDestination(); } catch (e) {}
+    form.setDestination(FormApp.DestinationType.SPREADSHEET, SpreadsheetApp.getActiveSpreadsheet().getId());
+  }
   // entry ids come from a prefilled link
   const resp = form.createResponse();
   form.getItems().forEach((it) => {
@@ -52,11 +66,12 @@ function setup() {
     resp.withItemResponse(r);
   });
   const ids = (resp.toPrefilledUrl().match(/entry\.\d+/g) || []);
-  const names = form.getItems().map((it) => it.getTitle());
+  const names = form.getItems().map((it) => it.getTitle().trim().toLowerCase());
   const entries = {}; names.forEach((n, i) => (entries[n] = ids[i]));
   const formAction = form.getPublishedUrl().replace(/\/viewform.*$/, "/formResponse");
   const out = {
     formEditUrl: form.getEditUrl(),
+    ownerAccount: Session.getEffectiveUser().getEmail(),
     spreadsheet: SpreadsheetApp.getActiveSpreadsheet().getUrl(),
     configJs: { formAction: formAction, entries: entries, authUrl: "<paste the Web app URL after Deploy>" },
     responsesCsvUrl: "<Web app URL>?action=responses&key=" + P.getProperty("RESPONSES_KEY"),
