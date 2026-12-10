@@ -49,94 +49,89 @@ async function landingView() {
   const startHref = started ? "#/dashboard" : "#/domains";
   const doms = cat.domains;
   const nC = (d) => d.courses.length + d.case_studies.length;
-  app.innerHTML = `<div class="lp">
+  const hrs = (c) => Math.max(1, Math.round((+c.minutes || 0) / 60));
+  const pathPanel = (d) => {
+    const ids = [...d.courses, ...d.case_studies].filter((id) => cat.courses[id]);
+    const shown = ids.slice(0, 7);
+    return `<div class="x-ph"><span class="x-pi" style="--dc:${d.color}">${d.icon}</span><div><h3>${esc(d.title)}</h3><p>${esc(d.blurb)}</p></div></div>
+      <div class="x-pm"><span><b>${nC(d)}</b> ${nC(d) === 1 ? "course" : "courses"}</span><span><b>${d.lessons}</b> lessons</span><span><b>${d.questions.toLocaleString()}</b> questions</span></div>
+      <ol class="x-pl">${shown.map((id, i) => { const c = cat.courses[id]; return `<li><a href="#/course/${id}"><span class="n">${String(i + 1).padStart(2, "0")}</span><span class="t">${esc(cTitle(c))}${i === 0 ? ' <em class="x-start">Start here</em>' : ""}</span><span class="m">${(c.lessons || []).length} lessons · ~${hrs(c)} h</span><span class="g" aria-hidden="true">→</span></a></li>`; }).join("")}</ol>
+      ${ids.length > shown.length ? `<a class="x-more" href="#/domain/${d.id}">See all ${ids.length} in ${esc(d.title)} →</a>` : `<a class="x-more" href="#/domain/${d.id}">Open ${esc(d.title)} →</a>`}`;
+  };
+  app.innerHTML = `<div class="lp x-lp">
   <header class="lp-nav"><div class="wrap">
     <a class="brand" href="#/"><span class="mark">SA</span><span class="bname">Semantic Academy</span></a>
     <nav class="links" aria-label="Sections">
-      <button data-go="domains">Courses</button><button data-go="features">Features</button><button data-go="try">Try a question</button><button data-go="certs">Certificates</button><button data-go="faq">FAQ</button>
+      <button data-go="paths">Paths</button><button data-go="inside">How it works</button><button data-go="try">Try it</button><button data-go="certs">Certificates</button><button data-go="faq">FAQ</button>
     </nav>
     <button class="iconbtn themebtn" type="button" data-theme-toggle aria-label="Switch light or dark mode" title="Light or dark mode"></button>
-    <a class="btn glass hide-sm" href="#/verify">Verify a certificate</a>
+    <a class="btn glass hide-sm" href="#/verify">Verify</a>
     <a class="btn grad" href="${startHref}">${started ? "Open dashboard" : "Start free"}</a>
   </div></header>
 
-  <section class="lp-hero"><div class="wrap">
-    <div>
-      <span class="badge2"><b>FREE</b> No account. No paywall. Code runs in your browser.</span>
-      <h1 class="big">Learn to <em class="serif gold">build, secure</em> and <em class="serif ul">sell<svg viewBox="0 0 200 14" preserveAspectRatio="none" aria-hidden="true"><path d="M2 10 C 50 2, 120 2, 198 8" fill="none" stroke="#c99415" stroke-width="4" stroke-linecap="round"/></svg></em> in the AI era.</h1>
-      <p class="lead">${esc(cat.tagline || "From zero to hired, or to founder, in about 3 months.")} ${T.courses} courses that start from zero and climb to senior level, with lessons you can run, questions that grade you instantly, and certificates anyone can verify.</p>
-      <div class="cta"><a class="btn grad big" href="${startHref}">${started ? "Continue learning →" : "Start learning free →"}</a><button class="btn glass big" data-go="domains">Explore ${T.courses} courses</button></div>
-      <div class="trust"><span><i>✓</i> Python, Go, JS and SQL run in the browser</span><span><i>✓</i> Progress stays on your device</span><span><i>✓</i> Signed, verifiable certificates</span></div>
+  <section class="x-hero"><div class="wrap">
+    <div class="x-copy">
+      <span class="x-eyebrow"><i></i> Free and open · no account · runs in your browser</span>
+      <h1 class="big">Learn to <em class="serif gold">build, secure</em> and <em class="serif ul">sell<svg viewBox="0 0 200 14" preserveAspectRatio="none" aria-hidden="true"><path d="M2 10 C 50 2, 120 2, 198 8" fill="none" stroke-width="4" stroke-linecap="round"/></svg></em> in the AI era.</h1>
+      <p class="x-lead">Courses that start at zero and climb to senior level. Read a lesson, run the code, answer graded questions, and earn a certificate anyone can verify.</p>
+      <div class="x-cta"><a class="btn grad big" href="${startHref}">${started ? "Continue learning →" : "Start learning free →"}</a><button class="btn glass big" data-go="paths">Choose a path</button></div>
+      <dl class="x-stats">
+        <div><dt data-count="${T.courses}">${T.courses}</dt><dd>courses</dd></div>
+        <div><dt data-count="${T.lessons}">${T.lessons.toLocaleString()}</dt><dd>lessons</dd></div>
+        <div><dt data-count="${T.questions}">${T.questions.toLocaleString()}</dt><dd>graded questions</dd></div>
+        <div><dt>$0</dt><dd>forever</dd></div>
+      </dl>
     </div>
-    <div class="hv" aria-hidden="true">
-      <div class="hcert"><span class="ct">Certificate of completion</span><b>AI Agents and Tool Use</b><i>Your Name</i><span class="seal">SA</span></div>
-      <div class="editor">
-        <div class="ed-top"><i style="background:#ff5f57"></i><i style="background:#febc2e"></i><i style="background:#28c840"></i>
-          <div class="ed-tabs"><span class="on">rate_limit.py</span><span>main.go</span><span>app.js</span></div></div>
-<div class="ed-body"><span class="k">from</span> time <span class="k">import</span> monotonic
-
-<span class="k">class</span> <span class="f">TokenBucket</span>:
-    <span class="k">def</span> <span class="f">__init__</span>(self, rate, burst):
-        self.rate, self.tokens = rate, burst
-        self.burst, self.t = burst, monotonic()
-
-    <span class="k">def</span> <span class="f">allow</span>(self):
-        now = monotonic()
-        self.tokens = <span class="f">min</span>(self.burst, self.tokens +
-                          (now - self.t) * self.rate)
-        self.t = now
-        <span class="k">if</span> self.tokens &gt;= <span class="n">1</span>:
-            self.tokens -= <span class="n">1</span>; <span class="k">return</span> <span class="n">True</span>
-        <span class="k">return</span> <span class="n">False</span>  <span class="c"># send 429</span></div>
-        <div class="ed-run"><span class="rb">▶ Run</span><span class="muted small">Step through · Edit · Python | Go | JavaScript</span></div>
-        <div class="ed-out"><div class="ln">✓ test_allows_burst passed</div><div class="ln">✓ test_refills_over_time passed</div><div class="ln">+25 XP · Lesson mastered</div></div>
+    <div class="x-win" aria-hidden="true">
+      <div class="x-wbar"><i></i><i></i><i></i><span>Lesson 7 · System Design from Zero</span></div>
+      <div class="x-wbody">
+        <div class="x-wtitle"><span class="x-lv">L2 Core</span><b>Rate limiting with a token bucket</b></div>
+        <svg class="x-dia" viewBox="0 0 420 112">
+          <rect x="4" y="14" width="96" height="40" rx="9" class="xb1"/><text x="52" y="39">Client</text>
+          <rect x="162" y="14" width="104" height="40" rx="9" class="xb2"/><text x="214" y="39">Limiter</text>
+          <rect x="320" y="14" width="96" height="40" rx="9" class="xb3"/><text x="368" y="39">API</text>
+          <path d="M100 34 H158" class="ln"/><path d="M152 29 L158 34 L152 39" class="ln"/><path d="M266 34 H316" class="ln"/><path d="M310 29 L316 34 L310 39" class="ln"/>
+          <path d="M214 54 V78 H52 V60" class="ln bad"/><path d="M47 65 L52 59 L57 65" class="ln bad solid"/><text x="133" y="98" class="sm">over the limit: 429 + Retry-After</text>
+        </svg>
+        <pre class="x-code"><span class="k">def</span> <span class="f">allow</span>(self):
+    self.refill()
+    <span class="k">if</span> self.tokens &gt;= <span class="n">1</span>:
+        self.tokens -= <span class="n">1</span>
+        <span class="k">return</span> <span class="n">True</span>
+    <span class="k">return</span> <span class="n">False</span>  <span class="c"># send 429</span></pre>
+        <div class="x-run"><span class="rb">▶ Run</span><span class="ok">✓ 3 of 3 tests passed</span><span class="xp">+25 XP</span></div>
       </div>
-      <div class="float f1"><span class="fi" style="background:rgba(240,180,41,.15)">🔥</span><div><b>12-day streak</b><small>Keep it going</small></div></div>
-      <div class="float f2"><span class="fi" style="background:rgba(63,182,139,.15)">🎯</span><div><b>L4 Expert unlocked</b><small>System Design</small></div></div>
-      <div class="float f3"><span class="fi" style="background:rgba(163,113,247,.18)">🏅</span><div><b>Certificate earned</b><small>Signed · QR verifiable</small></div></div>
+      <div class="x-badge"><span class="seal">SA</span><div><b>Certificate earned</b><small>Signed · verifiable by QR</small></div></div>
     </div>
   </div></section>
 
-  <div class="marquee" aria-hidden="true"><div class="track">${[...TOPICS, ...TOPICS].map((t) => `<span>${esc(t)}</span>`).join("")}</div></div>
+  <div class="x-langs"><div class="wrap"><span>Code runs right in the page:</span><b>Python</b><b>Go</b><b>JavaScript</b><b>SQL</b><span class="x-dot">·</span><span>Diagrams, step-through debugger and instant grading built in</span></div></div>
 
-  <div class="wrap"><div class="counters reveal">
-    <div class="counter"><b data-count="${T.courses}">0</b><span>courses</span></div>
-    <div class="counter"><b data-count="${T.lessons}">0</b><span>lessons</span></div>
-    <div class="counter"><b data-count="${T.questions}">0</b><span>practice questions</span></div>
-    <div class="counter"><b data-count="${T.terms}">0</b><span>glossary terms</span></div>
-  </div></div>
-
-  <section class="s shelf-s"><div class="wrap">
-    <div class="s-head reveal"><span class="eyebrow2">Start anywhere</span><h2>Seven doors in. <em class="serif gold">Pick yours.</em></h2><p>The first course of every domain starts from zero. Each one climbs five levels, from Warm-up to Boss, and ends in a signed certificate.</p></div>
-    <div class="shelf">${doms.map((d, i) => { const id = d.courses[0]; const c = cat.courses[id]; if (!c) return ""; return `<a class="book reveal" href="#/course/${id}" style="--dc:${d.color}">
-      <span class="bn">${String(i + 1).padStart(2, "0")}</span><span class="bd">${d.icon} ${esc(d.title)}</span>
-      <h3>${esc(c.title)}</h3>
-      <div class="ladder" aria-label="Five levels">${["Warm-up", "Core", "Applied", "Expert", "Boss"].map((l, j) => `<span class="lv l${j + 1}" title="${l}"></span>`).join("")}</div>
-      <div class="bm"><span>${(c.lessons || []).length} lessons</span><span>${c.count} questions</span><span>~${Math.round((+c.minutes || 0) / 60)} h</span></div>
-      <span class="go">Open course →</span></a>`; }).join("")}</div>
-  </div></section>
-
-  <section class="s" id="lp-domains"><div class="wrap">
-    <div class="s-head reveal"><span class="eyebrow2">${doms.length} domains</span><h2>One academy. Every skill the <span class="gtext">AI economy</span> pays for.</h2><p>Engineering, security, marketing, media and career skills, each taught from first principles to professional level.</p></div>
-    <div class="dgrid7">${doms.map((d) => `<a class="dcard2 reveal" href="#/domain/${d.id}" style="--dc:${d.color}">
-      <span class="di">${d.icon}</span><h3>${esc(d.title)}</h3><p>${esc(d.blurb)}</p>
-      <div class="dm"><span>${nC(d)} ${nC(d) === 1 ? "course" : "courses"}</span><span>${d.lessons} lessons</span><span>${d.questions.toLocaleString()} questions</span>${d.planned.length ? `<span>+${d.planned.length} coming</span>` : ""}</div>
-      <span class="go">Explore →</span></a>`).join("")}</div>
-  </div></section>
-
-  <section class="s" id="lp-features"><div class="wrap">
-    <div class="s-head reveal"><span class="eyebrow2">Why it works</span><h2>Not videos you forget. <span class="gtext2">Reps you remember.</span></h2><p>Every lesson ends in practice, and every answer teaches you something.</p></div>
-    <div class="bento">
-      <div class="bx w4 reveal"><span class="bi">⚡</span><h3>Real code, running in your browser</h3><p>Edit any example and run it, or step through it line by line. No installs, no servers, nothing to configure.</p>
-        <div class="langs"><span>Python</span><span>Go</span><span>JavaScript</span><span>SQL</span></div></div>
-      <div class="bx reveal"><span class="bi">🧠</span><h3>Zero to senior</h3><p>Five levels per course, from Warm-up to Boss. Each level unlocks the next.</p></div>
-      <div class="bx reveal"><span class="bi">🧪</span><h3>Graded instantly</h3><p>Code questions run real tests. Wrong answers explain the trap, not just the fix.</p>
-        <div class="mini-term"><div class="ok">✓ case1 passed</div><div class="ok">✓ case2 passed</div><div class="bad">✗ case3: expected [] got None</div></div></div>
-      <div class="bx reveal"><span class="bi">🗺️</span><h3>Diagrams that explain</h3><p>Flows, sequences and architectures drawn inside every lesson, with a walk-through.</p></div>
-      <div class="bx reveal"><span class="bi">🔁</span><h3>Spaced review</h3><p>Questions you miss come back until they stick. Streaks, XP and goals keep you going.</p></div>
-      <div class="bx w3 reveal"><span class="bi">📖</span><h3>Every term, explained where you meet it</h3><p>${T.terms} glossary terms are underlined inside lessons, and every code keyword is clickable, with the reasoning behind it.</p></div>
-      <div class="bx w3 reveal"><span class="bi">🔒</span><h3>Private by design</h3><p>No sign-up and no tracking of your answers. Progress lives in your browser; export it as a file to move devices.</p></div>
+  <section class="x-s" id="lp-paths"><div class="wrap">
+    <div class="x-head reveal"><span class="eyebrow2">Choose your path</span><h2>${doms.length} domains. One place to <em class="serif gold">start</em>.</h2><p>Pick a direction. Every domain opens with a course that assumes nothing, then climbs.</p></div>
+    <div class="x-paths reveal">
+      <div class="x-tabs" role="tablist" aria-label="Domains">${doms.map((d, i) => `<button role="tab" aria-selected="${i === 0}" data-dom="${i}" style="--dc:${d.color}"><span class="x-ti">${d.icon}</span><span class="x-tt">${esc(d.title)}</span><span class="x-tc">${nC(d)}</span></button>`).join("")}</div>
+      <div class="x-panel" id="x-panel" role="tabpanel">${pathPanel(doms[0])}</div>
     </div>
+  </div></section>
+
+  <section class="x-s x-alt" id="lp-inside"><div class="wrap">
+    <div class="x-head reveal"><span class="eyebrow2">Inside every lesson</span><h2>See it. Run it. <em class="serif gold">Prove it.</em></h2><p>Not videos you forget. Each lesson moves you from picture to practice to proof.</p></div>
+    <div class="x-three">
+      <article class="x-card reveal"><div class="x-vis">
+        <svg viewBox="0 0 220 110" class="x-mini"><rect x="10" y="40" width="54" height="30" rx="7" class="xb1"/><rect x="84" y="12" width="54" height="30" rx="7" class="xb2"/><rect x="84" y="68" width="54" height="30" rx="7" class="xb2"/><rect x="158" y="40" width="54" height="30" rx="7" class="xb3"/><path d="M64 55 L84 27 M64 55 L84 83 M138 27 L158 55 M138 83 L158 55" class="ln"/></svg>
+      </div><span class="x-step">01</span><h3>See it</h3><p>Every idea is drawn: flows, sequences and architectures, with analogies and real-world examples.</p></article>
+      <article class="x-card reveal"><div class="x-vis"><pre class="x-code sm"><span class="k">for</span> i, x <span class="k">in</span> <span class="f">enumerate</span>(xs):
+    total += x
+<span class="c"># ▶ Run · Step through</span></pre></div><span class="x-step">02</span><h3>Run it</h3><p>Edit and run Python, Go, JavaScript and SQL in the page. Step through line by line and click any keyword.</p></article>
+      <article class="x-card reveal"><div class="x-vis"><div class="x-q"><span class="o">A. 403 Forbidden</span><span class="o ok">B. 429 Too Many Requests ✓</span><span class="o">C. 503 Unavailable</span></div></div><span class="x-step">03</span><h3>Prove it</h3><p>Graded questions across five levels, from Warm-up to Boss. Wrong answers explain the trap, then come back for review.</p></article>
+    </div>
+    <ul class="x-feats reveal">
+      <li><b>${T.terms} glossary terms</b><span>underlined where you meet them</span></li>
+      <li><b>Spaced review</b><span>missed questions return until they stick</span></li>
+      <li><b>Private by design</b><span>progress stays in your browser</span></li>
+      <li><b>Signed certificates</b><span>checked by QR in one click</span></li>
+    </ul>
   </div></section>
 
   <section class="s inkband" id="lp-try"><div class="wrap"><div class="tryit reveal">
@@ -148,20 +143,14 @@ async function landingView() {
       <div id="trywhy"></div></div>
   </div></div></section>
 
-  <section class="s"><div class="wrap">
-    <div class="s-head reveal"><span class="eyebrow2">How it works</span><h2>Five steps, repeated until you are <span class="gtext">job ready</span>.</h2></div>
-    <div class="steps5">
-      ${[["Learn", "Lessons from zero, with diagrams, analogies and runnable code."], ["Practise", "Timed questions: multiple choice, code, SQL and spoken answers."], ["Get feedback", "Why it is right, why the rest are wrong, and the common trap."], ["Follow the links", "Every answer links the exact lesson, terms and related courses."], ["Get certified", "Pass a 30-question exam at 70% for a signed certificate."]].map(([b, p], i) => `<div class="st5 reveal"><span class="n">${i + 1}</span><b>${b}</b><p>${p}</p></div>`).join("")}
-    </div>
-  </div></section>
 
-  <section class="s"><div class="wrap">
-    <div class="s-head reveal"><span class="eyebrow2">Your first 3 months</span><h2>A path, not a pile of videos.</h2><p>Study about an hour a day and follow one domain. This is the shape of the journey.</p></div>
-    <div class="journey">
-      <div class="jw reveal" style="--jc:var(--l1)"><div class="jbar"></div><span class="wk">WEEKS 1 TO 4</span><h3>Foundations</h3><ul><li>Pick a domain and its first course</li><li>Clear Levels 1 and 2</li><li>Run and edit every example</li></ul></div>
-      <div class="jw reveal" style="--jc:var(--l3)"><div class="jbar"></div><span class="wk">WEEKS 5 TO 8</span><h3>Depth</h3><ul><li>Levels 3 and 4: real-world trade-offs</li><li>Daily review queue and mock interviews</li><li>Build one project from the lessons</li></ul></div>
-      <div class="jw reveal" style="--jc:var(--accent)"><div class="jbar"></div><span class="wk">WEEKS 9 TO 12</span><h3>Proof</h3><ul><li>Boss level and the course exam</li><li>Earn and share your certificate</li><li>Interview case studies and negotiation</li></ul></div>
-    </div>
+  <section class="x-s" id="lp-plan"><div class="wrap">
+    <div class="x-head reveal"><span class="eyebrow2">A 12-week plan</span><h2>A path, not a pile of videos.</h2><p>About an hour a day, one domain at a time.</p></div>
+    <ol class="x-time reveal">
+      <li style="--jc:var(--l1)"><span class="wk">Weeks 1 to 4</span><h3>Foundations</h3><p>Start a domain's first course. Clear Levels 1 and 2. Run and edit every example.</p></li>
+      <li style="--jc:var(--l3)"><span class="wk">Weeks 5 to 8</span><h3>Depth</h3><p>Levels 3 and 4: real trade-offs. Daily review, mock interviews, one project.</p></li>
+      <li style="--jc:var(--l5)"><span class="wk">Weeks 9 to 12</span><h3>Proof</h3><p>Boss level and the course exam. Claim and share your certificate.</p></li>
+    </ol>
   </div></section>
 
   <section class="s" id="lp-certs"><div class="wrap"><div class="certshow">
@@ -173,8 +162,8 @@ async function landingView() {
       <div class="cf"><div>Score 86% · Exam passed<br>Signed · ID SA-XXXX-XXXX</div><div class="qr"></div></div></div></div>
   </div></div></section>
 
-  <section class="s" id="lp-faq"><div class="wrap">
-    <div class="s-head reveal"><span class="eyebrow2">FAQ</span><h2>Questions, answered.</h2></div>
+  <section class="x-s" id="lp-faq"><div class="wrap x-faqwrap">
+    <div class="x-head left reveal"><span class="eyebrow2">FAQ</span><h2>Questions, answered.</h2><p>Still unsure? Open any lesson. There is nothing to sign up for.</p><a class="btn grad" href="${startHref}" style="margin-top:8px">Start learning free →</a></div>
     <div class="faq">
       <details><summary>Do I need an account?</summary><p>No. There is no sign-up, no login and no server. Open a lesson and start.</p></details>
       <details><summary>Where is my progress saved?</summary><p>In your browser (IndexedDB), on this device only. Nobody else can see it. Clearing site data erases it, so export a backup now and then.</p></details>
@@ -199,6 +188,9 @@ async function landingView() {
   </div></footer></div>`;
 
   app.querySelectorAll("[data-go]").forEach((b) => (b.onclick = () => { const el = document.getElementById("lp-" + b.dataset.go); if (el) el.scrollIntoView({ behavior: "smooth", block: "start" }); }));
+  const tabs = [...app.querySelectorAll(".x-tabs [data-dom]")], panel = $("#x-panel");
+  const pick = (i) => { tabs.forEach((t, j) => t.setAttribute("aria-selected", String(j === i))); panel.innerHTML = pathPanel(doms[i]); panel.classList.remove("swap"); void panel.offsetWidth; panel.classList.add("swap"); };
+  tabs.forEach((t, i) => { t.onclick = () => pick(i); t.onkeydown = (e) => { if (e.key === "ArrowDown" || e.key === "ArrowRight") { e.preventDefault(); const n = (i + 1) % tabs.length; tabs[n].focus(); pick(n); } if (e.key === "ArrowUp" || e.key === "ArrowLeft") { e.preventDefault(); const n = (i - 1 + tabs.length) % tabs.length; tabs[n].focus(); pick(n); } }; });
   const why = $("#trywhy");
   app.querySelectorAll("#tryq .opt").forEach((b) => (b.onclick = () => {
     const i = +b.dataset.i;
