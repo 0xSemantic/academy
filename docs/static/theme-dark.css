@@ -121,3 +121,4 @@ em.ul svg path{stroke:#f0b429}
   .tabs .tab{flex:0 0 auto}
   #app .row .btn{white-space:normal}
 }
+@media (max-width:640px){.level > header{flex-wrap:wrap;row-gap:8px}.level > header > b{white-space:nowrap}.level > header .btn{padding:8px 14px}}

@@ -449,6 +449,20 @@ def main():
             dst = os.path.join(DOCS, f) if (rel == "." and f in ("index.html", "404.html")) else os.path.join(DOCS, "static", rel, f)
             os.makedirs(os.path.dirname(dst), exist_ok=True)
             shutil.copy2(src, dst)
+    # cache busting: static/x.css -> static/x.css?v=<content hash>, so phones never keep stale CSS/JS after a deploy
+    import hashlib, re as _re
+    for page in ("index.html", "404.html"):
+        pp = os.path.join(DOCS, page)
+        if not os.path.exists(pp):
+            continue
+        html = open(pp, encoding="utf-8").read()
+        def _ver(m):
+            fp = os.path.join(DOCS, m.group(2))
+            if not os.path.exists(fp):
+                return m.group(0)
+            return f'{m.group(1)}="{m.group(2)}?v={hashlib.sha1(open(fp, "rb").read()).hexdigest()[:8]}"'
+        html = _re.sub(r'(href|src)="(static/[^"?#]+\.(?:css|js|svg|png))"', _ver, html)
+        open(pp, "w", encoding="utf-8").write(html)
     open(os.path.join(DOCS, ".nojekyll"), "w").close()
     # certificate registry: written only by tools/issue_certs.py; created empty if missing, never overwritten here
     os.makedirs(os.path.join(DOCS, "certs"), exist_ok=True)
