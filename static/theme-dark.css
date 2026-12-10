@@ -1,0 +1,63 @@
+/* Dark mode companion: original dark palette, plus styles for the newer landing components. Loaded after shell-dark.css. */
+.lp{--serif:Fraunces,Georgia,"Times New Roman",serif}
+.lp .s-head h2,.lp h2{font-family:var(--serif);font-weight:600;letter-spacing:-.02em}
+.lp h1.big{font-family:var(--serif);font-weight:600;letter-spacing:-.035em;font-size:clamp(42px,6vw,78px);line-height:1}
+.serif{font-family:var(--serif);font-style:italic;font-weight:500}
+.gold{background:linear-gradient(120deg,#f0b429 0%,#ffd77a 45%,#f97316 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+em.ul{position:relative;display:inline-block}
+em.ul svg{position:absolute;left:0;right:0;bottom:-.08em;width:100%;height:.22em}
+em.ul svg path{stroke:#f0b429}
+.lp-hero .wrap>*{min-width:0}
+.ed-body{overflow-x:auto}
+
+/* hero: certificate behind the editor (the certificate keeps its paper colours) */
+.hv{padding:40px 0 20px}
+.hcert{position:absolute;right:46px;top:-46px;width:78%;padding:22px 24px 26px;border-radius:14px;background:linear-gradient(160deg,#fbf6e9,#efe4c8);border:7px solid #fff8e6;box-shadow:0 30px 60px -28px rgba(240,180,41,.45);transform:rotate(5deg);color:#1b1407}
+.hcert .ct{display:block;font:700 10.5px var(--sans);letter-spacing:2px;text-transform:uppercase;color:#8a6a12}
+.hcert b{display:block;font:600 22px/1.15 var(--serif);margin:10px 0 6px}
+.hcert i{display:block;font:italic 500 18px var(--serif);color:#5b4a22;border-bottom:1px solid #cbb98b;padding-bottom:6px;width:60%}
+.seal{position:absolute;right:18px;bottom:16px;width:54px;height:54px;border-radius:50%;display:grid;place-items:center;font:700 15px var(--serif);color:#5a3b06;background:radial-gradient(circle at 35% 30%,#f7dc8a,#d4a12a 55%,#9c6c0f);box-shadow:0 0 0 3px #f3e3b3,0 0 0 4px #c99415,0 8px 18px -6px rgba(0,0,0,.6)}
+.seal.big{position:static;width:76px;height:76px;font-size:22px;margin:0 auto 14px}
+.editor{position:relative;z-index:1}
+.float{z-index:2}
+.float.f1{top:-30px;right:-26px}
+
+/* featured shelf */
+.counter b{font-family:var(--serif);font-weight:600}
+.shelf{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:16px}
+.book{position:relative;display:flex;flex-direction:column;gap:10px;padding:22px 20px 18px 26px;border-radius:14px;background:linear-gradient(180deg,#141b27,#111722);border:1px solid var(--line);box-shadow:0 14px 30px -22px rgba(0,0,0,.8);transition:transform .25s,box-shadow .25s;overflow:hidden}
+.book::before{content:"";position:absolute;left:0;top:0;bottom:0;width:7px;background:var(--dc)}
+.book:hover{transform:translateY(-4px) rotate(-.4deg);border-color:#3a4b62}
+.book .bn{position:absolute;right:14px;bottom:6px;font:italic 600 34px var(--serif);color:rgba(255,255,255,.08)}
+.book .bd{font:600 11.5px var(--sans);letter-spacing:1.2px;text-transform:uppercase;color:var(--accent)}
+.book h3{font:600 20px/1.2 var(--serif);margin:0;padding-right:30px}
+.ladder{display:flex;gap:4px}.ladder .lv{flex:1;height:6px;border-radius:3px;opacity:.9}
+.ladder .l1{background:var(--l1)}.ladder .l2{background:var(--l2)}.ladder .l3{background:var(--l3)}.ladder .l4{background:var(--l4)}.ladder .l5{background:var(--l5)}
+.book .bm{display:flex;gap:12px;flex-wrap:wrap;font-size:12.5px;color:var(--muted)}
+.book .go{margin-top:auto;font-weight:600;color:var(--accent);font-size:13.5px}
+.dcard2 h3,.bx h3{font-family:var(--serif);font-weight:600}
+
+/* quiz band: a deeper panel in dark mode */
+.inkband{background:radial-gradient(800px 400px at 85% 0%,rgba(240,180,41,.10),transparent 60%),#07090e;margin:40px 0;padding:90px 0!important;border-block:1px solid var(--line)}
+.inkband .tryit{background:transparent!important;border:0!important;box-shadow:none!important}
+
+/* final CTA as a certificate (paper colours in both modes) */
+.finalcta{position:relative;text-align:center;background:linear-gradient(160deg,#fbf6e9,#efe4c8)!important;border:10px solid #fff8e6!important;outline:1px solid #cbb98b;outline-offset:-18px;border-radius:20px!important;box-shadow:0 40px 80px -40px rgba(240,180,41,.35);padding:56px 28px 60px!important;color:#1b1407}
+.finalcta::before,.finalcta::after{display:none}
+.finalcta .ct{display:block;font:700 11.5px var(--sans);letter-spacing:2.4px;text-transform:uppercase;color:#8a6a12;margin-bottom:18px}
+.finalcta h2{font-size:clamp(32px,4.4vw,54px)!important;color:#1b1407}
+.finalcta .gold{background:linear-gradient(120deg,#b8860b,#e2b33c 45%,#8a5a12);-webkit-background-clip:text;background-clip:text;color:transparent}
+.finalcta p{color:#5b4a22}
+.certmock h4{font-family:var(--serif)}
+
+@media (max-width:1024px){.hcert{display:none}.hv{padding:0}}
+@media (max-width:640px){
+  .lp h1.big{font-size:clamp(36px,11vw,48px)}
+  .badge2{white-space:normal;font-size:12px}
+  .editor{transform:none}
+  .float{display:none}
+  .lp-hero .cta .btn{flex:1 1 100%;justify-content:center;text-align:center}
+}
+.themebtn{flex:0 0 auto;width:38px;height:38px;border-radius:10px;background:var(--panel);border:1px solid var(--line);color:#f0b429}
+.themebtn:hover{border-color:#f0b429}
+.lp-nav .themebtn{margin-right:-14px}

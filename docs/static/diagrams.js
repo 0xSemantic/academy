@@ -29,7 +29,9 @@
   const arrowDefs = (id) => `<defs><marker id="${id}" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#7a6a45"/></marker>
     <marker id="${id}r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#c23b41"/></marker></defs>`;
   let uid = 0;
-  const frame = (svg, w, h, caption) => `<figure class="dg"><svg viewBox="0 0 ${w} ${h}" width="100%" style="max-width:${Math.max(w, 320)}px">${svg}</svg>${caption ? `<figcaption>${E(caption)}</figcaption>` : ""}</figure>`;
+  const DARK_MAP = {"#e8f0fb": "#1d2b3f", "#e6f4ec": "#1b2f27", "#f0e9fa": "#2a2238", "#fbf0dc": "#2f2616", "#fbe8e6": "#2c1f22", "#f5eddb": "#1c2430", "#fbe4e4": "#331a1c", "#f8f1d4": "#2a2a1a", "#fbf1d6": "#2b2614", "#ebebfb": "#232338", "#fffdf7": "#0d1117", "#dff2e7": "#1b3a2e", "#fbeab5": "#3a2f0b", "#e6d9b8": "#2a3441", "#cbb98b": "#3b4a5c", "#2f6db5": "#58a6ff", "#2f8a5f": "#3fb68b", "#7a4fc4": "#a371f7", "#c27a00": "#f59f00", "#c8553d": "#f78166", "#7a6a45": "#8b98a8", "#c23b41": "#f2545b", "#b8860b": "#e3b341", "#5b5bd6": "#8c8cf7", "#a8956a": "#4a5a6e", "#8a7650": "#6e7c8f", "#d9a21b": "#f0b429"};
+  const themed = (svg) => (document.documentElement.dataset.theme === "dark" ? svg.replace(/#[0-9a-f]{6}\b/gi, (c) => DARK_MAP[c.toLowerCase()] || c) : svg);
+  const frame = (svg, w, h, caption) => `<figure class="dg"><svg viewBox="0 0 ${w} ${h}" width="100%" style="max-width:${Math.max(w, 320)}px">${themed(svg)}</svg>${caption ? `<figcaption>${E(caption)}</figcaption>` : ""}</figure>`;
 
   function nodeShape(n, x, y, w, h) {
     const k = KIND[n.kind] || KIND.default; const lines = wrap(n.label, Math.max(10, Math.floor(w / 8)));

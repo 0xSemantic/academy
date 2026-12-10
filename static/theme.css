@@ -144,3 +144,6 @@ em.ul svg{position:absolute;left:0;right:0;bottom:-.08em;width:100%;height:.22em
   .lp-hero .cta .btn{flex:1 1 100%;justify-content:center;text-align:center}
 }
 .inkband .quiz button.opt .L{background:#3a2e14!important;color:#f3dc9a!important;border-color:#5b4a22!important}
+.themebtn{flex:0 0 auto;width:38px;height:38px;border-radius:10px;background:#fffaf0;border:1px solid #e2d2a8;color:#8a5a12}
+.themebtn:hover{border-color:#c99415;color:#1b1407}
+.lp-nav .themebtn{margin-right:-14px}

@@ -55,6 +55,7 @@ async function landingView() {
     <nav class="links" aria-label="Sections">
       <button data-go="domains">Courses</button><button data-go="features">Features</button><button data-go="try">Try a question</button><button data-go="certs">Certificates</button><button data-go="faq">FAQ</button>
     </nav>
+    <button class="iconbtn themebtn" type="button" data-theme-toggle aria-label="Switch light or dark mode" title="Light or dark mode"></button>
     <a class="btn glass hide-sm" href="#/verify">Verify a certificate</a>
     <a class="btn grad" href="${startHref}">${started ? "Open dashboard" : "Start free"}</a>
   </div></header>
